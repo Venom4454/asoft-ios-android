@@ -883,13 +883,34 @@ final class CrashText {
     private static final Pattern DISK_STATS_CLEAN = Pattern.compile(
             "^disk [^:]+: reads \\d+ \\(failed 0\\), writes \\d+ \\(failed 0\\), flushes \\d+ \\(failed 0\\)$");
 
+    /** Normal control-flow transitions logged by SetupService and the helper jobs. */
+    private static final Pattern EXPECTED_SETUP_TRANSITION = Pattern.compile(
+            "^(?:setup: \\S+ stopped for (?:" + Pattern.quote(SetupStop.PAUSE) + "|"
+                    + Pattern.quote(SetupStop.NO_WIFI) + "|" + Pattern.quote(SetupStop.NO_NETWORK) + ") \\(no error\\), going on"
+                    + "|helper [^:]+: held \\(paused\\)"
+                    + "|(?:helper [^:]+:|setup26: decrypt|setup-hosted:) goes on after \\d+ s held)$");
+
     /**
-     * Lines that look like these words but are not a problem of the user's: the update check, the GPU check (it has its
-     * own log), the disk statistics of a run in which no operation failed.
+     * Lines that look like these words but are not a problem of the user's: update/GPU checks, healthy disk statistics,
+     * and setup jobs that paused on purpose or have already resumed.
      */
     private static boolean routine(String l) {
         return l.startsWith("update check") || l.startsWith("gpu check:") || l.contains("slow server") || isQemuCommand(l)
-                || DISK_STATS_CLEAN.matcher(l).matches();
+                || DISK_STATS_CLEAN.matcher(l).matches() || EXPECTED_SETUP_TRANSITION.matcher(l).matches();
+    }
+
+    /** Setup and import log these stops even when they intentionally save no report record. */
+    private static boolean isOwnAnswerStop(String line) {
+        String prefix = line.startsWith("setup stopped: ") ? "setup stopped: " : "import stopped: ";
+        if (!line.startsWith(prefix)) {
+            return false;
+        }
+        String message = line.substring(prefix.length());
+        String exception = "java.io.IOException: ";
+        if (message.startsWith(exception)) {
+            message = message.substring(exception.length());
+        }
+        return OwnAnswer.is(message);
     }
 
     /**
@@ -921,7 +942,7 @@ final class CrashText {
     static String telling(List<String> log) {
         for (int i = log.size() - 1; i >= 0; i--) {
             String l = STAMP.matcher(log.get(i)).replaceFirst("").trim();
-            if (l.isEmpty() || routine(l)) {
+            if (l.isEmpty() || routine(l) || isOwnAnswerStop(l)) {
                 continue;
             }
             String low = ZERO_COUNT.matcher(l.toLowerCase(java.util.Locale.ROOT)).replaceAll(" ");

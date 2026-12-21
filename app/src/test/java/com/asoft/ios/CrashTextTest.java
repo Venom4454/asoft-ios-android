@@ -836,17 +836,29 @@ public class CrashTextTest {
     public void logTitleComesFromTheLastStopOrHoldLine() {
         List<String> log = Arrays.asList(
                 "11-13 17:13:22 setup: payload 0%: The kernel",
-                "11-13 17:14:05 setup stopped: Not enough room: 1.4 GB free, about 26.5 GB needed",
+                "11-13 17:14:05 setup stopped: java.io.IOException: QEMU ended during DataMigration",
                 "11-13 17:40:00 setup: disk 40%: copying iOS",
                 "11-13 18:19:12 helper build-root: held (the phone is hot)",
                 "11-13 18:20:00 update check: nothing newer than 0.1.5");
         assertEquals("helper build-root: held (the phone is hot)", CrashText.telling(log));
         assertEquals("Helper build-root: held (the phone is hot)", CrashText.logTitle(CrashText.telling(log)));
         // an earlier stop counts when nothing later does
-        assertEquals("setup stopped: Not enough room: 1.4 GB free, about 26.5 GB needed", CrashText.telling(log.subList(0, 3)));
-        assertEquals("Setup stopped: Not enough room: 1.4 GB free, about 26.5 GB needed",
+        assertEquals("setup stopped: java.io.IOException: QEMU ended during DataMigration", CrashText.telling(log.subList(0, 3)));
+        assertEquals("Setup stopped: java.io.IOException: QEMU ended during DataMigration",
                 CrashText.logTitle(CrashText.telling(log.subList(0, 3))));
         assertTrue(CrashText.logTitle(CrashText.telling(Arrays.asList("11-13 18:00:00 app crash: " + "x".repeat(300)))).length() <= 100);
+    }
+
+    @Test
+    public void insufficientStorageDoesNotBecomeAnIssueFromLogs() {
+        assertNull(CrashText.telling(Collections.singletonList("12-18 22:47:08 setup stopped: java.io.IOException: "
+                + "Not enough room: 24.1 GB free, about 26.5 GB needed. Free some space, then tap Resume.")));
+    }
+
+    @Test
+    public void pickingTheWrongImportDoesNotBecomeAnIssueFromLogs() {
+        assertNull(CrashText.telling(Collections.singletonList("12-19 00:04:00 import stopped: java.io.IOException: "
+                + "not a setup file (the first block is no tar header: its checksum is wrong)")));
     }
 
     @Test
@@ -865,6 +877,25 @@ public class CrashTextTest {
         for (String r : routine) {
             assertNull(r, CrashText.telling(Arrays.asList("11-23 10:00:00 " + r)));
             assertEquals(r, stop, CrashText.telling(Arrays.asList("11-23 09:00:00 " + stop, "11-23 10:00:00 " + r)));
+        }
+    }
+
+    @Test
+    public void routineSetupWaitsAndResumesDoNotBecomeIssueTitles() {
+        String[] transitions = {
+            "setup: shared:fetch stopped for no Wi-Fi (Download on Wi-Fi only is on) (no error), going on",
+            "setup: ipsw stopped for Pause (no error), going on",
+            "setup: ipsw stopped for no network (no error), going on",
+            "helper run: held (paused)",
+            "helper build-root: goes on after 70 s held",
+            "setup26: decrypt goes on after 70 s held",
+            "setup-hosted: goes on after 70 s held",
+        };
+        String failure = "setup stopped: java.io.IOException: the IPSW download failed";
+        for (String transition : transitions) {
+            String logLine = "12-17 03:32:07 " + transition;
+            assertNull(transition, CrashText.telling(Collections.singletonList(logLine)));
+            assertEquals(transition, failure, CrashText.telling(Arrays.asList("12-17 03:31:00 " + failure, logLine)));
         }
     }
 
@@ -900,8 +931,8 @@ public class CrashTextTest {
                 clean,
                 "11-22 09:15:41 update check: nothing newer than 0.1.7")));
         // an earlier real stop is what is reported, not the statistics after it
-        assertEquals("setup stopped: Not enough room: 1.4 GB free, about 26.5 GB needed", CrashText.telling(Arrays.asList(
-                "11-22 09:00:00 setup stopped: Not enough room: 1.4 GB free, about 26.5 GB needed",
+        assertEquals("setup stopped: disk.qcow2 is not a qcow2 image", CrashText.telling(Arrays.asList(
+                "11-22 09:00:00 setup stopped: disk.qcow2 is not a qcow2 image",
                 clean)));
         // other devices and bigger numbers are the same line
         assertNull(CrashText.telling(Arrays.asList(
