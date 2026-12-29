@@ -42,7 +42,7 @@ The app's code: MIT (../LICENSE). The APK, and the files the setups download, al
   CREDITS.md, which the app shows as its Credits page). A few of its files are BSD-2-Clause-Patent by
   their own SPDX headers. Without root only the engine and the sound helper run; the app's
   own camera code (`app/src/main/cpp/camera`) has files of OneiOS's camera helper in it. The engine's source is
-  https://github.com/alpersamur3/asoft-hosted/tree/0.2.0/engine.
+  https://github.com/alpersamur3/asoft-hosted/tree/0.2.1/engine.
 - In iOS 27's GPU add-on, the App Store's signing service: sapd (OneiOS's port of
   [ipatool](https://github.com/majd/ipatool)'s SAP code, both MIT; its Rust crates under their own
   licenses) with [Unicorn](https://github.com/unicorn-engine/unicorn) 2.1.4 linked in (GPL v2: the

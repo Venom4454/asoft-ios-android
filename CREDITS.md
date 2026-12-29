@@ -196,6 +196,8 @@ Ran a test build on their own phone and sent the result back:
 | The first .ipa of a phone no longer fails with "installer.addon.part: open failed: ENOENT" | 0.1.9.3 | Noel1703 (#987), kaustik-t (#1024) |
 | The Turnip the app brings knows the Adreno 710, 720 and 825 | 0.2.0 | kosei9987aaa (#1056) |
 | Rooted mode: a folding phone's cover screen can show iOS 27 (a row on the Display page) | 0.2.0 | tongucling (#1185) |
+| iOS 27 no longer dies of signal 11 at Linux's limit on memory mappings | 0.2.0 | xidoc (#1101, whose log had the trace) |
+| Touches land where the picture is on a folding phone's wide inner screen | 0.2.0 | sieergi0 (#689) |
 | "Not enough room" names the missing megabytes when free and needed round to the same GB | 0.2.0 | khankhanjan7575-beep (#1216) |
 | Logs reports no longer take the app's own stops (no room, a wrong file) or a routine pause of the setup as their title | 0.2.0 | fabin840281-gif (#1337), pramodkumar2131990-byte (#1334), senoloksuz486-dot (#1278, #1279), orhanafridi2020-stack (#1231), leee26118-design (#1225), jick111 (#1212) |
 | Windows: a stop when the GPU is lost | 0.3.1 | senna1992 (asoft-ios #12) |
