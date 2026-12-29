@@ -12,7 +12,8 @@
    - Android closes the app while a system runs, usually for memory: see
      [Android closes the app](install.md#while-it-installs).
    - The phone check says no: [which phones](requirements.md). On a GPU that is not an Adreno (Mali, Xclipse,
-     PowerVR) iOS 27 starts with CPU drawing after a warning and is slow; macOS does not run there.
+     PowerVR) iOS 27 is drawn through the phone's own Vulkan driver, or by the CPU after a warning, which is
+     slow; the desktop of macOS did not come up without the GPU, and visionOS is refused.
    - With root: holding both volume keys for 3 seconds brings Android back; see
      [the rooted mode](rooted-mode.md).
 
