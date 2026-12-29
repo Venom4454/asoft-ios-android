@@ -12,6 +12,7 @@ and a body with a table of ten parts, an "Anything else:" line, "- Phone: SM-S93
   A model that is not in rooted-reports.json yet gets a row. A model that is in it gets its count raised, its Android version
   added and each part merged: every report that tested the part agrees -> that word; they disagree -> "mixed"; nobody tested
   it -> "untested". A report whose device or SoC is not the row's is refused (change the file by hand).
+  A "- System: macOS" line makes it a macOS row, apart from the same model's iOS 27 row ("- System: iOS 27", or no such line).
   The maker is not in the report: MAKERS below gives it from the model's start, or "" (the page then shows the model alone).
 
 The body is untrusted: it is read as data, capped at 64 KiB, control characters are dropped, and only letters, digits, space
@@ -141,6 +142,9 @@ def read_report(body, title_model):
     a = ANDROID.match(one(lines, "- Android:", "Android"))
     if not a:
         raise Refuse("cannot read the Android line (expected: - Android: 15 (SDK 35))")
+    said = [l[len("- System:"):].strip() for l in lines if l.startswith("- System:")]
+    if len(said) > 1 or said and said[0] not in ("iOS 27", "macOS"):
+        raise Refuse("the System line is there twice or names a system this tool does not know: %r" % said[0][:40])
     if model_key(m.group("model")) != model_key(title_model):
         raise Refuse("the title's model (%r) is not the Phone line's (%r)" % (title_model[:40], m.group("model")))
     machine = [l for l in lines if l.startswith(NAME)]
@@ -168,7 +172,7 @@ def read_report(body, title_model):
     if len(free) > 1:
         raise Refuse("the body has more than one \"Anything else:\" line")
     return {"model": re.sub(r" +", " ", m.group("model")), "device": m.group("device"), "soc": m.group("soc"),
-            "android": a.group("v"), "status": status}, (free[0] if free else "")
+            "android": a.group("v"), "status": status, "system": "macOS" if said == ["macOS"] else None}, (free[0] if free else "")
 
 
 def maker_of(model):
@@ -195,10 +199,12 @@ def intake(doc, r, remark):
     for k in ("model", "device", "soc", "android"):
         safe(r[k], "the " + k)
     key = model_key(r["model"])
-    hit = next((p for p in doc["phones"] if model_key(p["model"]) == key), None)
+    hit = next((p for p in doc["phones"] if model_key(p["model"]) == key and p.get("system") == r["system"]), None)
     if hit is None:
         row = {"maker": maker_of(r["model"]), "model": r["model"], "device": r["device"], "soc": r["soc"], "android": [r["android"]],
                "reports": 1, "status": dict((k, r["status"][k]) for k in ROWS)}
+        if r["system"]:
+            row = dict([("system", r["system"])] + list(row.items()))
         if remark:
             row["note"] = remark
         doc["phones"].append(row)

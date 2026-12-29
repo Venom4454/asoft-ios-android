@@ -112,6 +112,27 @@ public class RootedIntakeToolTest {
     private static final String FIRST = "      \"status\": {\"boot\": \"ok\", \"touch\": \"ok\", \"gpu3d\": \"ok\", \"audio\": \"ok\", \"wifi\": \"untested\","
             + " \"calls\": \"untested\", \"sms\": \"untested\", \"data\": \"partial\", \"camera\": \"untested\", \"return\": \"ok\"}";
 
+    /** A macOS session's report is a macOS row: beside the same model's iOS 27 row, in the list of macOS in the rooted mode. */
+    @Test
+    public void aMacReportIsNotCountedAsIos27() throws Exception {
+        String py = py();
+        File d = copy();
+        String b27 = body("SM-Z999B", "zed", "SM9999", "16", "", good());
+        String mac = b27.replace("- App: ", "- System: macOS\n- App: ");
+        assertEquals("0", run(py, d, b27.replace("- App: ", "- System: iOS 27\n- App: "), TITLE)[0]);
+        String[] r = run(py, d, mac, TITLE);
+        assertEquals(r[2], "0", r[0]);
+        assertEquals("0", run(py, d, mac, TITLE)[0]);
+        String json = read(new File(d, "rooted-reports.json"));
+        assertTrue(json, json.contains("    {\n      \"system\": \"macOS\",\n      \"maker\": \"Samsung\",") && json.contains("\"reports\": 2") && json.contains("\"reports\": 1"));
+        String md = read(new File(d, "DEVICES.md"));
+        assertTrue(md, md.contains("<b>iOS 27, rooted mode (experimental)</b>: 1 phone</summary>"));
+        String list = md.substring(md.indexOf("<b>macOS, rooted mode (experimental)</b>"));
+        assertTrue(md, list.substring(0, list.indexOf("</details>")).contains("| Samsung SM-Z999B (zed) | SM9999 | 16 | yes |"));
+        assertEquals("0", check(py, d)[0]);
+        assertEquals("2", run(py, d, b27.replace("- App: ", "- System: Foo\n- App: "), TITLE)[0]);
+    }
+
     @Test
     public void aNewModelGetsARowAndTheSection() throws Exception {
         String py = py();
@@ -286,6 +307,6 @@ public class RootedIntakeToolTest {
         write(f, read(f).replace("\"return\": \"no\"", "\"return\": \"fine\""));
         assertEquals("1", check(py, d)[0]);
         // the app's list is untouched by all this: the rooted file is its own
-        assertFalse(read(new File(repo(), "devices.json")).contains("rooted"));
+        assertFalse(read(new File(repo(), "devices.json")).contains("\"status\""));
     }
 }

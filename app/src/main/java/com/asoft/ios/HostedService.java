@@ -1159,7 +1159,7 @@ public class HostedService extends Service {
             }
             // the works report: a run that drew its first picture and lived WorksRun.GOOD_ALIVE_S counts (WorksRun.hosted), then
             // its figures are kept up to date
-            if (sys.ios27() && sawReady && now >= nextWorks && now - t0 >= WorksRun.GOOD_ALIVE_S * 1000L) {
+            if (sawReady && now >= nextWorks && now - t0 >= WorksRun.GOOD_ALIVE_S * 1000L) {
                 nextWorks = now + WORKS_EVERY_MS;
                 keepWorks(readyS, (int) ((now - t0) / 1000), ramMiB, screen, thermalMax, lowestAvailKb);
             }
@@ -1271,9 +1271,9 @@ public class HostedService extends Service {
             ui.post(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show());
         }
         long ranMs = SystemClock.elapsedRealtime() - t0;
-        // the works report's last figures first: a crash record written after them marks the run (WorksReport.crashed). The works
-        // report is iOS 27's (number 127); the crash record below is every hosted system's
-        if (sys.ios27() && sawReady && ranMs >= WorksRun.GOOD_ALIVE_S * 1000L) {
+        // the works report's last figures first: a crash record written after them marks the run (WorksReport.crashed). Both are
+        // every hosted system's
+        if (sawReady && ranMs >= WorksRun.GOOD_ALIVE_S * 1000L) {
             keepWorks(readyS, (int) (ranMs / 1000), ramMiB, screen, thermalMax, lowestAvailKb);
         }
         // the record of an end nobody asked for, as the QEMU guests have it; before the service lets go, because the next start
@@ -1330,7 +1330,7 @@ public class HostedService extends Service {
     /** WorksReport.keepHosted with the limit's state at the start; a failure there costs the report only, never the run. */
     private void keepWorks(int readyS, int aliveS, int ramMiB, String screen, int thermalMax, long lowestAvailKb) {
         String limit = limitState.name();
-        Quiet.run(this, "hosted works report", () -> WorksReport.keepHosted(this, readyS, aliveS, ramMiB, screen, thermalMax,
+        Quiet.run(this, "hosted works report", () -> WorksReport.keepHosted(this, system, readyS, aliveS, ramMiB, screen, thermalMax,
                 lowestAvailKb < 0 ? -1 : lowestAvailKb / 1024, limit, reportFacts()));
     }
 

@@ -267,6 +267,26 @@ public class WorksIntakeToolTest {
         assertTrue(r[2], r[2].contains("cannot read the Setup line"));
     }
 
+    /** The systems of 0.2.0: one row for a chip under the system's own key, one more phone in it for every model. */
+    @Test
+    public void everyHostedSystemIsGatheredPerPhoneModel() throws Exception {
+        String py = py();
+        File d = copy();
+        String[][] all = {{"macOS", "macos", "macOS"}, {"macOS, rooted mode", "macos-rooted", "macOS"}, {"iOS 16", "ios16", "iOS"},
+                {"watchOS", "watch", "watchOS"}, {"iOS 7", "ios7", "iOS"}, {"visionOS", "visionos", "visionOS"}, {"iPhone Duo", "duo", "iOS"}};
+        for (String[] s : all) {
+            String b = body("Guest: " + s[0] + " (xnuhost), 4096 MiB RAM, screen Full\nMode: without root", "SM1234",
+                    "Boot: " + s[2] + " drew its first picture 55 s after xnuhost started\n", "x");
+            String[] r = run(py, d, b, "Works: Foo Bar1 (SM1234): " + s[0]);
+            assertEquals(s[0] + r[2], "0", r[0]);
+            r = run(py, d, b, "Works: Foo Bar2 (SM1234): " + s[0]);
+            assertEquals(s[0] + r[2], "0", r[0]);
+            assertTrue(s[0], read(new File(d, "devices.json")).contains("\"os\": [\"" + s[1] + "\"],\n      \"state\": \"works\",\n      \"phone\": \"Foo Bar1\",\n"
+                    + "      \"phones\": [\"Bar1\", \"Bar2\"],\n      \"note\": \"two reports: " + s[0] + " ran 21 min on Android 17 with 4 GB; first picture after 55 s;"));
+        }
+        assertEquals("0", check(py, d)[0]);
+    }
+
     @Test
     public void otherGuestsGetANewRowForANewChipAndAreRefusedForAListedOne() throws Exception {
         String py = py();

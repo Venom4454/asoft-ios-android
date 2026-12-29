@@ -12,7 +12,7 @@ final class WorksRun {
     /** How long QEMU has to stay alive after the live view's first frame for the run to count: 10 minutes. */
     static final int GOOD_ALIVE_S = 600;
 
-    /** "ios26", "ios16", "watch" or "ios27" (TestedPhones) */
+    /** the system's key: one of TestedPhones' ("ios27", "macos", "macos-rooted", "ios16", "watch", "ios7", "visionos", "duo", "ios26") */
     String guest = "";
     /** the app version it ran on (versionName) */
     String app = "";
@@ -47,6 +47,12 @@ final class WorksRun {
      * older file): the report has no line for it.
      */
     String gpu = "", graphics = "", gpuFaults = "", pressure = "";
+
+    /** The run as @guest's (TestedPhones key): hosted() and rooted() make iOS 27's. */
+    WorksRun of(String guest) {
+        this.guest = guest;
+        return this;
+    }
 
     /** Keeps @f's texts (null = none). */
     WorksRun withReportFacts(HostedReportFacts.Facts f) {

@@ -14,10 +14,11 @@ The shape of devices.json (the app reads it from GitHub main; "version" stays 1,
     ROW = {"soc", "gpu", "os", "state", "phone", ["phones",] "note"}   one key per line, "os" and "phones" on one line
 
     soc, gpu   the chip and GPU name ("" = any); a row without a SoC is a GPU family
-    os         the guests the row is about; empty = all: "ios26", "ios16", "watch", "ios27", "ios27-open"
+    os         the guests the row is about; empty = all: "ios27-open", "ios27", "macos", "macos-rooted", "ios16", "watch",
+               "ios7", "visionos", "duo" ("ios26" only in devices-0.1.json)
     state      "works" or "fails"
     phone      the first phone that reported; note: what the reports say (tools/works-intake.py writes it)
-    phones     (only with "ios27-open") the phone models that reported for the row, as the report's title gives them
+    phones     (not with "ios27") the phone models that reported for the row, as the report's title gives them
                after the maker: "SM-S928B", "razr plus 2023". The app compares them ignoring case and extra spaces.
 
 "ios27-open" is iOS 27 where reports are still wanted from every phone model, not one per chip. The app of 0.1.9 knows
@@ -31,7 +32,9 @@ tools/works-intake.py turns a works report issue into a row (or a line in a row)
 The rooted mode's reports are in their own file, rooted-reports.json (the app does not read it; tools/rooted-intake.py writes it):
 
     {"version": 1, "phones": [ PHONE, ... ]}
-    PHONE = {"maker", "model", "device", "soc", "android", "reports", "status", ["note"]}
+    PHONE = {["system",] "maker", "model", "device", "soc", "android", "reports", "status", ["note"]}
+
+    system     "macOS" for a macOS session; a row without it is iOS 27's
 
     maker      "Samsung", "OnePlus" ...; "" when the tool does not know it (the page then shows the model alone)
     model, device, soc   as the report's Phone line has them: "CPH2653 (OP5D55L1, SM8750)"
@@ -41,7 +44,8 @@ The rooted mode's reports are in their own file, rooted-reports.json (the app do
                "partial", "no" or "untested"; "mixed" when the reports that tested the part disagree
     note       the maintainer's own words
 
-It becomes a second folding list on DEVICES.md, right after the iOS 27 one. A folder without that file shows the
+The iOS 27 rows become a second folding list on DEVICES.md, right after the iOS 27 one; the macOS rows are a table in the
+list of macOS in the rooted mode. A folder without that file shows the
 repository's, so a copy of devices.json and DEVICES.md alone (the tests) still checks.
 """
 import json
@@ -52,12 +56,18 @@ import sys
 GUESTS = [
     ("ios27", "iOS 27 (native, experimental)", True,
      "Runs as a program of the app on the phone's own kernel: a Snapdragon phone with an Adreno GPU."
-     " Phones of one chip differ (speed, heat, a foldable's touch), so a report is wanted from every phone model:"
-     " the app offers it unless your model is named here."),
+     " Phones of one chip differ (speed, heat, a foldable's touch), so a report is wanted from every phone model."),
+    ("macos", "macOS", True,
+     "New in 0.2.0. It runs inside the app, without root."),
+    ("macos-rooted", "macOS, rooted mode (experimental)", True,
+     "The rooted mode starts macOS while Android is stopped, and it needs root."),
     ("ios16", "iOS 16", True,
      "Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU draws its screen."),
     ("watch", "watchOS (preview)", True,
      "Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU draws its screen."),
+    ("ios7", "iOS 7 (experimental)", True, "New in 0.2.0. It runs inside the app, without root."),
+    ("visionos", "visionOS (experimental)", True, "New in 0.2.0. It runs inside the app, without root."),
+    ("duo", "iPhone Duo (experimental)", True, "New in 0.2.0. It runs inside the app, without root."),
 ]
 ALL = [g[0] for g in GUESTS]
 # The guests of 0.1.9.3 and before ran in QEMU: 0.2.0 has no QEMU and no iOS 26, and its iOS 16 and watchOS are other
@@ -78,7 +88,7 @@ ROOTED_PARTS = [("boot", "Boot"), ("touch", "Touch"), ("gpu3d", "3D"), ("audio",
 ROOTED_WORDS = ["ok", "partial", "no", "untested", "mixed"]
 # how a word reads in the table; a dot is "nobody tested it"
 ROOTED_SHOWN = {"ok": "yes", "partial": "partly", "no": "no", "untested": "\u00b7", "mixed": "mixed"}
-ROOTED_KEYS = ["maker", "model", "device", "soc", "android", "reports", "status", "note"]
+ROOTED_KEYS = ["system", "maker", "model", "device", "soc", "android", "reports", "status", "note"]
 
 
 def guest_of(key):
@@ -114,10 +124,12 @@ def rooted_check(data):
     if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("phones"), list):
         raise ValueError("%s is not {\"version\": 1, \"phones\": [...]}" % ROOTED_FILE)
     for p in data["phones"]:
-        if not isinstance(p, dict) or not set(ROOTED_KEYS[:-1]) <= set(p) <= set(ROOTED_KEYS):
+        if not isinstance(p, dict) or not set(ROOTED_KEYS[1:-1]) <= set(p) <= set(ROOTED_KEYS):
             raise ValueError("a phone in %s has other keys than %s" % (ROOTED_FILE, ", ".join(ROOTED_KEYS)))
         if not all(isinstance(p[k], str) for k in ("maker", "model", "device", "soc", "note") if k in p) or not p["model"]:
             raise ValueError("a phone in %s has a text that is not text, or no model" % ROOTED_FILE)
+        if p.get("system", "macOS") != "macOS":
+            raise ValueError("%s: system is macOS or not there" % p["model"])
         if not isinstance(p["android"], list) or not all(isinstance(a, str) for a in p["android"]):
             raise ValueError("%s: android is a list of versions" % p["model"])
         if not isinstance(p["reports"], int) or isinstance(p["reports"], bool) or p["reports"] < 1:
@@ -162,8 +174,23 @@ def rooted_phone(p):
     return name + (" (%s)" % p["device"] if p["device"] and p["device"] != p["model"] else "")
 
 
+def rooted_table(rows):
+    out = ["| Phone | SoC | Android | " + " | ".join(n for _, n in ROOTED_PARTS) + " | Note |",
+           "| " + " | ".join(["---"] * (4 + len(ROOTED_PARTS))) + " |"]
+    for p in rows:
+        note = (("%d reports" % p["reports"] + (". " if p.get("note") else "")) if p["reports"] > 1 else "") + sentence(p.get("note", ""))
+        out.append("| %s | %s | %s | %s | %s |" % (cell(rooted_phone(p)), cell(p["soc"]), cell(", ".join(p["android"])),
+                                                   " | ".join(ROOTED_SHOWN[p["status"][k]] for k, _ in ROOTED_PARTS), cell(note)))
+    return out
+
+
+def rooted_rows(rooted, system):
+    """The rows of @system ("macOS", or None for iOS 27's), best first."""
+    return sorted((p for p in rooted["phones"] if p.get("system") == system), key=rooted_rank)
+
+
 def rooted_section(rooted):
-    rows = sorted(rooted["phones"], key=rooted_rank)
+    rows = rooted_rows(rooted, None)
     out = ["<details>",
            "<summary><b>iOS 27, rooted mode (experimental)</b>: %s</summary>" % count(len(rows), "phone", "phones"), "",
            "The rooted mode starts iOS 27 on the phone's own kernel while Android is stopped, and it needs root. These are the"
@@ -176,12 +203,7 @@ def rooted_section(rooted):
     if not rows:
         out.append("No report yet.")
     else:
-        out.append("| Phone | SoC | Android | " + " | ".join(n for _, n in ROOTED_PARTS) + " | Note |")
-        out.append("| " + " | ".join(["---"] * (4 + len(ROOTED_PARTS))) + " |")
-        for p in rows:
-            note = (("%d reports" % p["reports"] + (". " if p.get("note") else "")) if p["reports"] > 1 else "") + sentence(p.get("note", ""))
-            out.append("| %s | %s | %s | %s | %s |" % (cell(rooted_phone(p)), cell(p["soc"]), cell(", ".join(p["android"])),
-                                                       " | ".join(ROOTED_SHOWN[p["status"][k]] for k, _ in ROOTED_PARTS), cell(note)))
+        out += rooted_table(rows)
     out += ["", "</details>", ""]
     return out
 
@@ -274,15 +296,14 @@ def render(data, rooted=None, earlier=None):
     out.append("# Tested phones")
     out.append("")
     out.append("The phones people have run a guest on, with what they saw. One list per guest: open the one you want.")
-    out.append("A row is about a chip (SoC), so it also speaks for other phones with the same chip (iOS 27 is the exception, below).")
-    out.append("macOS (0.2.0) has no list of its own yet: only the Galaxy S25 Ultra has run it.")
+    out.append("A row is about a chip (SoC) and names the phones of that chip that were tried: phones of one chip can still differ.")
     out.append("The lists of iOS 16 and watchOS start anew with 0.2.0: what earlier versions reported is at the end of the page.")
     out.append("")
     for key, title, uses_gpu, blurb in GUESTS:
         mine = [r for r in rows if r["state"] == "works" and about(r, key)]
         out.append("<details>")
         summary = count(len(mine), "chip", "chips")
-        if key == "ios27":
+        if any(r.get("phones") for r in mine):
             # a row can name several phones of its chip; a row of the plain key is one phone
             summary += ", " + count(sum(len(r.get("phones") or [None]) for r in mine), "phone", "phones")
         out.append("<summary><b>%s</b>: %s</summary>" % (title, summary))
@@ -291,6 +312,11 @@ def render(data, rooted=None, earlier=None):
         out.append("")
         out.extend(table(mine, uses_gpu))
         out.append("")
+        if key == "macos-rooted" and rooted_rows(rooted, "macOS"):
+            out.append("Part by part, from the \"How did it go?\" report of the rooted mode (a dot means nobody tested that part):")
+            out.append("")
+            out.extend(rooted_table(rooted_rows(rooted, "macOS")))
+            out.append("")
         out.append("</details>")
         out.append("")
         if key == "ios27":
@@ -309,15 +335,12 @@ def render(data, rooted=None, earlier=None):
     out.extend(earlier_section(earlier))
     out.append("## How a phone gets onto the list")
     out.append("")
-    out.append("After a guest has run on a phone for at least ten minutes and the phone's chip is not on that guest's list as")
-    out.append("working, the app offers a \"works\" report: a prefilled GitHub issue that you read and submit yourself. The")
-    out.append("issue is added here and then closed. A phone of a family listed as not supported that does run still gets")
-    out.append("the offer, and its report corrects the row.")
+    out.append("After a system has drawn its first picture and run for at least ten minutes, its menu in the app has \"Send a")
+    out.append("works report\": a prefilled GitHub issue that you read and submit yourself. The issue is added here and then")
+    out.append("closed. Every system has it since 0.2.2, macOS in the rooted mode too; before that only iOS 27 did. A report is")
+    out.append("wanted from every phone model, also when its chip is on the list.")
     out.append("")
-    out.append("iOS 27 is different: a chip on its list is still offered the report, until your phone's model is named")
-    out.append("there, because phones of one chip behave differently.")
-    out.append("")
-    out.append("The rooted mode has its own list: a report is a GitHub issue the app prefills after a session, added to")
+    out.append("The rooted mode also asks part by part how it went: that report is a GitHub issue the app prefills after a session, added to")
     out.append("`rooted-reports.json` by `tools/rooted-intake.py`.")
     out.append("")
     out.append("The app reads `devices.json` (same folder as this file). This page is written from it and from")

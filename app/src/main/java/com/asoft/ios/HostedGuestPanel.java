@@ -191,6 +191,7 @@ final class HostedGuestPanel implements HomeSystem {
         if (crash != null) {
             rows.add(Row.of(HostedHomeState.REPORT_CRASH, "", () -> CrashReport.show(activity, crash)));
         }
+        WorksReport.addRows(activity, rows, this::check, WorksReport.guestKey(sys));
         rows.add(Row.of("Show logs", "", () -> showLogs(activity, sys)));
         if (hasGraphics() && HostedDevice.adreno()) {
             // the choice is for the next start (HostedPrefs.ios16Metal, watchMetal); a phone without an Adreno GPU has no Metal path to offer

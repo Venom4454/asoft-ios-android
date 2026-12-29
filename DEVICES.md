@@ -1,32 +1,33 @@
 # Tested phones
 
 The phones people have run a guest on, with what they saw. One list per guest: open the one you want.
-A row is about a chip (SoC), so it also speaks for other phones with the same chip (iOS 27 is the exception, below).
-macOS (0.2.0) has no list of its own yet: only the Galaxy S25 Ultra has run it.
+A row is about a chip (SoC) and names the phones of that chip that were tried: phones of one chip can still differ.
 The lists of iOS 16 and watchOS start anew with 0.2.0: what earlier versions reported is at the end of the page.
 
 <details>
-<summary><b>iOS 27 (native, experimental)</b>: 10 chips, 55 phones</summary>
+<summary><b>iOS 27 (native, experimental)</b>: 12 chips, 63 phones</summary>
 
-Runs as a program of the app on the phone's own kernel: a Snapdragon phone with an Adreno GPU. Phones of one chip differ (speed, heat, a foldable's touch), so a report is wanted from every phone model: the app offers it unless your model is named here.
+Runs as a program of the app on the phone's own kernel: a Snapdragon phone with an Adreno GPU. Phones of one chip differ (speed, heat, a foldable's touch), so a report is wanted from every phone model.
 
 | Phone | SoC | GPU | What the reports say |
 | --- | --- | --- | --- |
 | Samsung SM-S938B | SM8750 | Adreno 830 | Galaxy S25 Ultra. |
-| Samsung SM-S928B | SM8650 | Adreno 750 | 18 reports: iOS 27 ran 19 min on Android 17 with 4 GB; first picture after 1 min 21 s; free memory went down to 1101 MB; the reporter calls it very slow. A Samsung SM-S928U: ran 21 min on Android 17 with 4 GB; first picture after 1 min 11 s; the phone reached thermal status critical; free memory went down to 1801 MB. A OnePlus PJD110: ran 11 min on Android 16 with 4 GB; first picture after 2 min; free memory went down to 2097 MB; the reporter calls it quite laggy. An OPPO OPD2402: ran 21 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1120 MB. A OnePlus CPH2581: ran 20 min on Android 17 with 4 GB; first picture after 1 min 15 s; the phone reached thermal status severe; free memory went down to 2080 MB; the reporter calls it laggy. A Nubia NX721J: ran 21 min on Android 15 with 4 GB; first picture after 55 s; free memory went down to 1273 MB. A OnePlus CPH2691: ran 14 min on Android 17 with 4 GB; first picture after 2 min 17 s; free memory went down to 618 MB; the reporter calls it slow and unresponsive. A Samsung SM-S921U: ran 15 min on Android 17 with 3 GB; first picture after 1 min 32 s; free memory went down to 592 MB; the reporter calls it very slow at times. A OnePlus CPH2645: ran 22 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1230 MB; the reporter saw big stutters and a low frame rate. A Samsung SM-F741U: ran 1 h 56 min on Android 17 with 4 GB; first picture after 1 min 17 s; the phone reached thermal status critical; free memory went down to 964 MB. A Samsung SM-F741B: ran 17 min on Android 17 with 4 GB; first picture after 3 min 30 s; free memory went down to 850 MB. A HONOR BVL-N49: ran 16 min on Android 17 with 4 GB; first picture after 1 min 42 s; free memory went down to 1521 MB. A HONOR DNP-NX9: ran 10 min on Android 17 with 4 GB; first picture after 1 min 27 s; free memory went down to 1331 MB. A Samsung SM-F956N: ran 14 min on Android 17 with 4 GB; first picture after 1 min 19 s; free memory went down to 1232 MB. |
+| Samsung SM-S928B | SM8650 | Adreno 750 | 20 reports: iOS 27 ran 19 min on Android 17 with 4 GB; first picture after 1 min 21 s; free memory went down to 1101 MB; the reporter calls it very slow. A Samsung SM-S928U: ran 21 min on Android 17 with 4 GB; first picture after 1 min 11 s; the phone reached thermal status critical; free memory went down to 1801 MB. A OnePlus PJD110: ran 11 min on Android 16 with 4 GB; first picture after 2 min; free memory went down to 2097 MB; the reporter calls it quite laggy. An OPPO OPD2402: ran 21 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1120 MB. A OnePlus CPH2581: ran 20 min on Android 17 with 4 GB; first picture after 1 min 15 s; the phone reached thermal status severe; free memory went down to 2080 MB; the reporter calls it laggy. A Nubia NX721J: ran 21 min on Android 15 with 4 GB; first picture after 55 s; free memory went down to 1273 MB. A OnePlus CPH2691: ran 14 min on Android 17 with 4 GB; first picture after 2 min 17 s; free memory went down to 618 MB; the reporter calls it slow and unresponsive. A Samsung SM-S921U: ran 15 min on Android 17 with 3 GB; first picture after 1 min 32 s; free memory went down to 592 MB; the reporter calls it very slow at times. A OnePlus CPH2645: ran 22 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1230 MB; the reporter saw big stutters and a low frame rate. A Samsung SM-F741U: ran 1 h 56 min on Android 17 with 4 GB; first picture after 1 min 17 s; the phone reached thermal status critical; free memory went down to 964 MB. A Samsung SM-F741B: ran 17 min on Android 17 with 4 GB; first picture after 3 min 30 s; free memory went down to 850 MB. A HONOR BVL-N49: ran 16 min on Android 17 with 4 GB; first picture after 1 min 42 s; free memory went down to 1521 MB. A HONOR DNP-NX9: ran 10 min on Android 17 with 4 GB; first picture after 1 min 27 s; free memory went down to 1331 MB. A Samsung SM-F956N: ran 14 min on Android 17 with 4 GB; first picture after 1 min 19 s; free memory went down to 1232 MB. A Samsung SM-S928U1: ran 20 min on Android 17 with 4 GB; first picture after 1 min 26 s; free memory went down to 1077 MB. A Xiaomi 24117RK2CG: ran 24 min on Android 16; first picture after 1 min 17 s; the reporter says 3D, Wi-Fi and mobile data work partly, sound does not, and the way back needs a restart. |
 | Samsung SM-F971B | SM8850 | Adreno 840 | 16 reports: iOS 27 ran 17 min on Android 17 with 4 GB; first picture after 42 s; the phone reached thermal status severe; free memory went down to 1614 MB; touches are stretched sideways on the wide inner screen. A Samsung SM-F776U: ran 32 min on Android 17 with 4 GB; first picture after 34 s; free memory went down to 813 MB. A Samsung SM-F976B: ran 12 min on Android 17 with 4 GB; first picture after 45 s; the phone reached thermal status severe; free memory went down to 3671 MB. A Samsung SM-S948U: ran 16 min on Android 17 with 4 GB; first picture after 46 s; free memory went down to 827 MB. A Xiaomi 25098PN5AC: ran 11 min on Android 16 with 4 GB; first picture after 1 min 14 s; free memory went down to 1941 MB. A Xiaomi 25113PN0EI: ran 17 min on Android 17 with 4 GB; first picture after 1 min 59 s; free memory went down to 1093 MB. A Samsung SM-S948B: ran 15 min on Android 17 with 4 GB; first picture after 40 s; the phone reached thermal status severe; free memory went down to 552 MB. A Xiaomi 26077PC53G: ran 15 min on Android 17 with 4 GB; first picture after 50 s; free memory went down to 1846 MB. A Xiaomi 2512BPNDAG: ran 23 min on Android 17 with 6 GB; first picture after 37 s; free memory went down to 2491 MB. A OPPO CPH2841: ran 21 min on Android 17 with 4 GB; first picture after 48 s; free memory went down to 939 MB. A OnePlus CPH2747: ran 12 min on Android 17 with 4 GB; first picture after 52 s; free memory went down to 1136 MB. A Samsung SM-F976U: ran 22 min on Android 17 with 4 GB; first picture after 36 s; the phone reached thermal status severe; free memory went down to 903 MB. A Samsung SM-S948U1: ran 18 min on Android 17; first picture after 25 s. A Samsung SM-S942Z: ran 46 min on Android 17 with 6 GB; first picture after 31 s; free memory went down to 790 MB. |
-| Asus ASUS_AI2302 | SM8550 | Adreno 740 | Seven reports: iOS 27 ran 15 min on Android 15 with 3 GB; first picture after 1 min 49 s; free memory went down to 405 MB. A Sony XQ-DQ54: ran 12 min on Android 17 with 4 GB; first picture after 1 min 47 s; free memory went down to 457 MB; the reporter calls it very slow. A Samsung SM-S918B: ran 10 min on Android 14 with 4 GB; first picture after 2 min 25 s; the phone reached thermal status severe; free memory went down to 1033 MB. A Samsung SM-F946B: ran 20 min on Android 17 with 4 GB; first picture after 1 min 57 s; free memory went down to 1044 MB; the reporter calls it very slow. A Samsung SM-S911B: ran 10 min on Android 17 with 3 GB; first picture after 1 min 40 s; free memory went down to 644 MB; the reporter calls it extremely laggy. A OnePlus CPH2447: ran 11 min on Android 16 with 4 GB; first picture after 1 min 27 s; the phone reached thermal status severe; free memory went down to 1000 MB. |
-| Motorola razr plus 2023 | SM8475 | Adreno 725 | Three reports: iOS 27 ran 11 min on Android 16 with 3 GB; first picture after 1 min 26 s; the phone reached thermal status severe; free memory went down to 270 MB; the reporter calls it very slow. A Realme RMX3709: ran 28 min on Android 16 with 4 GB; first picture after 4 min 18 s; free memory went down to 2468 MB. A Xiaomi A201XM: ran 18 min on Android 14 with 3 GB; first picture after 2 min 1 s; free memory went down to 591 MB. |
+| Asus ASUS_AI2302 | SM8550 | Adreno 740 | Eight reports: iOS 27 ran 15 min on Android 15 with 3 GB; first picture after 1 min 49 s; free memory went down to 405 MB. A Sony XQ-DQ54: ran 12 min on Android 17 with 4 GB; first picture after 1 min 47 s; free memory went down to 457 MB; the reporter calls it very slow. A Samsung SM-S918B: ran 10 min on Android 14 with 4 GB; first picture after 2 min 25 s; the phone reached thermal status severe; free memory went down to 1033 MB. A Samsung SM-F946B: ran 20 min on Android 17 with 4 GB; first picture after 1 min 57 s; free memory went down to 1044 MB; the reporter calls it very slow. A Samsung SM-S911B: ran 10 min on Android 17 with 3 GB; first picture after 1 min 40 s; free memory went down to 644 MB; the reporter calls it extremely laggy. A OnePlus CPH2447: ran 11 min on Android 16 with 4 GB; first picture after 1 min 27 s; the phone reached thermal status severe; free memory went down to 1000 MB. A Samsung SM-S918U1: ran 11 min on Android 17 with 3 GB; first picture after 1 min 45 s; free memory went down to 673 MB. |
+| Motorola razr plus 2023 | SM8475 | Adreno 725 | Four reports: iOS 27 ran 11 min on Android 16 with 3 GB; first picture after 1 min 26 s; the phone reached thermal status severe; free memory went down to 270 MB; the reporter calls it very slow. A Realme RMX3709: ran 28 min on Android 16 with 4 GB; first picture after 4 min 18 s; free memory went down to 2468 MB. A Xiaomi A201XM: ran 18 min on Android 14 with 3 GB; first picture after 2 min 1 s; free memory went down to 591 MB. A Samsung SM-F936B: ran 23 min on Android 16 with 4 GB; first picture after 1 min 37 s; free memory went down to 1884 MB. |
 | Samsung SM-F966B | SM8750 | Adreno 830 | Twelve reports: iOS 27 ran 12 min on Android 17 with 4 GB; first picture after 56 s; free memory went down to 997 MB. A Sony XQ-FS72: ran 10 min on Android 17 with 4 GB; first picture after 1 min 29 s; free memory went down to 275 MB. A OnePlus CPH2649: ran 21 min on Android 17 with 4 GB; first picture after 49 s; free memory went down to 1418 MB; the reporter calls it super slow. A Xiaomi 24122RKC7G: ran 11 min on Android 16 with 4 GB; first picture after 1 min 31 s; free memory went down to 3073 MB. A Samsung SM-S931B: ran 14 min on Android 17 with 4 GB; first picture after 54 s; free memory went down to 1268 MB. A Vivo V2454DA: ran 52 min on Android 17 with 4 GB; first picture after 1 min 37 s; free memory went down to 2185 MB. A OnePlus CPH2653: ran 10 min on Android 17 with 4 GB; first picture after 47 s; free memory went down to 2804 MB. A HONOR AAK-AN00: ran 10 min on Android 17 with 6 GB; first picture after 50 s; free memory went down to 1601 MB. A Samsung SM-S938N: ran 23 min on Android 17 with 4 GB; first picture after 57 s; free memory went down to 1200 MB. A Vivo V2408A: ran 11 min on Android 17 with 4 GB; first picture after 52 s; the phone reached thermal status severe; free memory went down to 1226 MB. A Xiaomi 25010PN30G: ran 12 min on Android 17 with 4 GB; first picture after 1 min 33 s; free memory went down to 1502 MB. A Vivo X200 Ultra (V2454A): ran 19 min on Android 17 with 6 GB; first picture after 1 min 4 s; free memory went down to 2719 MB. |
 | HONOR WKL-AN20 | SM8975 | Adreno 850 | One report: iOS 27 ran 22 min on Android 17 with 4 GB; first picture after 36 s; the phone reached thermal status severe; free memory went down to 2027 MB. |
 | Xiaomi 23049PCD8G | SM7475 | Adreno 725 | One report: iOS 27 ran 18 min on Android 15 with 4 GB; first picture after 2 min 41 s; free memory went down to 1637 MB. |
 | Xiaomi 24115RA8EG | SM7635 | Adreno 810 (raytracing disabled) | One report: iOS 27 ran 18 min on Android 16 with 4 GB; first picture after 3 min 34 s; free memory went down to 2305 MB. |
-| Samsung SM-S901E | SM8450 | Adreno 730 | Two reports: iOS 27 ran 31 min on Android 16 with 3 GB; first picture after 2 min 7 s; free memory went down to 894 MB. A Samsung SM-S9010: ran 20 min on Android 14; first picture after 3 min 2 s. |
+| Samsung SM-S901E | SM8450 | Adreno 730 | Three reports: iOS 27 ran 31 min on Android 16 with 3 GB; first picture after 2 min 7 s; free memory went down to 894 MB. A Samsung SM-S9010: ran 20 min on Android 14; first picture after 3 min 2 s. A Samsung SM-S908W: ran 42 min on Android 16 with 4 GB; first picture after 1 min 56 s; free memory went down to 1312 MB. |
+| OnePlus CPH2795 | SM8735 | Adreno 825 | Two reports: iOS 27 ran 21 min on Android 17; first picture after 1 min 55 s. A Nothing A024: ran 10 min on Android 17 with 4 GB; first picture after 1 min 34 s; free memory went down to 1262 MB. |
+| Samsung SM-M558B | SM7450 | Adreno 644 | One report: iOS 27 ran 19 min on Android 16; first picture after 1 min 49 s. |
 
 </details>
 
 <details>
-<summary><b>iOS 27, rooted mode (experimental)</b>: 35 phones</summary>
+<summary><b>iOS 27, rooted mode (experimental)</b>: 36 phones</summary>
 
 The rooted mode starts iOS 27 on the phone's own kernel while Android is stopped, and it needs root. These are the reports of owners who ran it on a phone that has no port file here, so the app made one up: nobody else has run it on that model, and a model with more than one report shows what they agree on (mixed where they do not).
 
@@ -44,6 +45,7 @@ Read Back to Android before you try. No means the owner had to restart the phone
 | Samsung SM-F776U (b8q) | SM8850 | 17 | yes | yes | yes | partly | · | · | · | · | · | yes |  |
 | Samsung SM-F966U1 (q7q) | SM8750 | 17 | yes | mixed | mixed | yes | · | · | · | yes | · | yes | 2 reports. On the Fold7 iOS showed on the inner screen while touch worked only on the outer one. |
 | Samsung SM-F976U (q8q) | SM8850 | 17 | yes | no | yes | · | · | · | · | yes | · | yes |  |
+| Samsung SM-M558B (m55xq) | SM7450 | 16 | yes | yes | partly | yes | yes | · | · | · | · | yes |  |
 | Samsung SM-S901E (r0q) | SM8450 | 16 | yes | partly | no | yes | no | partly | · | partly | · | yes | 3 reports |
 | Samsung SM-S908U1 (b0q) | SM8450 | 16 | yes | yes | yes | · | · | · | · | · | · | yes | The reporter calls it very slow. |
 | Samsung SM-S911B (dm1q) | SM8550 | 15 | yes | yes | partly | · | · | · | · | · | · | yes | The reporter saw about 1 fps. |
@@ -57,11 +59,11 @@ Read Back to Android before you try. No means the owner had to restart the phone
 | OnePlus CPH2747 (OP611FL1) | SM8850 | 16 | yes | yes | · | yes | · | · | · | · | no | partly | The way back ended in the fail-safe restart: Android's audioserver did not come back in time (F-17). |
 | Xiaomi 24069PC21I (peridot) | SM8635 | 16 | yes | yes | partly | · | partly | · | · | partly | · | partly | The way back needed a restart of the phone; Wi-Fi joined but had no internet. |
 | Xiaomi 24069RA21C (peridot) | SM8635 | 17 | yes | yes | partly | no | yes | · | · | · | · | partly |  |
-| Xiaomi 24117RK2CG (zorn) | SM8650 | 16 | yes | yes | yes | no | yes | partly | yes | partly | no | partly |  |
 | Xiaomi 25010PN30G (xuanyuan) | SM8750 | 17 | yes | yes | yes | · | partly | · | · | no | no | partly | 2 reports. The way back restarted the phone; one reporter says it booted but froze after 30 s and restarted. |
 | OnePlus CPH2649 (OP5D55L1) | SM8750 | 16, 17 | yes | yes | mixed | mixed | mixed | partly | · | yes | no | mixed | 3 reports. An outgoing call rings the other side but stays on calling with no voice, and an incoming call shows nothing; a Wi-Fi with a password would not join, an open one did. |
 | OnePlus CPH2653 (OP5D55L1) | SM8750 | 16 | yes | yes | yes | mixed | yes | mixed | mixed | no | no | mixed | 6 reports. On crDroid; the reporter says one start in two crashed the phone; the reporter saw picture errors and then a freeze; a later report from the same person says the crashes at the start came from a Magisk module (Yet Another Bootloop Protector) and stopped with it off; one report: the way back ended in a restart and a black screen, then a cold boot. |
 | Xiaomi 24115RA8EG (amethyst) | SM7635 | 16 | yes | yes | no | no | yes | · | · | mixed | · | mixed | 2 reports. The way back restarted the phone. |
+| Xiaomi 24117RK2CG (zorn) | SM8650 | 16 | yes | yes | mixed | no | mixed | partly | yes | partly | no | mixed | 2 reports. The reporter says it lags too much to try Wi-Fi and mobile data properly. |
 | Samsung SM-S948B (m3q) | SM8850 | 17 | yes | yes | yes | partly | yes | yes | · | · | · | · |  |
 | Xiaomi 24122RKC7G (miro) | SM8750 | 16 | yes | yes | · | yes | yes | partly | yes | · | · | · |  |
 | OnePlus CPH2655 (OP5D55L1) | SM8750 | 16 | yes | yes | yes | yes | yes | no | yes | yes | · | no |  |
@@ -73,20 +75,79 @@ Read Back to Android before you try. No means the owner had to restart the phone
 </details>
 
 <details>
-<summary><b>iOS 16</b>: 0 chips</summary>
+<summary><b>macOS</b>: 1 chip, 1 phone</summary>
 
-Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU draws its screen.
+New in 0.2.0. It runs inside the app, without root.
 
-No report yet.
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; the desktop, touch, the screen keyboard and sound work. |
 
 </details>
 
 <details>
-<summary><b>watchOS (preview)</b>: 0 chips</summary>
+<summary><b>macOS, rooted mode (experimental)</b>: 1 chip, 1 phone</summary>
+
+The rooted mode starts macOS while Android is stopped, and it needs root.
+
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; the desktop, a Bluetooth mouse and keyboard and a monitor on the USB-C port have worked; the phone gets warm. |
+
+</details>
+
+<details>
+<summary><b>iOS 16</b>: 1 chip, 1 phone</summary>
 
 Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU draws its screen.
 
-No report yet.
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; Wi-Fi and Safari work, but a heavy page can close and load again. |
+
+</details>
+
+<details>
+<summary><b>watchOS (preview)</b>: 1 chip, 1 phone</summary>
+
+Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU draws its screen.
+
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; the crown can be turned on the screen or with the volume keys; the screen can stay dark after sleep while the phone charges. |
+
+</details>
+
+<details>
+<summary><b>iOS 7 (experimental)</b>: 1 chip, 1 phone</summary>
+
+New in 0.2.0. It runs inside the app, without root.
+
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; Safari has opened a page; there is no sound yet. |
+
+</details>
+
+<details>
+<summary><b>visionOS (experimental)</b>: 1 chip, 1 phone</summary>
+
+New in 0.2.0. It runs inside the app, without root.
+
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; Safari, the drawn Digital Crown and a game controller have worked; the sound can stutter while a room loads. |
+
+</details>
+
+<details>
+<summary><b>iPhone Duo (experimental)</b>: 1 chip, 1 phone</summary>
+
+New in 0.2.0. It runs inside the app, without root.
+
+| Phone | SoC | GPU | What the reports say |
+| --- | --- | --- | --- |
+| Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; both screens work; it has no face unlock. |
 
 </details>
 
@@ -209,15 +270,12 @@ In 0.1.9.3 and before, iOS 16, iOS 26 and watchOS ran in QEMU. Version 0.2.0 has
 
 ## How a phone gets onto the list
 
-After a guest has run on a phone for at least ten minutes and the phone's chip is not on that guest's list as
-working, the app offers a "works" report: a prefilled GitHub issue that you read and submit yourself. The
-issue is added here and then closed. A phone of a family listed as not supported that does run still gets
-the offer, and its report corrects the row.
+After a system has drawn its first picture and run for at least ten minutes, its menu in the app has "Send a
+works report": a prefilled GitHub issue that you read and submit yourself. The issue is added here and then
+closed. Every system has it since 0.2.2, macOS in the rooted mode too; before that only iOS 27 did. A report is
+wanted from every phone model, also when its chip is on the list.
 
-iOS 27 is different: a chip on its list is still offered the report, until your phone's model is named
-there, because phones of one chip behave differently.
-
-The rooted mode has its own list: a report is a GitHub issue the app prefills after a session, added to
+The rooted mode also asks part by part how it went: that report is a GitHub issue the app prefills after a session, added to
 `rooted-reports.json` by `tools/rooted-intake.py`.
 
 The app reads `devices.json` (same folder as this file). This page is written from it and from

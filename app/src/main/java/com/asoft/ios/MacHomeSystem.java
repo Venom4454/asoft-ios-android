@@ -496,6 +496,7 @@ final class MacHomeSystem implements HomeSystem {
         if (crash != null) {
             rows.add(Row.of(HostedHomeState.REPORT_CRASH, "", () -> CrashReport.show(activity, crash)));
         }
+        WorksReport.addRows(activity, rows, this::changed, TestedPhones.MACOS, TestedPhones.MACOS_ROOTED);
         if (st.action == HostedHomeState.Action.OPEN_SCREEN || logThere) {
             rows.add(Row.of("Show logs", "", () -> HostedGuestPanel.showLogs(activity, SYS)));
         }

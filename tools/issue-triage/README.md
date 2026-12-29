@@ -76,6 +76,6 @@ launcher with its own tag naming) are not taken. Versions compare as numbers par
 
 ## Labels
 
-`report:crash|setup|app|describe|works|port|port-status|rooted`, `sys:ios27|ios26|ios16|watchos|macos`, `mode:rooted|rootless`, `app:<version>`,
+`report:crash|setup|app|describe|works|port|port-status|rooted`, `sys:ios27|ios26|ios16|watchos|macos|ios7|duo|visionos`, `mode:rooted|rootless`, `app:<version>`,
 `old-version`, `duplicate?`, `needs-info`, `needs-zip`, `works:partial`, `device:no-room`, `device:no-pac`, `device:gpu`; the backfill also uses `port-request`, `rooted-report`, `gpu-check`.
 Missing labels are created with the colours of the table in `triage.py`.

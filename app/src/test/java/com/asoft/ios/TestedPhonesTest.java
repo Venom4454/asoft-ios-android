@@ -382,7 +382,7 @@ public class TestedPhonesTest {
         Object root = MiniJson.parse(text);
         assertNotNull(root);
         List<?> rows = (List<?>) ((java.util.Map<?, ?>) root).get("devices");
-        List<String> known = Arrays.asList("ios26", "ios16", "watch", "ios27", "ios27-open");
+        List<String> known = Arrays.asList("ios16", "watch", "ios27", "ios27-open", "macos", "macos-rooted", "ios7", "visionos", "duo");
         int open = 0;
         for (Object o : rows) {
             java.util.Map<?, ?> m = (java.util.Map<?, ?>) o;
@@ -392,7 +392,7 @@ public class TestedPhonesTest {
             for (Object k : os) {
                 assertTrue(who + ": unknown guest key " + k, known.contains(k));
             }
-            if (os.contains("ios27-open")) {
+            if (!os.contains("ios27")) {
                 open++;
                 assertEquals(who + ": the open key stands alone in its row", 1, os.size());
                 assertTrue(who + ": phones", m.get("phones") instanceof List && !((List<?>) m.get("phones")).isEmpty());
@@ -404,14 +404,14 @@ public class TestedPhonesTest {
             }
         }
         assertTrue(open > 0);
-        // the Galaxy S25 Ultra's iOS 27 is a row of its own; the list of the other guests starts anew with 0.2.0 (the reports
-        // of 0.1.9.3 and before, about QEMU, are in devices-0.1.json, which the app does not read)
+        // the Galaxy S25 Ultra's iOS 27 is a row of its own; the reports of 0.1.9.3 and before about QEMU's guests are in
+        // devices-0.1.json, which the app does not read: here iOS 16 and watchOS are 0.2.0's
         List<TestedPhones.Entry> l = TestedPhones.parse(text);
         assertTrue(TestedPhones.listedFor(l, "SM8750", "", "ios27", "SM-S938B"));
         assertFalse(TestedPhones.listedFor(l, "SM8750", "", "ios27", "SM-S948U"));
         assertEquals(TestedPhones.Verdict.NONE, TestedPhones.lookup(l, "SM8750", "Turnip Adreno (TM) 830", "ios26"));
-        assertEquals(TestedPhones.Verdict.NONE, TestedPhones.lookup(l, "SM8750", "", "ios16"));
-        assertEquals(TestedPhones.Verdict.NONE, TestedPhones.lookup(l, "SM8750", "Turnip Adreno (TM) 830", "watch"));
-        assertEquals(TestedPhones.Verdict.WORKS, TestedPhones.lookup(l, "SM8750", "", "ios27"));
+        for (String g : new String[] {"ios27", "macos", "macos-rooted", "ios16", "watch", "ios7", "visionos", "duo"}) {
+            assertEquals(g, TestedPhones.Verdict.WORKS, TestedPhones.lookup(l, "SM8750", "Turnip Adreno (TM) 830", g));
+        }
     }
 }

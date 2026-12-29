@@ -207,12 +207,13 @@ public class WorksTextTest {
     public void ios27WhatIsNotKnownIsSaidSo() {
         WorksText.In i = in27();
         i.gpu = "";
+        i.gpuFamily = "Adreno";
         i.kernel = "";
         i.engineCheck = "";
         i.run.limit = "";
         i.setup = null;
         String body = WorksText.body(WorksText.facts(i));
-        assertTrue(body.contains("\nGPU: Adreno (its name comes from the iOS 26 GPU check, not run here), through the kernel's KGSL driver\n"));
+        assertTrue(body.contains("\nGPU: Adreno, through the kernel's KGSL driver\n"));
         assertTrue(body.contains("\nKernel: unknown\n"));
         assertTrue(body.contains("\nEngine check: not kept\n"));
         assertTrue(body.contains("\nChild process limit: unknown\n"));
@@ -237,6 +238,45 @@ public class WorksTextTest {
                 assertFalse(l, l.startsWith("Mode:"));
             }
         }
+    }
+
+    /** Every other system of 0.2.0 reports as iOS 27 does, under its own name; a phone without an Adreno GPU is not said to have one. */
+    @Test
+    public void everyHostedSystemHasItsOwnReport() {
+        String[][] all = {{"macos", "macOS", "macOS", "macos"}, {"macos-rooted", "macOS, rooted mode", "macOS", "macos"},
+                {"ios16", "iOS 16", "iOS", "ios16"}, {"watch", "watchOS", "watchOS", "watchos"}, {"ios7", "iOS 7", "iOS", "ios7"},
+                {"visionos", "visionOS", "visionOS", "visionos"}, {"duo", "iPhone Duo", "iOS", "duo"}};
+        for (String[] s : all) {
+            boolean rooted = s[0].endsWith("-rooted");
+            WorksText.In i = in27();
+            i.guest = s[0];
+            i.gpu = "";
+            i.gpuFamily = "Mali";
+            i.run = WorksRun.hosted("0.2.2", 40, 725, 4096, "Full", 2, 1300, "LIFTED", rooted ? WorksRun.ROOTED : WorksRun.ROOTLESS).of(s[0]);
+            assertEquals(s[0], i.run.guest);
+            assertEquals("Works: Foo Bar (SM1): " + s[1], WorksText.title("Foo Bar", "SM1", "", s[0]));
+            String body = WorksText.body(WorksText.facts(i));
+            assertTrue(body, body.contains("\nGuest: " + s[1] + " (xnuhost), 4096 MiB RAM, screen Full\nMode: " + (rooted ? "rooted" : "without root") + "\n"));
+            assertTrue(body, body.contains("\nBoot: " + s[2] + " drew its first picture 40 s after xnuhost started\n"));
+            assertTrue(body, body.contains("\nGPU: Mali\n"));
+            assertFalse(body, body.contains("QEMU") || body.contains("Adreno"));
+            assertEquals("<!-- asoft-report v1 kind=works system=" + s[3] + " mode=" + (rooted ? "rooted" : "rootless") + " app=0.2.2 sig=- -->",
+                    WorksText.marker(s[0], i.run.mode, "0.2.2 (17)"));
+        }
+    }
+
+    @Test
+    public void everySystemKeepsItsRunUnderItsOwnKey() {
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (HostedSystem s : HostedSystem.ALL) {
+            String k = WorksReport.guestKey(s);
+            assertTrue(s.name, keys.add(k));
+            // a crash record knows the system by its number: it must not mark another system's run
+            assertEquals(k, WorksReport.guestKey(HostedCrash.osOf(s)));
+            assertEquals(s.name, WorksText.guestName(k));
+            assertEquals(s.mac() ? "macos-rooted" : k, WorksReport.rootedKey(s));
+        }
+        assertEquals("ios26", WorksReport.guestKey(GuestOs.IOS26));
     }
 
     @Test

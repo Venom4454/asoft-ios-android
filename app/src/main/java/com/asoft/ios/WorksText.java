@@ -23,8 +23,29 @@ final class WorksText {
     private static final int MAX_LINE = 300;
 
     static String guestName(String guest) {
-        return TestedPhones.WATCH.equals(guest) ? "watchOS" : TestedPhones.IOS16.equals(guest) ? "iOS 16"
-                : TestedPhones.IOS27.equals(guest) ? "iOS 27" : "iOS 26";
+        switch (guest) {
+            case TestedPhones.WATCH: return "watchOS";
+            case TestedPhones.IOS16: return "iOS 16";
+            case TestedPhones.IOS27: return "iOS 27";
+            case TestedPhones.MACOS: return "macOS";
+            case TestedPhones.MACOS_ROOTED: return "macOS, rooted mode";
+            case TestedPhones.IOS7: return "iOS 7";
+            case TestedPhones.VISIONOS: return "visionOS";
+            case TestedPhones.DUO: return "iPhone Duo";
+            default: return "iOS 26";
+        }
+    }
+
+    /** What the boot line calls it: "iOS", "macOS", "watchOS" or "visionOS" (HostedSystem.shortName). */
+    private static String shortName(String guest) {
+        String n = guestName(guest);
+        return n.startsWith("macOS") ? "macOS" : n.startsWith("watchOS") || n.startsWith("visionOS") ? n : "iOS";
+    }
+
+    /** Whether @run is one of the engine's (xnuhost): iOS 26, and an iOS 16 or watchOS run that kept no mode, are QEMU's of 0.1.x. */
+    private static boolean hosted(String guest, WorksRun run) {
+        return TestedPhones.IOS27.equals(guest) || !TestedPhones.IOS26.equals(guest)
+                && (!TestedPhones.IOS16.equals(guest) && !TestedPhones.WATCH.equals(guest) || !run.mode.isEmpty());
     }
 
     /**
@@ -45,7 +66,9 @@ final class WorksText {
     /** What the report is made of; "" or -1 where it is not known. */
     static final class In {
         String guest = "", app = "", android = "", phoneRam = "", soc = "", gpu = "", driver = "", counter = "";
-        /** iOS 27 only: the kernel's release (uname) and what the engine's own check of the phone found (HostedSelftest) */
+        /** the phone's GPU family (HostedDevice.gpuFamily), for a phone whose GPU name is not known; "" = unknown */
+        String gpuFamily = "";
+        /** the hosted systems: the kernel's release (uname) and what the engine's own check of the phone found (HostedSelftest) */
         String kernel = "", engineCheck = "";
         WorksRun run;
         /** the last finished setup of this guest's group on this phone, null = none */
@@ -71,7 +94,7 @@ final class WorksText {
 
     /** The fact lines, most important first: a cut takes the last ones. */
     static List<String> facts(In in) {
-        if (TestedPhones.IOS27.equals(in.guest)) {
+        if (hosted(in.guest, in.run)) {
             return hostedFacts(in);
         }
         List<String> f = new ArrayList<>();
@@ -130,7 +153,7 @@ final class WorksText {
     }
 
     /**
-     * iOS 27's fact lines (the hosted XNU mode: OneiOS's xnuhost on the phone's own kernel, no QEMU). What decides whether a
+     * The fact lines of iOS 27 and of every other system of 0.2.0 (the hosted XNU mode: OneiOS's xnuhost on the phone's own kernel, no QEMU). What decides whether a
      * phone runs it is what its gate checks (HostedGate: the kernel and its GPU driver, the engine's check of the CPU, the
      * memory) and Android's child process limit, so those come right after the phone; there is no vCPU sampler and no
      * live-view fps.
@@ -142,8 +165,8 @@ final class WorksText {
         f.add("Android: " + in.android);
         f.add("Phone RAM: " + in.phoneRam);
         f.add("SoC: " + in.soc);
-        f.add("GPU: " + (in.gpu.isEmpty() ? "Adreno (its name comes from the iOS 26 GPU check, not run here)" : in.gpu)
-                + ", through the kernel's KGSL driver");
+        String gpu = !in.gpu.isEmpty() ? in.gpu : in.gpuFamily;
+        f.add("GPU: " + (gpu.isEmpty() ? "unknown" : gpu + (gpu.contains("Adreno") ? ", through the kernel's KGSL driver" : "")));
         f.add("Kernel: " + (in.kernel.isEmpty() ? "unknown" : in.kernel));
         f.add("Engine check: " + (in.engineCheck.isEmpty() ? "not kept" : in.engineCheck));
         if (!WorksRun.ROOTED.equals(r.mode)) {
@@ -151,12 +174,12 @@ final class WorksText {
             f.add("Child process limit: " + limitWords(r.limit));
         }
         f.add("Counter: " + in.counter);
-        f.add("Guest: iOS 27 (xnuhost)" + (r.ramMiB > 0 ? ", " + r.ramMiB + " MiB RAM" : "")
+        f.add("Guest: " + guestName(in.guest) + " (xnuhost)" + (r.ramMiB > 0 ? ", " + r.ramMiB + " MiB RAM" : "")
                 + (r.screen.isEmpty() ? "" : ", screen " + r.screen));
         f.add("Mode: " + modeWords(r.mode));
         addSetup(f, in.setup);
         if (r.coldS >= 0) {
-            f.add("Boot: iOS drew its first picture " + dur(r.coldS) + " after xnuhost started");
+            f.add("Boot: " + shortName(in.guest) + " drew its first picture " + dur(r.coldS) + " after xnuhost started");
         }
         f.add("Thermal: " + (r.thermalMax < 0 ? "unknown"
                 : r.thermalMax + (r.thermalMax < THERMAL.length ? " (" + THERMAL[r.thermalMax] + ")" : "") + " at the highest during the run"));
@@ -225,8 +248,9 @@ final class WorksText {
 
     /** The marker of a works report of @guest (TestedPhones key) whose kept run was in @mode (WorksRun.ROOTED, ROOTLESS or other). */
     static String marker(String guest, String mode, String app) {
-        String system = TestedPhones.IOS27.equals(guest) ? "ios27" : TestedPhones.IOS16.equals(guest) ? "ios16"
-                : TestedPhones.WATCH.equals(guest) ? "watchos" : null;
+        // the marker's system is a LogsFilter id: the list's key, but for the watch, macOS' rooted list and iOS 26 (which has none)
+        String system = TestedPhones.WATCH.equals(guest) ? "watchos" : TestedPhones.MACOS_ROOTED.equals(guest) ? "macos"
+                : TestedPhones.IOS26.equals(guest) ? null : guest;
         return ReportMarker.line(ReportMarker.WORKS, system, WorksRun.ROOTED.equals(mode) ? ReportMarker.ROOTED
                 : WorksRun.ROOTLESS.equals(mode) ? ReportMarker.ROOTLESS : ReportMarker.NONE, app, "-", false);
     }

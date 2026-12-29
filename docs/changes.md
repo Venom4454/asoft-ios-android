@@ -3,6 +3,16 @@
 What changed in each release since 0.1.8, as the README said it before it was shortened. The newest is
 first; the 0.1.x entries below it are in the order they came.
 
+New in 0.2.2:
+
+- **A works report for every system.** After ten good minutes a system's menu has **Send a works report**,
+  which opens a prefilled GitHub issue for the list of [tested phones](../DEVICES.md). Until now only iOS 27
+  had it, by mistake. It is there for macOS (inside the app and in the rooted mode, each with a report of its
+  own), iOS 16, watchOS, iOS 7, the iPhone Duo and visionOS too.
+- **A rooted macOS session is no longer kept as an iOS 27 run**, and a crash of another system no longer marks
+  iOS 16's.
+- **The list of tested phones has a part for each of these systems.**
+
 New in 0.2.1:
 
 - **iOS 16 and iOS 7 on phones without pointer authentication (PAC).** 0.2.0 let these phones download

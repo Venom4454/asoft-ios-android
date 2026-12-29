@@ -18,7 +18,8 @@ import java.util.Map;
  *
  * Format of devices.json (also tools/devices-md.py's header). A row: "soc", "gpu", "os" (guest keys), "state", "phone", "note",
  * and optionally "phones": the phone models that have reported for the row (see below). "version" stays 1: a reader
- * ignores what it does not know. The guest keys are "ios26", "ios16", "watch", "ios27" and "ios27-open" ({@link #IOS27_OPEN}):
+ * ignores what it does not know. The guest keys are "ios26", "ios16", "watch", "macos", "macos-rooted", "ios7", "visionos", "duo",
+ * "ios27" and "ios27-open" ({@link #IOS27_OPEN}):
  * iOS 27 where more reports are wanted even on a chip that is listed, because phones of one chip differ (speed, heat, a
  * foldable's touch). The app of 0.1.9 and earlier knows no "ios27-open": a row whose "os" has only that key is a row of no
  * guest to it (matches() asks os.contains(guest)), so it neither counts as "works" for iOS 27 nor for the report's offer there,
@@ -32,6 +33,8 @@ final class TestedPhones {
     static final String URL = "https://raw.githubusercontent.com/alpersamur3/asoft-ios-android/main/devices.json";
 
     static final String IOS26 = "ios26", IOS16 = "ios16", WATCH = "watch", IOS27 = "ios27";
+    /** The other systems of 0.2.0; macOS in the rooted mode is a list (and a kept run) of its own. No older app reads these keys. */
+    static final String MACOS = "macos", MACOS_ROOTED = "macos-rooted", IOS7 = "ios7", VISIONOS = "visionos", DUO = "duo";
     /** iOS 27 where the list still collects reports per phone model (see the class comment). Not a guest of its own. */
     static final String IOS27_OPEN = "ios27-open";
 

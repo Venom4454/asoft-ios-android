@@ -32,6 +32,9 @@ SYSTEM_PATTERNS = (
     ("sys:ios16", re.compile(r"\bios\s?16\b", re.I)),
     ("sys:watchos", re.compile(r"\bwatch\s?os\b", re.I)),
     ("sys:macos", re.compile(r"\bmac\s?os\b", re.I)),
+    ("sys:ios7", re.compile(r"\bios\s?7\b", re.I)),
+    ("sys:duo", re.compile(r"\biphone\s?duo\b", re.I)),
+    ("sys:visionos", re.compile(r"\bvision\s?os\b", re.I)),
 )
 
 # fixed first lines of the app's generated bodies

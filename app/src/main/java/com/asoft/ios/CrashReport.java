@@ -456,8 +456,8 @@ final class CrashReport {
             return;
         }
         boolean crash = HostedCrash.crash(e);
-        if (crash && os == HostedService.OS) {
-            WorksReport.crashed(c, os);         // the works report is iOS 27's (WorksReport.guestKey knows no other hosted system)
+        if (crash) {
+            WorksReport.crashed(c, os);         // the kept good run of this system no longer counts for a "works" report
         }
         String said = "crash: " + e.system + " xnuhost " + h.get("status") + ": " + cause;
         AppLog.note(c, said.length() > 300 ? said.substring(0, 300) : said);

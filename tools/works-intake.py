@@ -11,7 +11,9 @@ the person's own words.
   iOS 27       the row of that SoC with the "ios27-open" key gets the model in "phones" and one more sentence in its note
                (the leading "one report:" / "two reports:" count goes up); no such row makes a new one. A second report from
                a model already in "phones" only raises the count and lowers that model's lowest free memory when it is lower.
-  iOS 16/26/watchOS  a new row for a chip that is not listed for that guest; a chip already listed is refused.
+  macOS (inside the app and rooted), iOS 7, visionOS, iPhone Duo, and iOS 16 and watchOS of 0.2.0 and later ("(xnuhost)" in the
+               Guest line)  the same, in the row of that SoC with the system's own key
+  iOS 16/26/watchOS of 0.1.x (QEMU)  a new row for a chip that is not listed for that guest; a chip already listed is refused.
 
 The body is untrusted: it is read as data, capped at 64 KiB, control characters are dropped, and only letters, digits, space
 and . , : ; ( ) - _ + / may reach the file. The person's free text is printed, never copied into the file; --remark adds the
@@ -39,8 +41,12 @@ SAFE = re.compile(r"^[A-Za-z0-9 .,:;()\-_+/]*$")
 SAFE_STEPS = re.compile(r"^[A-Za-z0-9 .,:;()\-_+/']*$")
 WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 THERMAL = ["none", "light", "moderate", "severe", "critical", "emergency", "shutdown"]
-GUESTS = {"iOS 27": "ios27", "iOS 26": "ios26", "iOS 16": "ios16", "watchOS": "watch"}
-GUEST_LINE = {"ios27": "iOS 27 (xnuhost)", "ios26": "iOS 26", "ios16": "iOS 16", "watch": "watchOS"}
+GUESTS = {"macOS": "macos", "macOS, rooted mode": "macos-rooted", "iOS 7": "ios7", "visionOS": "visionos", "iPhone Duo": "duo",
+          "iOS 27": "ios27", "iOS 26": "ios26", "iOS 16": "ios16", "watchOS": "watch"}
+# the systems whose reports are gathered per phone model in one row for a chip; iOS 16 and watchOS too when the engine ran them
+HOSTED = {"ios27": "iOS 27", "macos": "macOS", "macos-rooted": "macOS, rooted mode", "ios7": "iOS 7", "visionos": "visionOS",
+          "duo": "iPhone Duo", "ios16": "iOS 16", "watch": "watchOS"}
+GUEST_LINE = {"ios26": "iOS 26", "ios16": "iOS 16", "watch": "watchOS"}
 TITLE = re.compile(r"^Works: (?P<maker>\S+) (?P<model>.+?) \((?P<soc>[^,()]+)(?:, (?P<gpu>.*))?\): (?P<guest>[^:()]+)$")
 COUNT = re.compile(r"^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[0-9]+) reports?: ")
 SENTENCE_SPLIT = re.compile(r"\. (?=An? [^:]{1,80}: )")
@@ -182,7 +188,8 @@ def read_report(facts, t):
     if need(facts, "SoC") != t["soc"]:
         raise Refuse("the SoC line (%r) is not the title's (%r)" % (facts["SoC"][:40], t["soc"]))
     g = re.match(r"^(.+?)(?:, ([0-9]+) MiB RAM)?(?:, screen (.+))?$", need(facts, "Guest"))
-    if not g or g.group(1) != GUEST_LINE[t["guest"]]:
+    t["hosted"] = bool(g) and t["guest"] in HOSTED and g.group(1) == HOSTED[t["guest"]] + " (xnuhost)"
+    if not g or not t["hosted"] and g.group(1) != GUEST_LINE.get(t["guest"]):
         raise Refuse("the Guest line (%r) is not the title's guest" % facts["Guest"][:60])
     r["ram_gb"] = None
     if g.group(2):
@@ -209,8 +216,8 @@ def read_report(facts, t):
     r["boot"] = None
     r["fps"] = None
     r["setup"] = None
-    if t["guest"] == "ios27":
-        m = re.match(r"^iOS drew its first picture (.+) after xnuhost started$", need(facts, "Boot"))
+    if t["hosted"]:
+        m = re.match(r"^(?:iOS|macOS|watchOS|visionOS) drew its first picture (.+) after xnuhost started$", need(facts, "Boot"))
         if not m:
             raise Refuse("cannot read the Boot line: %r" % facts["Boot"][:60])
         r["boot"] = dur_s(m.group(1), "Boot line")
@@ -235,10 +242,10 @@ def report_text(t, r):
     """'ran 21 min on Android 17 with 4 GB; first picture after 55 s; ...': the part after 'iOS 27 ' / 'A Maker Model: '."""
     g = t["guest"]
     s = "ran %s on Android %s" % (minutes(r["ran"]), r["android"])
-    if g in ("ios26", "watch") and r["screen"]:
+    if g in ("ios26", "watch") and not t["hosted"] and r["screen"]:
         s += " at the %s screen" % r["screen"]
     if r["ram_gb"]:
-        s += (" at %d GB" if g == "ios16" else " with %d GB") % r["ram_gb"]
+        s += (" at %d GB" if g == "ios16" and not t["hosted"] else " with %d GB") % r["ram_gb"]
     if r["fps"] is not None and g != "ios27":
         s += ", up to %d fps" % r["fps"] + (" in its busiest second" if g != "ios16" else "")
     if r["boot"] is not None:
@@ -301,12 +308,13 @@ def intake(data, t, r, remark):
     g = t["guest"]
     phone = t["maker"] + " " + t["model"]
     sentence = report_text(t, r) + ("; " + remark if remark else "")
-    if g == "ios27":
+    if t["hosted"]:
+        name, own = HOSTED[g], OPEN27 if g == "ios27" else g
         for x in rows:
-            if x.get("state") == "works" and norm(x.get("soc", "")) == norm(t["soc"]) and (not x.get("os") or "ios27" in x["os"]):
+            if g == "ios27" and x.get("state") == "works" and norm(x.get("soc", "")) == norm(t["soc"]) and (not x.get("os") or "ios27" in x["os"]):
                 raise Refuse("%s is listed for iOS 27 by the one-report-per-chip key (row %r): change that row by hand"
                              % (t["soc"], x.get("phone")))
-        mine = [x for x in rows if OPEN27 in x.get("os", []) and norm(x.get("soc", "")) == norm(t["soc"])]
+        mine = [x for x in rows if x.get("state") == "works" and own in x.get("os", []) and norm(x.get("soc", "")) == norm(t["soc"])]
         key = model_key(t["model"])
         for x in mine:
             if key in [model_key(p) for p in x.get("phones", [])]:
@@ -322,11 +330,11 @@ def intake(data, t, r, remark):
             x.setdefault("phones", [])
             x["phones"].append(t["model"])
             return x, "added %s to the %s row (%s reports)" % (t["model"], t["soc"], count_word(n))
-        row = {"soc": t["soc"], "gpu": t["gpu"], "os": [OPEN27], "state": "works", "phone": phone, "phones": [t["model"]],
-               "note": with_count(1, "iOS 27 " + sentence)}
-        at = max([i for i, x in enumerate(rows) if OPEN27 in x.get("os", [])] or [len(rows) - 1]) + 1
+        row = {"soc": t["soc"], "gpu": t["gpu"], "os": [own], "state": "works", "phone": phone, "phones": [t["model"]],
+               "note": with_count(1, name + " " + sentence)}
+        at = max([i for i, x in enumerate(rows) if own in x.get("os", [])] or [len(rows) - 1]) + 1
         rows.insert(at, row)
-        return row, "new iOS 27 row for %s" % t["soc"]
+        return row, "new %s row for %s" % (name, t["soc"])
     if g in ("ios26", "watch") and not t["gpu"]:
         raise Refuse("the title has no GPU, and %s is listed by SoC and GPU" % GUEST_LINE[g])
     x = listed_refusal(rows, t)

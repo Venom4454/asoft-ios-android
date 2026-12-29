@@ -14,9 +14,9 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The "works" report: when a guest has run on this phone for a while and the phone's chip is not on the project's
- * list of tested phones (devices.json, TestedPhones), home offers one quiet line, and a dialog that shows what a
- * prefilled GitHub issue would say. The decision is WorksOffer, the text WorksText; this class keeps the files
+ * The "works" report: once a system has run on this phone for a while its menu has "Send a works report" (row), which opens a
+ * dialog that shows what a prefilled GitHub issue would say, for the project's list of tested phones (devices.json,
+ * TestedPhones). Every system has it, and macOS in the rooted mode keeps a run of its own beside macOS inside the app. The decision is WorksOffer, the text WorksText; this class keeps the files
  * and preferences and holds what needs Android.
  *
  * Kept: files/devices.json (the last fetched list) and files/works/GUEST.json (the guest's good run, WorksRun)
@@ -38,9 +38,35 @@ final class WorksReport {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** The key of @os: a hosted system's number (HostedCrash.osOf) or a QEMU guest's of 0.1.x (GuestOs). */
     static String guestKey(int os) {
-        return os == GuestOs.WATCH ? TestedPhones.WATCH : os == GuestOs.IOS26 ? TestedPhones.IOS26
-                : os == HostedService.OS ? TestedPhones.IOS27 : TestedPhones.IOS16;
+        for (HostedSystem s : HostedSystem.ALL) {
+            if (HostedCrash.osOf(s) == os) {
+                return guestKey(s);
+            }
+        }
+        return os == GuestOs.WATCH ? TestedPhones.WATCH : os == GuestOs.IOS26 ? TestedPhones.IOS26 : TestedPhones.IOS16;
+    }
+
+    /** The key of @s's run inside the app. */
+    static String guestKey(HostedSystem s) {
+        return s.mac() ? TestedPhones.MACOS : s.watch() ? TestedPhones.WATCH : s.ios16() ? TestedPhones.IOS16
+                : s.ios7() ? TestedPhones.IOS7 : s.duo() ? TestedPhones.DUO : s.vision() ? TestedPhones.VISIONOS : TestedPhones.IOS27;
+    }
+
+    /** The key of @s's rooted run: macOS has its own; iOS 27's two modes share one, and its report says which it was. */
+    static String rootedKey(HostedSystem s) {
+        return s.mac() ? TestedPhones.MACOS_ROOTED : guestKey(s);
+    }
+
+    /** Adds the works report's row to a system's menu for each of @guests with a good run of this app version (WorksOffer.menuEntry). */
+    static void addRows(Activity a, List<HomeSystem.Row> rows, Runnable then, String... guests) {
+        for (String guest : guests) {
+            if (WorksOffer.menuEntry(run(a, guest), version(a))) {
+                rows.add(HomeSystem.Row.of(WorksOffer.MENU_ITEM, TestedPhones.MACOS_ROOTED.equals(guest) ? "Rooted mode" : "",
+                        () -> show(a, guest, then)));
+            }
+        }
     }
 
     /** @os' bit in the offers (offered): 1 iOS 26, 2 iOS 16, 4 watchOS, 8 iOS 27. */
@@ -64,6 +90,16 @@ final class WorksReport {
             s = Build.HARDWARE;
         }
         return s == null || s.equalsIgnoreCase("unknown") ? "" : s.trim();
+    }
+
+    /** The system a key's run was of. */
+    private static HostedSystem system(String guest) {
+        for (HostedSystem s : HostedSystem.ALL) {
+            if (guestKey(s).equals(guest) || rootedKey(s).equals(guest)) {
+                return s;
+            }
+        }
+        return HostedSystem.IOS27;
     }
 
     // -- the list
@@ -135,40 +171,42 @@ final class WorksReport {
     }
 
     /**
-     * HostedService's line of an iOS 27 run (WorksRun.hosted): kept once iOS has drawn its first picture (@firstFrameS after
+     * HostedService's line of a run of @sys (WorksRun.hosted): kept once the system has drawn its first picture (@firstFrameS after
      * xnuhost's start) and the run has lived GOOD_ALIVE_S, and updated after that.
      */
-    static synchronized void keepHosted(Context c, int firstFrameS, int aliveS, int ramMiB, String screen, int thermalMax,
+    static synchronized void keepHosted(Context c, HostedSystem sys, int firstFrameS, int aliveS, int ramMiB, String screen, int thermalMax,
             long lowestAvailMb, String limit, HostedReportFacts.Facts facts) {
         String app = version(c);
         WorksRun r = WorksRun.hosted(app, firstFrameS, aliveS, ramMiB, screen, thermalMax, lowestAvailMb, limit);
         if (r == null) {
             return;
         }
-        r.withReportFacts(facts);
-        WorksRun old = run(c, TestedPhones.IOS27);
-        write(c, TestedPhones.IOS27, r);
+        String guest = guestKey(sys);
+        r.of(guest).withReportFacts(facts);
+        WorksRun old = run(c, guest);
+        write(c, guest, r);
         if (old == null || !old.good(app)) {
             changed();
         }
     }
 
     /**
-     * The numbers a rooted session left (RootedReturn.Run, from the return's broadcast or the status): kept as iOS 27's run
-     * (WorksRun.rooted) when they count, and not over a newer good run (WorksRun.rootedReplaces). A run that does not count
+     * The numbers a rooted session left (RootedReturn.Run, from the return's broadcast or the status): kept as @sys's rooted
+     * run (rootedKey, WorksRun.rooted) when they count, and not over a newer good run (WorksRun.rootedReplaces). A run that does not count
      * changes nothing.
      */
-    static synchronized void keepRooted(Context c, RootedReturn.Run run) {
+    static synchronized void keepRooted(Context c, HostedSystem sys, RootedReturn.Run run) {
         String app = version(c);
         WorksRun r = WorksRun.rooted(app, run);
         if (r == null) {
             return;
         }
-        WorksRun old = run(c, TestedPhones.IOS27);
-        if (!WorksRun.rootedReplaces(old, runFile(c, TestedPhones.IOS27).lastModified() / 1000, app, run.end)) {
+        String guest = rootedKey(sys);
+        WorksRun old = run(c, guest);
+        if (!WorksRun.rootedReplaces(old, runFile(c, guest).lastModified() / 1000, app, run.end)) {
             return;
         }
-        write(c, TestedPhones.IOS27, r);
+        write(c, guest, r.of(guest));
         if (old == null || !old.good(app)) {
             changed();
         }
@@ -296,17 +334,18 @@ final class WorksReport {
         t.start();
     }
 
-    private static void mark(Context c, String key, int os) {
-        prefs(c).edit().putString(key + guestKey(os), version(c)).apply();
-        offered &= ~bit(os);
+    private static void mark(Context c, String key, String guest) {
+        prefs(c).edit().putString(key + guest, version(c)).apply();
+        if (TestedPhones.IOS27.equals(guest)) {
+            offered &= ~bit(HostedService.OS);
+        }
         changed();
     }
 
-    /** The dialog of the home line for @os: what the issue would say, "Open on GitHub" or "Not now"; @then redraws the home screen. */
-    static void show(Activity a, int os, Runnable then) {
+    /** The dialog of the menu row for @guest (TestedPhones key): what the issue would say, "Open on GitHub" or "Not now"; @then redraws the home screen. */
+    static void show(Activity a, String guest, Runnable then) {
         Context c = a.getApplicationContext();
         new Thread(() -> {
-            String guest = guestKey(os);
             WorksRun r = run(c, guest);
             if (r == null) {
                 return;
@@ -326,14 +365,13 @@ final class WorksReport {
             in.gpu = "";
             in.driver = "";
             in.counter = CounterFreq.text().replace("counter: ", "");
-            in.setup = SetupTimes.fromJson(prefs(c).getString(setupKey(SetupService.HOSTED27), ""));
-            if (os == HostedService.OS) {
-                // the facts iOS 27's gate decides on: the kernel (its GPU driver) and the engine's own check (kept per app version
-                // and engine: no new run of it here unless that changed)
-                in.kernel = HostedDevice.kernelRelease();
-                HostedSelftest.Result st = HostedDevice.selftest(c);
-                in.engineCheck = st == null ? "" : st.summary();
-            }
+            in.setup = SetupTimes.fromJson(prefs(c).getString("setup." + system(guest).id, ""));
+            // the facts the gate decides on: the kernel (its GPU driver) and the engine's own check (kept per app version and
+            // engine: no new run of it here unless that changed)
+            in.gpuFamily = HostedDevice.gpuFamily();
+            in.kernel = HostedDevice.kernelRelease();
+            HostedSelftest.Result st = HostedDevice.selftest(c);
+            in.engineCheck = st == null ? "" : st.summary();
             String title = WorksText.title(WorksText.phoneName(Build.MANUFACTURER, Build.MODEL), in.soc, in.gpu, guest);
             final String marker = WorksText.marker(guest, r.mode, in.app);
             final java.util.List<String> facts = WorksText.facts(in);
@@ -349,7 +387,7 @@ final class WorksReport {
                         .setPositiveButton("Open on GitHub", (d, w) -> {
                             // a works report holds no error, and never says so: the box without that line
                             ReportAsk.ask(a, true, text -> {
-                                mark(c, "opened.", os);
+                                mark(c, "opened.", guest);
                                 AppLog.note(c, "tested phones: works report opened for " + guest);
                                 ReportFrame frame = ReportFrame.of(text, null, marker);
                                 String full = WorksText.fit(CrashReport.REPO, title, facts, CrashReport.MAX_URL, frame);
@@ -358,7 +396,7 @@ final class WorksReport {
                             });
                         })
                         .setNegativeButton("Not now", (d, w) -> {
-                            mark(c, "dismissed.", os);
+                            mark(c, "dismissed.", guest);
                             then.run();
                         })
                         .show();

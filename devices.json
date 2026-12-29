@@ -16,8 +16,8 @@
       "os": ["ios27-open"],
       "state": "works",
       "phone": "Samsung SM-S928B",
-      "phones": ["SM-S928B", "SM-S928U", "PJD110", "OPD2402", "CPH2581", "NX721J", "CPH2691", "SM-S921U", "CPH2645", "SM-F741U", "SM-F741B", "BVL-N49", "DNP-NX9", "SM-F956N"],
-      "note": "18 reports: iOS 27 ran 19 min on Android 17 with 4 GB; first picture after 1 min 21 s; free memory went down to 1101 MB; the reporter calls it very slow. A Samsung SM-S928U: ran 21 min on Android 17 with 4 GB; first picture after 1 min 11 s; the phone reached thermal status critical; free memory went down to 1801 MB. A OnePlus PJD110: ran 11 min on Android 16 with 4 GB; first picture after 2 min; free memory went down to 2097 MB; the reporter calls it quite laggy. An OPPO OPD2402: ran 21 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1120 MB. A OnePlus CPH2581: ran 20 min on Android 17 with 4 GB; first picture after 1 min 15 s; the phone reached thermal status severe; free memory went down to 2080 MB; the reporter calls it laggy. A Nubia NX721J: ran 21 min on Android 15 with 4 GB; first picture after 55 s; free memory went down to 1273 MB. A OnePlus CPH2691: ran 14 min on Android 17 with 4 GB; first picture after 2 min 17 s; free memory went down to 618 MB; the reporter calls it slow and unresponsive. A Samsung SM-S921U: ran 15 min on Android 17 with 3 GB; first picture after 1 min 32 s; free memory went down to 592 MB; the reporter calls it very slow at times. A OnePlus CPH2645: ran 22 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1230 MB; the reporter saw big stutters and a low frame rate. A Samsung SM-F741U: ran 1 h 56 min on Android 17 with 4 GB; first picture after 1 min 17 s; the phone reached thermal status critical; free memory went down to 964 MB. A Samsung SM-F741B: ran 17 min on Android 17 with 4 GB; first picture after 3 min 30 s; free memory went down to 850 MB. A HONOR BVL-N49: ran 16 min on Android 17 with 4 GB; first picture after 1 min 42 s; free memory went down to 1521 MB. A HONOR DNP-NX9: ran 10 min on Android 17 with 4 GB; first picture after 1 min 27 s; free memory went down to 1331 MB. A Samsung SM-F956N: ran 14 min on Android 17 with 4 GB; first picture after 1 min 19 s; free memory went down to 1232 MB"
+      "phones": ["SM-S928B", "SM-S928U", "PJD110", "OPD2402", "CPH2581", "NX721J", "CPH2691", "SM-S921U", "CPH2645", "SM-F741U", "SM-F741B", "BVL-N49", "DNP-NX9", "SM-F956N", "SM-S928U1", "24117RK2CG"],
+      "note": "20 reports: iOS 27 ran 19 min on Android 17 with 4 GB; first picture after 1 min 21 s; free memory went down to 1101 MB; the reporter calls it very slow. A Samsung SM-S928U: ran 21 min on Android 17 with 4 GB; first picture after 1 min 11 s; the phone reached thermal status critical; free memory went down to 1801 MB. A OnePlus PJD110: ran 11 min on Android 16 with 4 GB; first picture after 2 min; free memory went down to 2097 MB; the reporter calls it quite laggy. An OPPO OPD2402: ran 21 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1120 MB. A OnePlus CPH2581: ran 20 min on Android 17 with 4 GB; first picture after 1 min 15 s; the phone reached thermal status severe; free memory went down to 2080 MB; the reporter calls it laggy. A Nubia NX721J: ran 21 min on Android 15 with 4 GB; first picture after 55 s; free memory went down to 1273 MB. A OnePlus CPH2691: ran 14 min on Android 17 with 4 GB; first picture after 2 min 17 s; free memory went down to 618 MB; the reporter calls it slow and unresponsive. A Samsung SM-S921U: ran 15 min on Android 17 with 3 GB; first picture after 1 min 32 s; free memory went down to 592 MB; the reporter calls it very slow at times. A OnePlus CPH2645: ran 22 min on Android 17 with 4 GB; first picture after 1 min 41 s; free memory went down to 1230 MB; the reporter saw big stutters and a low frame rate. A Samsung SM-F741U: ran 1 h 56 min on Android 17 with 4 GB; first picture after 1 min 17 s; the phone reached thermal status critical; free memory went down to 964 MB. A Samsung SM-F741B: ran 17 min on Android 17 with 4 GB; first picture after 3 min 30 s; free memory went down to 850 MB. A HONOR BVL-N49: ran 16 min on Android 17 with 4 GB; first picture after 1 min 42 s; free memory went down to 1521 MB. A HONOR DNP-NX9: ran 10 min on Android 17 with 4 GB; first picture after 1 min 27 s; free memory went down to 1331 MB. A Samsung SM-F956N: ran 14 min on Android 17 with 4 GB; first picture after 1 min 19 s; free memory went down to 1232 MB. A Samsung SM-S928U1: ran 20 min on Android 17 with 4 GB; first picture after 1 min 26 s; free memory went down to 1077 MB. A Xiaomi 24117RK2CG: ran 24 min on Android 16; first picture after 1 min 17 s; the reporter says 3D, Wi-Fi and mobile data work partly, sound does not, and the way back needs a restart"
     },
     {
       "soc": "SM8850",
@@ -34,8 +34,8 @@
       "os": ["ios27-open"],
       "state": "works",
       "phone": "Asus ASUS_AI2302",
-      "phones": ["ASUS_AI2302", "XQ-DQ54", "SM-S918B", "SM-F946B", "SM-S911B", "CPH2447"],
-      "note": "seven reports: iOS 27 ran 15 min on Android 15 with 3 GB; first picture after 1 min 49 s; free memory went down to 405 MB. A Sony XQ-DQ54: ran 12 min on Android 17 with 4 GB; first picture after 1 min 47 s; free memory went down to 457 MB; the reporter calls it very slow. A Samsung SM-S918B: ran 10 min on Android 14 with 4 GB; first picture after 2 min 25 s; the phone reached thermal status severe; free memory went down to 1033 MB. A Samsung SM-F946B: ran 20 min on Android 17 with 4 GB; first picture after 1 min 57 s; free memory went down to 1044 MB; the reporter calls it very slow. A Samsung SM-S911B: ran 10 min on Android 17 with 3 GB; first picture after 1 min 40 s; free memory went down to 644 MB; the reporter calls it extremely laggy. A OnePlus CPH2447: ran 11 min on Android 16 with 4 GB; first picture after 1 min 27 s; the phone reached thermal status severe; free memory went down to 1000 MB"
+      "phones": ["ASUS_AI2302", "XQ-DQ54", "SM-S918B", "SM-F946B", "SM-S911B", "CPH2447", "SM-S918U1"],
+      "note": "eight reports: iOS 27 ran 15 min on Android 15 with 3 GB; first picture after 1 min 49 s; free memory went down to 405 MB. A Sony XQ-DQ54: ran 12 min on Android 17 with 4 GB; first picture after 1 min 47 s; free memory went down to 457 MB; the reporter calls it very slow. A Samsung SM-S918B: ran 10 min on Android 14 with 4 GB; first picture after 2 min 25 s; the phone reached thermal status severe; free memory went down to 1033 MB. A Samsung SM-F946B: ran 20 min on Android 17 with 4 GB; first picture after 1 min 57 s; free memory went down to 1044 MB; the reporter calls it very slow. A Samsung SM-S911B: ran 10 min on Android 17 with 3 GB; first picture after 1 min 40 s; free memory went down to 644 MB; the reporter calls it extremely laggy. A OnePlus CPH2447: ran 11 min on Android 16 with 4 GB; first picture after 1 min 27 s; the phone reached thermal status severe; free memory went down to 1000 MB. A Samsung SM-S918U1: ran 11 min on Android 17 with 3 GB; first picture after 1 min 45 s; free memory went down to 673 MB"
     },
     {
       "soc": "SM8475",
@@ -43,8 +43,8 @@
       "os": ["ios27-open"],
       "state": "works",
       "phone": "Motorola razr plus 2023",
-      "phones": ["razr plus 2023", "RMX3709", "A201XM"],
-      "note": "three reports: iOS 27 ran 11 min on Android 16 with 3 GB; first picture after 1 min 26 s; the phone reached thermal status severe; free memory went down to 270 MB; the reporter calls it very slow. A Realme RMX3709: ran 28 min on Android 16 with 4 GB; first picture after 4 min 18 s; free memory went down to 2468 MB. A Xiaomi A201XM: ran 18 min on Android 14 with 3 GB; first picture after 2 min 1 s; free memory went down to 591 MB"
+      "phones": ["razr plus 2023", "RMX3709", "A201XM", "SM-F936B"],
+      "note": "four reports: iOS 27 ran 11 min on Android 16 with 3 GB; first picture after 1 min 26 s; the phone reached thermal status severe; free memory went down to 270 MB; the reporter calls it very slow. A Realme RMX3709: ran 28 min on Android 16 with 4 GB; first picture after 4 min 18 s; free memory went down to 2468 MB. A Xiaomi A201XM: ran 18 min on Android 14 with 3 GB; first picture after 2 min 1 s; free memory went down to 591 MB. A Samsung SM-F936B: ran 23 min on Android 16 with 4 GB; first picture after 1 min 37 s; free memory went down to 1884 MB"
     },
     {
       "soc": "SM8750",
@@ -88,8 +88,89 @@
       "os": ["ios27-open"],
       "state": "works",
       "phone": "Samsung SM-S901E",
-      "phones": ["SM-S901E", "SM-S9010"],
-      "note": "two reports: iOS 27 ran 31 min on Android 16 with 3 GB; first picture after 2 min 7 s; free memory went down to 894 MB. A Samsung SM-S9010: ran 20 min on Android 14; first picture after 3 min 2 s"
+      "phones": ["SM-S901E", "SM-S9010", "SM-S908W"],
+      "note": "three reports: iOS 27 ran 31 min on Android 16 with 3 GB; first picture after 2 min 7 s; free memory went down to 894 MB. A Samsung SM-S9010: ran 20 min on Android 14; first picture after 3 min 2 s. A Samsung SM-S908W: ran 42 min on Android 16 with 4 GB; first picture after 1 min 56 s; free memory went down to 1312 MB"
+    },
+    {
+      "soc": "SM8735",
+      "gpu": "Adreno (TM) 825",
+      "os": ["ios27-open"],
+      "state": "works",
+      "phone": "OnePlus CPH2795",
+      "phones": ["CPH2795", "A024"],
+      "note": "two reports: iOS 27 ran 21 min on Android 17; first picture after 1 min 55 s. A Nothing A024: ran 10 min on Android 17 with 4 GB; first picture after 1 min 34 s; free memory went down to 1262 MB"
+    },
+    {
+      "soc": "SM7450",
+      "gpu": "Turnip Adreno (TM) 644",
+      "os": ["ios27-open"],
+      "state": "works",
+      "phone": "Samsung SM-M558B",
+      "phones": ["SM-M558B"],
+      "note": "one report: iOS 27 ran 19 min on Android 16; first picture after 1 min 49 s"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["macos"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; the desktop, touch, the screen keyboard and sound work"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["macos-rooted"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; the desktop, a Bluetooth mouse and keyboard and a monitor on the USB-C port have worked; the phone gets warm"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; Wi-Fi and Safari work, but a heavy page can close and load again"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["watch"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; the crown can be turned on the screen or with the volume keys; the screen can stay dark after sleep while the phone charges"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["ios7"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; Safari has opened a page; there is no sound yet"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["visionos"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; Safari, the drawn Digital Crown and a game controller have worked; the sound can stutter while a room loads"
+    },
+    {
+      "soc": "SM8750",
+      "gpu": "Turnip Adreno (TM) 830",
+      "os": ["duo"],
+      "state": "works",
+      "phone": "Samsung SM-S938B",
+      "phones": ["SM-S938B"],
+      "note": "one report: the project's own Galaxy S25 Ultra; both screens work; it has no face unlock"
     }
   ]
 }

@@ -1176,7 +1176,7 @@ public class RootedActivity extends Activity {
         // the return's numbers for the works report (a return that restarted the phone could not send them): no session open, one that ended
         if (st.answered && !st.sessionOpen && st.lastReturn != null && st.lastRun != null) {
             final RootedReturn.Run run = st.lastRun;
-            Quiet.run(this, "rooted works report", () -> WorksReport.keepRooted(this, run));
+            Quiet.run(this, "rooted works report", () -> WorksReport.keepRooted(this, ran, run));
         }
     }
 

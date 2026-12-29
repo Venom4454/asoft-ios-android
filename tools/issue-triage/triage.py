@@ -34,7 +34,7 @@ INFO_WAIT = dt.timedelta(days=14)
 KINDS = ("crash", "setup", "app", "describe", "works", "port", "port-status", "rooted")
 # the kinds whose body is not a free description of a problem: the needs-info rule does not apply to them
 NO_NEEDS_INFO = ("works", "port", "port-status", "rooted")
-SYSTEMS = ("ios27", "macos", "ios16", "watchos")
+SYSTEMS = ("ios27", "macos", "ios16", "watchos", "ios7", "duo", "visionos")
 MODES = ("rooted", "rootless")
 
 # name -> (colour, description); app:<version> labels are made from APP_LABEL
@@ -52,6 +52,9 @@ LABELS = {
     "sys:ios16": ("5319e7", "iOS 16"),
     "sys:watchos": ("5319e7", "watchOS"),
     "sys:macos": ("5319e7", "macOS"),
+    "sys:ios7": ("5319e7", "iOS 7"),
+    "sys:duo": ("5319e7", "iPhone Duo"),
+    "sys:visionos": ("5319e7", "visionOS"),
     "mode:rooted": ("1d76db", "Rooted mode"),
     "mode:rootless": ("1d76db", "Rootless mode"),
     "old-version": ("e4e669", "Reported on an app version older than the newest release"),

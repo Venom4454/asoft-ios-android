@@ -1013,7 +1013,7 @@ final class HostedPanel implements HomeSystem {
         // the works report, whenever a good run of this app version is kept (the menu's rule), or its offer stands (the quiet line's)
         if (WorksOffer.menuEntry(WorksReport.run(activity, WorksReport.guestKey(HostedService.OS)), WorksReport.version(activity))
                 || WorksReport.offered(HostedService.OS)) {
-            rows.add(Row.of(WorksOffer.MENU_ITEM, "", () -> WorksReport.show(activity, HostedService.OS, this::showWorks)));
+            rows.add(Row.of(WorksOffer.MENU_ITEM, "", () -> WorksReport.show(activity, TestedPhones.IOS27, this::showWorks)));
         }
         if (menuShown) {
             rows.add(Row.of("Show logs", "", () -> HostedGuestPanel.showLogs(activity, HostedSystem.IOS27)));

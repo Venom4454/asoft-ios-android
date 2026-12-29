@@ -21,3 +21,6 @@ bad <!-- asoft-report v1 kind=crash system=none mode=none app=0.2.0 sig=ABCDEF01
 bad <!-- asoft-report v1 kind=crash system=none mode=none app=0.2.0 sig=abc -->
 bad <!-- asoft-report v1 kind=crash system=none mode=none app=0.2.<0 sig=- -->
 bad <!-- asoft-report v2 kind=crash system=none mode=none app=0.2.0 sig=- -->
+ok <!-- asoft-report v1 kind=works system=ios7 mode=rootless app=0.2.2 sig=- -->
+ok <!-- asoft-report v1 kind=works system=duo mode=rootless app=0.2.2 sig=- -->
+ok <!-- asoft-report v1 kind=works system=visionos mode=rootless app=0.2.2 sig=- -->
