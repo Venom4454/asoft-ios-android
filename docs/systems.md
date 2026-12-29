@@ -142,6 +142,11 @@ phone is a window into the room: turn it to look around, or use a game controlle
 the rooms come from Apple too. It needs an Adreno GPU (it has no CPU drawing) and gets 4 GB of memory; 5 and 6 GB are
 in its menu.
 
+- **Walking** (off at first, in its settings): lean, crouch and walk, and you move in visionOS too. ARCore follows the
+  phone with the camera, so it needs Google Play Services for AR and the camera permission. The app does not store or
+  send the camera's pictures. The phone gets warmer and the battery lasts less. Without it, turning still works.
+- **Goggles** (a button in the bar): one picture for each eye, for a phone in goggles. It was tried on the phone's
+  screen, not in real goggles yet.
 - On mobile data Safari's pages can stay blank. Use Wi-Fi.
 - With 4 GB, opening Safari first and then White Sands can turn the picture black. Open White Sands first,
   then Safari: that order worked.

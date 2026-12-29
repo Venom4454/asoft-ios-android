@@ -2,13 +2,13 @@
   <img src="docs/readme/banner.png" alt="ASoftware is an Android app that runs iOS 27 and macOS on the phone itself." width="100%">
 </p>
 
-# iOS and macOS on your Android phone
+# iOS, macOS and watchOS on your Android phone
 
-ASoftware is an Android app that runs iOS 27 and macOS on the phone itself. Apple's open-source kernel (XNU), patched to run as a program on Android. App code runs directly on the phone's CPU, so iOS behaves like iOS, from the lock screen to the side button.
+ASoftware is an Android app that runs iOS 27 and macOS on the phone itself. It also runs watchOS and iOS 16, and three experiments: iOS 7, iPhone Duo and visionOS. Apple's open-source kernel (XNU), patched to run as a program on Android, starts each of them, and apps run directly on the phone's own CPU and GPU.
 
-It is a research preview: it is slow next to a real iPhone or Mac, a setup can take hours, and some phones hit problems that are not solved yet. The app and this repository contain no Apple files. The app downloads each system from Apple's servers on the phone and builds it there. No PC is needed.
+The app downloads each system from Apple's servers and builds it on the phone. It contains no Apple files. You need no PC and no root.
 
-<!-- TODO: demo video or GIF of a start: docs/readme/start.gif (shown here when it exists) -->
+It is a research preview: slower than a real iPhone or Mac, a setup can take hours, and some phones hit problems that are not solved yet.
 
 <p align="center">
   <a href="https://github.com/alpersamur3/asoft-ios-android/releases/latest"><b>Download the app</b></a>
@@ -17,6 +17,11 @@ It is a research preview: it is slow next to a real iPhone or Mac, a setup can t
   &nbsp;·&nbsp; <a href="https://github.com/alpersamur3/asoft-ios">Windows version</a>
 </p>
 
+<p align="center">
+  <img src="docs/readme/systems.jpg" alt="Screens of iOS 27, macOS, watchOS, iOS 16, visionOS, iPhone Duo and iOS 7, taken on a Galaxy S25 Ultra." width="100%">
+</p>
+<p align="center"><sub>Real screens from a Galaxy S25 Ultra. The strip at the edge of iOS 16 and iOS 7 and the round key on the Mac are the app's own.</sub></p>
+
 ## Will it run on my phone?
 
 - **iOS 27 and macOS:** a Snapdragon phone with an Adreno GPU, 64-bit, Android 10 or newer. The app runs the engine's own check of the CPU and the GPU driver before it downloads anything and says what a phone lacks. Owners have run iOS 27 on many phone models, some with 8 GB of memory ([list](DEVICES.md)); most of those reports are from versions before 0.2.0. Only the Galaxy S25 Ultra (12 GB) has run macOS so far.
@@ -24,6 +29,7 @@ It is a research preview: it is slow next to a real iPhone or Mac, a setup can t
 - A phone with another GPU (Mali, Xclipse, PowerVR): iOS 27 is drawn through the phone's own Vulkan driver, and by the CPU alone when that fails (much slower, no glass effects). Both ways are new and nobody has run them on such a phone yet. macOS is let through with a warning, but its desktop did not come up when it was last tried without the GPU.
 - **watchOS and iOS 16:** the same check as iOS 27. They are smaller: 3 GB of memory for the guest, and about 13 GB (watchOS) or 17 GB (iOS 16) free while they install. Only the Galaxy S25 Ultra has run them.
 - **The experiments** (iOS 7, iPhone Duo, visionOS): the app runs its check for each before it downloads anything. visionOS needs an Adreno GPU. While they install, iOS 7 needs about 6 GB free, the iPhone Duo and visionOS about 24 GB each. Only the Galaxy S25 Ultra has run them.
+- **Folding phones:** owners have run iOS 27 on several Galaxy Z Fold and Flip models. It takes the size of the screen in use when it starts. Before 0.2.0 some reported touches landing in the wrong place on the wide inner screen. The iPhone Duo is made to follow the phone's hinge, and nobody has tried that on a folding phone yet: a report is welcome.
 - A setup of iOS 27 or macOS needs about 25 GB free while it installs.
 
 [DEVICES.md](DEVICES.md) lists the phones people have run it on, with what they saw. The [full table](docs/requirements.md) has RAM, free space and GPU details.
@@ -68,18 +74,19 @@ New in iOS 27 in 0.2.0: phones whose CPU has no pointer authentication (PAC) are
 ## More systems
 
 - **watchOS** (preview): watchOS 27.2 as an Apple Watch Series 9. Like the others it runs as a program of the app, and the phone sets it up from Apple's own file. The face, the Smart Stack, the app grid and the Digital Crown work; two known problems are in [the details](docs/systems.md#watchos-preview).
-- **iOS 16**: iOS 16.7.16 as an iPhone X. Like the others it runs as a program of the app, and the phone sets it up from Apple's own file.
+- **iOS 16**: iOS 16.7.16 as an iPhone X. Like the others it runs as a program of the app, and the phone sets it up from Apple's own file. Safari opens pages, but heavy ones, such as Google search results, can close.
 
 Three experiments, each set up on the phone from Apple's own file too:
 
 - **iOS 7**: iOS 7.1.2 as an iPhone 5s, with its Home button. Apple's file is encrypted and the app has no key for it: **Find the key** opens a wiki page in your browser, and you paste the key in. It has no sound yet.
-- **iPhone Duo**: iOS 27.3 with both of its screens. You fold it with a bar on the screen, or with the phone's own hinge on a phone that folds like a book (not tried on one yet). It has no face unlock.
-- **visionOS**: visionOS 27.2. Turn the phone to look around. On mobile data Safari's pages can stay blank; use Wi-Fi.
+- **iPhone Duo**: iOS 27.3 with both of its screens. You fold it with a bar on the screen, or with the phone's own hinge on a phone that folds like a book (not tried on one yet). It is slow to start (about three minutes to the first picture in the last run) and has no face unlock.
+- **visionOS**: visionOS 27.2. The phone is a window into the room: turn it to look around. Turn **Walking** on and you can lean, crouch and walk in it too, tracked with the camera by ARCore (the phone needs Google Play Services for AR). A goggles view draws one picture for each eye, and a game controller works. On mobile data Safari's pages can stay blank; use Wi-Fi.
 
 What is known about each is in [the details](docs/systems.md#the-experiments).
 
 ## More
 
+- [asoftware.tr](https://asoftware.tr): the project's site
 - [Windows version](https://github.com/alpersamur3/asoft-ios): the systems on a PC, kept in its own repository
 - How it works: [the setup and the engine](docs/how-it-works.md), [the rooted mode](docs/rooted-mode.md)
 - If something goes wrong: [troubleshooting](docs/troubleshooting.md)

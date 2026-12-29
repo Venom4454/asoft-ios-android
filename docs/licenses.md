@@ -50,6 +50,9 @@ The app's code: MIT (../LICENSE). The APK, and the files the setups download, al
   hook libraries from [hakios-xnu-kernel](https://github.com/oosexgang/hakios-xnu-kernel) with our
   changes (MIT). The four Apple files sapd needs are never shipped: sapd fetches them from Apple on
   the phone.
+- Google's ARCore SDK 1.58.0 (com.google.ar:core, under the ARCore Additional Terms of Service,
+  https://developers.google.com/ar/develop/terms): visionOS's Walking. It works through Google Play Services
+  for AR on the phone, and only when Walking is turned on.
 - Conscrypt (Apache 2.0, https://github.com/google/conscrypt): TLS 1.3 for the pairing with Wireless
   debugging. The adb client itself (`Adb*.java`, `Spake2.java`) is the app's own, written after
   AOSP's adb (Apache 2.0); SPAKE2's two points are BoringSSL's.
