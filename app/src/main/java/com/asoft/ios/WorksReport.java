@@ -83,6 +83,15 @@ final class WorksReport {
         }
     }
 
+    /** When this version of the app was installed (wall clock ms), 0 = not known. */
+    private static long updatedAt(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return 0;
+        }
+    }
+
     /** The phone's SoC: Build.SOC_MODEL (Android 12+), else Build.HARDWARE; "" when neither says. */
     static String soc() {
         String s = Build.VERSION.SDK_INT >= 31 ? Build.SOC_MODEL : "";
@@ -199,6 +208,10 @@ final class WorksReport {
         String app = version(c);
         WorksRun r = WorksRun.rooted(app, run);
         if (r == null) {
+            return;
+        }
+        // the stage keeps the last session's numbers over an update of the app: a session from before it is not this version's
+        if (run.end * 1000L < updatedAt(c)) {
             return;
         }
         String guest = rootedKey(sys);
