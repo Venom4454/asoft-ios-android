@@ -169,9 +169,9 @@ public class HostedSelftestTest {
         HostedSelftest.Result lse = HostedSelftest.parse(pacLess("NO", "yes", true, false), exit(1), false);
         assertFalse(lse.ok());
         assertFalse(lse.runsWithoutPac());
-        assertEquals("This phone's CPU has no pointer authentication and no LSE atomics (Armv8.1); iOS 27 can run without the first but not without the second.", lse.problem());
+        assertEquals("This phone's CPU has no pointer authentication and no LSE atomics (Armv8.1); iOS 27 needs the second at least.", lse.problem());
         HostedSelftest.Result crypto = HostedSelftest.parse(pacLess("yes", "NO", true, false), exit(1), false);
-        assertEquals("This phone's CPU has no pointer authentication and no crypto extension (AES and SHA-2 instructions); iOS 27 can run without the first but not without the second.", crypto.problem());
+        assertEquals("This phone's CPU has no pointer authentication and no crypto extension (AES and SHA-2 instructions); iOS 27 needs the second at least.", crypto.problem());
         assertTrue(crypto.settled());
     }
 

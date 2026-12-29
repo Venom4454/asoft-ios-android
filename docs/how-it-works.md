@@ -44,4 +44,5 @@ themselves, and Android's framework has to stop for as long as the system has th
 
 A phone whose CPU has no pointer authentication (PAC) runs iOS 27 too: the engine makes iOS's code
 plain as it loads it, with a code map made for the exact image set and GPU plug-in the app installs.
+iOS 16's and iOS 7's programs are plain arm64, so there only the kernel is made plain and no map is needed.
 The app checks the CPU and the kernel with the engine's own selftest before it starts anything.

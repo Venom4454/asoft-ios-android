@@ -127,10 +127,10 @@ final class HostedSelftest {
             }
             if (pac != null && !pac.startsWith("yes") && !runsWithoutPac()) {
                 if (pac.startsWith("no") && depac && "NO".equals(lse)) {
-                    return "This phone's CPU has no pointer authentication and no LSE atomics (Armv8.1); iOS 27 can run without the first but not without the second.";
+                    return "This phone's CPU has no pointer authentication and no LSE atomics (Armv8.1); " + s.name + " needs the second at least.";
                 }
                 if (pac.startsWith("no") && depac && "NO".equals(crypto)) {
-                    return "This phone's CPU has no pointer authentication and no crypto extension (AES and SHA-2 instructions); iOS 27 can run without the first but not without the second.";
+                    return "This phone's CPU has no pointer authentication and no crypto extension (AES and SHA-2 instructions); " + s.name + " needs the second at least.";
                 }
                 if (pac.startsWith("no")) {
                     return "This phone's CPU has no pointer authentication (Armv8.3 and newer cores have it); " + s.name + " needs it.";

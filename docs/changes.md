@@ -3,6 +3,16 @@
 What changed in each release since 0.1.8, as the README said it before it was shortened. The newest is
 first; the 0.1.x entries below it are in the order they came.
 
+New in 0.2.1:
+
+- **iOS 16 and iOS 7 on phones without pointer authentication (PAC).** 0.2.0 let these phones download
+  every system and then refused to start any of them while iOS 27 was not installed. iOS 16 and iOS 7
+  start now: their programs need no PAC, so the engine makes only the kernel plain and leaves the
+  programs as they are. The PAC of a Galaxy S25 Ultra was switched off to try it; no phone whose CPU
+  has none was at hand.
+- **macOS, watchOS, visionOS and the iPhone Duo say so before the download** when the phone's CPU has no
+  PAC: they need it in this version. iOS 27 is as it was.
+
 New in 0.2.0: **ASoftware is an Android app that runs iOS 27 and macOS on the phone itself, and no system
 runs in QEMU any more.** Every system now runs as a program of the app on Android's own Linux kernel,
 on the phone's own CPU and GPU: without root inside the app, or with root taking the screen over. iOS 26

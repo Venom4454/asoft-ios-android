@@ -220,6 +220,30 @@ public class HostedDepacTest {
     }
 
     @Test
+    public void withoutPacIos16AndIos7NeedNoMapAndTheSystemsWithoutOneSayTheirOwnName() {
+        HostedGate.Facts f = phone();
+        for (String map : new String[] {null, "the code map was made for other os image bytes than this set has"}) {
+            f.depacMapProblem = map;
+            for (HostedSystem s : HostedSystem.ALL) {
+                HostedGate.Verdict v = HostedGate.decide(f, s);
+                boolean named = v.problem() != null && v.problem().contains("no pointer authentication");
+                boolean runs = s.ios27() ? map == null : s.ios16() || s.ios7();
+                assertEquals(s.id + " " + v.reasons, !runs, named);
+                assertEquals(runs, HostedDepac.problem(s, map) == null);
+                if (!runs && !s.ios27()) {
+                    assertTrue(v.problem(), v.problem().contains(s.name + " needs it"));
+                }
+            }
+        }
+        // iOS 27 not on the phone (0.2.0's bug: its missing set refused the others at the start)
+        String absent = HostedDepac.mismatch(HostedDepac.parse("{}"), new HostedDepac.Subject());
+        assertNotNull(absent);
+        assertNull(HostedDepac.problem(HostedSystem.IOS16, absent));
+        assertNull(HostedDepac.problem(HostedSystem.IOS7, absent));
+        assertNotNull(HostedDepac.problem(HostedSystem.IOS27, absent));
+    }
+
+    @Test
     public void aPhoneWithPacNeverMeetsTheMapCheck() {
         HostedGate.Facts f = phone();
         f.selftest = HostedSelftest.parse(HostedSelftestTest.S25_APP, 0, false);

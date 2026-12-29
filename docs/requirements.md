@@ -32,8 +32,10 @@ The app and this repository contain no Apple files.
   Vulkan, the CPU alone draws the screen, after a warning: much slower, no glass effects. Neither way was run
   on such a phone yet. watchOS and iOS 16 are drawn by the CPU there. macOS is let through with a warning;
   when it was last tried without the GPU its desktop did not come up.
-- A phone whose CPU has no pointer authentication (PAC) is accepted for iOS 27: the engine makes iOS's
-  code plain, which needs a code map that fits the image set the app installs.
+- A phone whose CPU has no pointer authentication (PAC) is accepted for iOS 27, where the engine makes
+  iOS's code plain with a code map that fits the image set the app installs, and since 0.2.1 for iOS 16 and
+  iOS 7, whose programs need none. macOS, watchOS, visionOS and the iPhone Duo need PAC in this version, and
+  the app says so before the download.
 - Newer CPUs are much faster. The engine's check wants LSE atomics and the crypto extension on a phone
   without PAC.
 - [DEVICES.md](../DEVICES.md) lists the phones people have run it on, with what they saw. Only the

@@ -625,13 +625,14 @@ public class HostedService extends Service {
             }
             note("duo: the set in " + root.getPath() + " starts as it is");
         }
-        // a CPU without pointer authentication: iOS 27 runs only with the code map made for this set and plug-in, else it would
-        // panic in its FIPS self-test: say so here, in words, not by a crash
+        // a CPU without pointer authentication: iOS 27 runs only with the code map made for its set and plug-in, else it would
+        // panic in its FIPS self-test: say so here, in words, not by a crash. The map on the phone is asked about for iOS 27 only:
+        // 0.2.0 asked about it for every system and refused iOS 16 and iOS 7 where iOS 27 was not installed
         HostedSelftest.Result self = HostedDevice.selftest(this);
-        if (!system.duo() && self != null && self.runsWithoutPac()) {
-            String noMap = HostedDepac.mismatchForInstalled(this);
-            if (noMap != null) {
-                return HostedDepac.refusal(noMap);
+        if (self != null && self.runsWithoutPac()) {
+            String noPac = HostedDepac.problem(system, system.ios27() ? HostedDepac.mismatchForInstalled(this) : null);
+            if (noPac != null) {
+                return noPac;
             }
         }
         long free = getFilesDir().getUsableSpace();

@@ -170,6 +170,22 @@ final class HostedDepac {
                 + "iOS image and GPU plug-in, and here " + mismatch + ".";
     }
 
+    /**
+     * Why @s cannot run on a CPU without PAC (null: it can). iOS 27 needs the map; @ios27Mismatch is why it does not fit (null: it does).
+     * iOS 16's and iOS 7's programs are plain arm64: the engine makes only the kernel plain, and that needs no map. The other systems'
+     * programs are arm64e and nobody made a map for them; the iPhone Duo's own map is for a CPU with PAC (HostedDuo.refusal).
+     */
+    static String problem(HostedSystem s, String ios27Mismatch) {
+        if (s.ios27()) {
+            return ios27Mismatch == null ? null : refusal(ios27Mismatch);
+        }
+        if (s.ios16() || s.ios7()) {
+            return null;
+        }
+        return "This phone's CPU has no pointer authentication (Armv8.3 and newer cores have it). " + s.name + " needs it in this version; "
+                + "iOS 27, iOS 16 and iOS 7 can run without it.";
+    }
+
     /** The subject from setup/hosted27.json (what the set will be) and the plug-in runtime.json pins; the add-on is what the app lays. */
     static Subject ofSetup(String hostedJson, String addonSha) {
         Subject s = new Subject();
