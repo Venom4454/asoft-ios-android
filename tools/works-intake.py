@@ -148,6 +148,14 @@ def read_body(path):
 def split_body(body):
     """(fact lines as {label: value}, the person's free text). Only the lines before the closing line are facts."""
     lines = body.split("\n")
+    # since 0.2.0 the app puts the person's own description (quoted lines) and a "---" line above its introduction, and a marker
+    # (an HTML comment) last: neither is a fact nor the person's answer to the closing line
+    said = []
+    if lines and next((l for l in lines if l.strip()), "").startswith("## Description"):
+        start = next((i for i, l in enumerate(lines) if l.startswith(INTRO_START)), None)
+        if start is not None:
+            said, lines = [l for l in lines[:start] if l.strip() and l.strip() != "---" and not l.startswith("## Description")], lines[start:]
+    lines = [l for l in lines if not l.startswith("<!-- asoft-report ")]
     at = next((i for i, l in enumerate(lines) if l.startswith(CLOSING)), None)
     if at is None:
         raise Refuse('the body has no "%s" line: not a works report' % CLOSING)
@@ -161,7 +169,7 @@ def split_body(body):
             if m.group(1) in facts:
                 raise Refuse("the line %r is there twice" % m.group(1))
             facts[m.group(1)] = m.group(2).strip()
-    free = (lines[at][len(CLOSING):] + "\n" + "\n".join(lines[at + 1:])).strip()
+    free = "\n".join(said + [lines[at][len(CLOSING):]] + lines[at + 1:]).strip()
     return facts, free
 
 

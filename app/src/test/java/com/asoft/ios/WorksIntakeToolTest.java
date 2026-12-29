@@ -287,6 +287,24 @@ public class WorksIntakeToolTest {
         assertEquals("0", check(py, d)[0]);
     }
 
+    /** The body as the app of 0.2.0 and later writes it (ReportFrame): the description first, the marker last. */
+    @Test
+    public void aBodyWithTheAppsFrameIsRead() throws Exception {
+        String py = py();
+        File d = copy();
+        String plain = body("Guest: macOS (xnuhost), 4096 MiB RAM, screen Fast\nMode: without root", "SM1234",
+                "Boot: macOS drew its first picture 55 s after xnuhost started\n", "");
+        String marker = WorksText.marker("macos", WorksRun.ROOTLESS, "0.2.2");
+        for (String text : new String[] {"", "Runs well\nApp: fake"}) {
+            String framed = ReportFrame.of(text, null, marker).top() + "---\n\n" + plain + marker + "\n";
+            String[] r = run(py, d, framed, "Works: Foo Bar1 (SM1234): macOS", "--dry-run");
+            assertEquals(r[2], "0", r[0]);
+            assertTrue(r[1], r[1].contains("one report: macOS ran 21 min on Android 17 with 4 GB; first picture after 55 s"));
+            assertEquals(r[1], !text.isEmpty(), r[1].contains("Runs well"));
+            assertFalse(r[1], r[1].contains("asoft-report"));
+        }
+    }
+
     @Test
     public void otherGuestsGetANewRowForANewChipAndAreRefusedForAListedOne() throws Exception {
         String py = py();
