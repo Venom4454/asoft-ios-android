@@ -26,9 +26,7 @@ final class Ios7KeyDialog {
         int pad = Ui.dp(a, 22);
         col.setPadding(pad, Ui.dp(a, 8), pad, 0);
         col.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
-        Ui.text(a, col, "Apple's disk image of iOS 7.1.2 is encrypted, and the app has no key for it. Type or paste the key of its root "
-                + "file system (build 11D257, iPhone6,1). " + Ios7Key.FORM + " It is deleted once the image is open.\n\n"
-                + "Find the key opens The Apple Wiki in your browser: copy the Key under Root Filesystem and come back here.", 13.5f, Ui.DIM);
+        Ui.text(a, col, a.getString(R.string.ios7_key_body, Ios7Key.FORM), 13.5f, Ui.DIM);
         EditText key = new EditText(a);
         key.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         key.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
@@ -37,11 +35,11 @@ final class Ios7KeyDialog {
         TextView error = Ui.text(a, col, "", 13.5f, Ui.RED);
         error.setPadding(0, Ui.dp(a, 8), 0, Ui.dp(a, 4));
         AlertDialog d = new AlertDialog.Builder(a)
-                .setTitle("Key of the disk image")
+                .setTitle(R.string.ios7_key_title)
                 .setView(col)
-                .setPositiveButton("Set up", null)
-                .setNegativeButton("Cancel", null)
-                .setNeutralButton("Find the key", null)
+                .setPositiveButton(R.string.setup_title, null)
+                .setNegativeButton(R.string.common_cancel, null)
+                .setNeutralButton(R.string.ios7_key_find_button, null)
                 .create();
         d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         d.setOnShowListener(x -> {
@@ -50,7 +48,7 @@ final class Ios7KeyDialog {
                 try {
                     a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Ios7Key.PAGE)));
                 } catch (ActivityNotFoundException e) {
-                    error.setText("No browser opened. The page is " + Ios7Key.PAGE);
+                    error.setText(a.getString(R.string.ios7_key_no_browser_error, Ios7Key.PAGE));
                 }
             });
             d.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {

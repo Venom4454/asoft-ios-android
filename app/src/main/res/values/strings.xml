@@ -513,4 +513,58 @@
     <string name="duo_frame_rate_use_panel_button">Use the panel\'s</string>
     <string name="duo_frame_rate_use_60_button">Use 60 Hz</string>
     <string name="duo_next_start_toast">For the next start</string>
+
+    <!-- Hosted setup run page and setup/pre-start dialogs (SetupRunPage, HostedAccountDialog, Ios7KeyDialog,
+         HostedSeedAsk, HostedRamChoice, HostedCpuDraw, MemoryBeforeStart). Plain Java text from SetupRun,
+         HostedAccountFields, HostedMacAccount, Ios7Key, HostedStoreSeed, HostedRam, HostedGate and
+         MemoryBeforeStart.advice stays in those classes on purpose for their JVM unit tests. Reuses common_cancel and
+         setup_title. -->
+    <string name="setup_run_pause_button">Pause</string>
+    <string name="setup_run_mobile_data_link">Use mobile data instead</string>
+    <string name="setup_run_show_steps_link">Show steps</string>
+    <string name="setup_run_hide_steps_link">Hide steps</string>
+    <string name="setup_run_cancel_link">Cancel the install</string>
+    <string name="setup_run_charger_note">Keep the phone on its charger. You can use it meanwhile.</string>
+
+    <string name="hosted_account_making_status">Making the account…</string>
+    <!-- %1$s: the error message -->
+    <string name="hosted_account_save_failed_error">The account could not be saved: %1$s</string>
+
+    <string name="ios7_key_title">Key of the disk image</string>
+    <!-- %1$s: the key format hint, as Ios7Key.FORM gives it -->
+    <string name="ios7_key_body">Apple\'s disk image of iOS 7.1.2 is encrypted, and the app has no key for it. Type or paste the key of its root file system (build 11D257, iPhone6,1). %1$s It is deleted once the image is open.\n\nFind the key opens The Apple Wiki in your browser: copy the Key under Root Filesystem and come back here.</string>
+    <string name="ios7_key_find_button">Find the key</string>
+    <!-- %1$s: the Apple Wiki URL (Ios7Key.PAGE) -->
+    <string name="ios7_key_no_browser_error">No browser opened. The page is %1$s</string>
+
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_seed_running_toast">%1$s is running: turn it off first</string>
+    <!-- %1$s: the error message -->
+    <string name="hosted_seed_erase_failed_toast">Could not erase: %1$s</string>
+    <!-- %1$s: the error message -->
+    <string name="hosted_seed_record_failed_toast">Could not note the choice: %1$s</string>
+
+    <!-- %1$s: the system's name; %2$s: total phone RAM in GB (such as 12.0) -->
+    <string name="hosted_ram_title">%1$s\'s memory (this phone: %2$s GB; less leaves Android more)</string>
+    <!-- %1$s: the system's name; %2$d: chosen memory size in GB -->
+    <string name="hosted_ram_saved_toast">%1$s gets %2$d GB.</string>
+    <!-- %1$s: the system's name; %2$d: chosen memory size in GB -->
+    <string name="hosted_ram_next_start_toast">%1$s gets %2$d GB from its next start.</string>
+
+    <!-- %1$s: free RAM (such as 3.2 GB); %2$s: total RAM; %3$s: what is starting; %4$s: estimated RAM needed -->
+    <string name="memory_before_stats_short_body">Free %1$s of %2$s \u0020·\u0020 %3$s takes about %4$s.\nMemory is short: Android may close the app, and work that was not saved is lost.</string>
+    <!-- %1$s: free RAM (such as 6.4 GB); %2$s: total RAM; %3$s: what is starting; %4$s: estimated RAM needed -->
+    <string name="memory_before_stats_enough_body">Free %1$s of %2$s \u0020·\u0020 %3$s takes about %4$s.\nEnough for the start.</string>
+    <!-- %1$s: what is about to start (such as iOS 27 or the iOS 16 setup) -->
+    <string name="memory_before_title">Memory before %1$s</string>
+    <string name="memory_before_reading_status">Reading what holds the memory…</string>
+    <string name="memory_before_kill_button">Kill background</string>
+    <string name="memory_before_kill_note">Kill background ends the other apps\' cached processes; their notifications stay. Android 14 and later do it through the Wireless debugging pairing; without one, Android 13 and older still let this app end its own background processes.</string>
+    <string name="memory_before_start_button">Start</string>
+    <string name="memory_before_no_list_status">No process list came back.</string>
+    <string name="memory_before_killing_status">Killing the other apps\' background processes…</string>
+    <!-- %1$d: available memory before in MB; %2$d: available memory after in MB; %3$d: freed memory in MB -->
+    <string name="memory_before_kill_result_status">Kill background: %1$d MB -&gt; %2$d MB (freed %3$d MB)</string>
+    <!-- %1$s: the error message -->
+    <string name="memory_before_kill_failed_error">Could not free memory: %1$s</string>
 </resources>
