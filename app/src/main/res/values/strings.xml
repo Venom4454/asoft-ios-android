@@ -217,4 +217,62 @@
     <string name="watch_graphics_line_metal_kernel">The watch is set to use the phone\'s GPU through Metal, but its kernel is older than this version needs for it. It starts on the CPU, which is slow, until the kernel is updated (Details).</string>
     <string name="vulkan_layer_downloading">Downloading the GPU library for drawing through this phone\'s Vulkan driver (about 20 MB, once)…</string>
     <string name="watch_metal_needs_kernel">The watch\'s kernel is older than the one the phone\'s GPU needs in this version. Update it (Details: %2$s); until then the watch starts on the CPU.</string>
+
+    <!-- Apps from .ipa files for iOS 27 (Ipa27Activity). Progress, validation and failure text from Ipa27 itself stays in
+         that class on purpose: it is plain Java, so JVM tests read the words. -->
+    <string name="ipa27_menu_label">Install apps from .ipa files…</string>
+    <string name="ipa27_back_link">‹ iOS 27</string>
+    <string name="ipa27_title">Apps from .ipa files</string>
+    <string name="ipa27_intro_body">Pick one or more .ipa files. Each one is copied and signed on this phone, and iOS 27 installs it the next time it starts, then puts it on its home screen. An app that cannot be installed says why and is not tried again.</string>
+    <string name="ipa27_choose_button">Choose .ipa files</string>
+    <string name="ipa27_stop_button">Stop</string>
+    <string name="ipa27_no_file_picker_toast">This phone has no file picker</string>
+    <string name="ipa27_fallback_label">an .ipa</string>
+    <string name="ipa27_starting_status">Starting</string>
+    <string name="ipa27_file_open_error">the file could not be opened</string>
+    <!-- %1$s: the app's name (with its version, if any) -->
+    <string name="ipa27_added_status">%1$s waits for iOS 27\'s next start.</string>
+    <!-- %1$s: the file's name; %2$s: why it was not added -->
+    <string name="ipa27_not_added_status">%1$s was not added: %2$s</string>
+    <!-- %1$s: the file's name -->
+    <string name="ipa27_adding_status">Adding %1$s</string>
+    <!-- %1$s: the file's name; %2$d: how many more picked files wait after it -->
+    <plurals name="ipa27_adding_more_status">
+        <item quantity="one">Adding %1$s \u0020·\u0020 %2$d more after it</item>
+        <item quantity="other">Adding %1$s \u0020·\u0020 %2$d more after it</item>
+    </plurals>
+    <string name="ipa27_rooted_note">iOS 27 starts with root on this phone. Its apps are installed at that start as well; what happened shows here once the phone is back in Android.</string>
+    <string name="ipa27_running_installing_note">iOS 27 is running. Apps added now are installed at its next start.</string>
+    <string name="ipa27_running_restart_note">iOS 27 is running. Turn it off and start it again to install the apps that wait.</string>
+    <string name="ipa27_empty_body">No apps yet.</string>
+    <!-- %1$s: the app's bundle identifier; %2$s: its unpacked size, as Ipa27.gb() gives it -->
+    <string name="ipa27_row_detail_body">%1$s \u0020·\u0020 %2$s on iOS 27</string>
+    <!-- %1$s: the installer's current step; %2$d: progress percentage (0 to 100) -->
+    <string name="ipa27_installing_pct_status">%1$s \u0020·\u0020 %2$d %%</string>
+    <string name="ipa27_installed_status">Installed: on iOS 27\'s home screen</string>
+    <!-- %1$s: why the app was not installed -->
+    <string name="ipa27_failed_status">Not installed: %1$s</string>
+    <string name="ipa27_waiting_turn_status">Waiting its turn in this start</string>
+    <string name="ipa27_waiting_start_status">Waits for iOS 27\'s next start</string>
+    <!-- %1$d: how many Mach-O programs were signed on this phone -->
+    <plurals name="ipa27_signed_body">
+        <item quantity="one">%1$d program signed on this phone</item>
+        <item quantity="other">%1$d programs signed on this phone</item>
+    </plurals>
+    <!-- %1$d: how many Mach-O programs were signed on this phone -->
+    <plurals name="ipa27_signed_no_debug_body">
+        <item quantity="one">%1$d program signed on this phone (debugging entitlement off, as iOS needs without Developer Mode)</item>
+        <item quantity="other">%1$d programs signed on this phone (debugging entitlement off, as iOS needs without Developer Mode)</item>
+    </plurals>
+    <!-- %1$d: how many system-only entitlements were removed before signing -->
+    <plurals name="ipa27_signed_system_off_body">
+        <item quantity="one">%1$d entitlement only Apple\'s own programs may have left out</item>
+        <item quantity="other">%1$d entitlements only Apple\'s own programs may have left out</item>
+    </plurals>
+    <!-- %1$s: the signed programs summary; %2$s: the removed system-only entitlements summary -->
+    <string name="ipa27_signed_with_system_off_body">%1$s; %2$s</string>
+    <string name="ipa27_remove_button">Remove</string>
+    <string name="ipa27_remove_busy_toast">iOS 27 may be installing it now: remove it once iOS 27 is off</string>
+    <!-- %1$s: the error message -->
+    <string name="ipa27_remove_failed_toast">Not removed: %1$s</string>
 </resources>
