@@ -101,7 +101,7 @@ final class HostedAccountDialog {
                 error.setText(why);
                 return;
             }
-            error.setText("Making the account…");
+            error.setText(R.string.hosted_account_making_status);
             d.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
             boolean login = auto.isChecked();
             new Thread(() -> {
@@ -112,7 +112,7 @@ final class HostedAccountDialog {
                 } catch (HostedMacAccount.Refused e) {
                     bad = e.getMessage();
                 } catch (IOException | RuntimeException e) {
-                    bad = "The account could not be saved: " + e.getMessage();
+                    bad = a.getString(R.string.hosted_account_save_failed_error, e.getMessage());
                 }
                 String shown = bad;
                 a.runOnUiThread(() -> {

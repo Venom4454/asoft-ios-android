@@ -21,7 +21,7 @@ final class HostedCpuDraw {
         new Ask(a).setTitle(HostedGate.cpuDrawTitle(s))
                 .setMessage(warning)
                 .setPositiveButton(HostedGate.CPU_DRAW_YES, (d, w) -> go.run())
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .show();
     }
 
@@ -37,7 +37,7 @@ final class HostedCpuDraw {
                     HostedPrefs.setCpuDrawConfirmed(a, s);
                     go.run();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .show();
     }
 }

@@ -19,11 +19,9 @@ final class MemoryBeforeStart {
         return String.format(Locale.ROOT, "%.1f GB", b / 1e9);
     }
 
-    static String statsText(String what, long total, long avail, long need) {
-        String s = "Free " + gb(avail) + " of " + gb(total) + "  ·  " + what + " takes about " + gb(need) + ".";
-        return s + (avail < need
-                ? "\nMemory is short: Android may close the app, and work that was not saved is lost."
-                : "\nEnough for the start.");
+    private static String statsText(Activity a, String what, long total, long avail, long need) {
+        return a.getString(avail < need ? R.string.memory_before_stats_short_body : R.string.memory_before_stats_enough_body,
+                gb(avail), gb(total), what, gb(need));
     }
 
     /**
@@ -89,7 +87,7 @@ final class MemoryBeforeStart {
         box.setOrientation(LinearLayout.VERTICAL);
         int p = Ui.dp(a, 20);
         box.setPadding(p, Ui.dp(a, 6), p, 0);
-        TextView stats = Ui.text(a, box, statsText(what, total, avail, need), 15, Ui.TEXT);
+        TextView stats = Ui.text(a, box, statsText(a, what, total, avail, need), 15, Ui.TEXT);
         String advice = advice(what, swap, HostedRam.named(what) == null ? 0 : HostedPrefs.ramMiB(a, HostedRam.named(what)));
         if (!advice.isEmpty()) {
             TextView tip = Ui.text(a, box, advice.substring(1), 13, Ui.DIM);
@@ -97,25 +95,23 @@ final class MemoryBeforeStart {
         }
         TextView summary = Ui.text(a, box, "", 12.5f, Ui.FAINT);
         summary.setPadding(0, Ui.dp(a, 8), 0, 0);
-        TextView top = Ui.text(a, box, "Reading what holds the memory…", 12.5f, Ui.DIM);
+        TextView top = Ui.text(a, box, a.getString(R.string.memory_before_reading_status), 12.5f, Ui.DIM);
         top.setPadding(0, Ui.dp(a, 12), 0, 0);
         TextView result = Ui.text(a, box, "", 13, Ui.DIM);
         result.setPadding(0, Ui.dp(a, 10), 0, 0);
         LinearLayout actions = new LinearLayout(a);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setPadding(0, Ui.dp(a, 14), 0, 0);
-        TextView kill = Ui.capsule(a, "Kill background", true, null);
+        TextView kill = Ui.capsule(a, a.getString(R.string.memory_before_kill_button), true, null);
         actions.addView(kill);
         box.addView(actions);
-        TextView note = Ui.text(a, box, "Kill background ends the other apps' cached processes; their notifications stay. "
-                + "Android 14 and later do it through the Wireless debugging pairing; without one, Android 13 and "
-                + "older still let this app end its own background processes.", 11.5f, Ui.FAINT);
+        TextView note = Ui.text(a, box, a.getString(R.string.memory_before_kill_note), 11.5f, Ui.FAINT);
         note.setPadding(0, Ui.dp(a, 10), 0, 0);
         Ask.Shown dlg = new Ask(a)
-                .setTitle("Memory before " + what)
+                .setTitle(a.getString(R.string.memory_before_title, what))
                 .setView(box)
-                .setPositiveButton("Start", (d, w) -> go.run())
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.memory_before_start_button, (d, w) -> go.run())
+                .setNegativeButton(R.string.common_cancel, null)
                 .create();
         kill.setOnClickListener(v -> free(a, what, need, total, stats, summary, top, result, kill));
         dlg.show();
@@ -127,7 +123,7 @@ final class MemoryBeforeStart {
             MemoryCleaner.Info i = MemoryCleaner.info(a, 6, 30_000);
             a.runOnUiThread(() -> {
                 if (!a.isDestroyed()) {
-                    top.setText(i.top.isEmpty() ? "No process list came back." : i.top);
+                    top.setText(i.top.isEmpty() ? a.getString(R.string.memory_before_no_list_status) : i.top);
                     summary.setText(i.summary);
                 }
             });
@@ -138,7 +134,7 @@ final class MemoryBeforeStart {
                              TextView top, TextView result, TextView kill) {
         kill.setEnabled(false);
         result.setTextColor(Ui.DIM);
-        result.setText("Killing the other apps' background processes…");
+        result.setText(R.string.memory_before_killing_status);
         new Thread(() -> {
             try {
                 long[] r = MemoryCleaner.freeNow(a, 30_000);
@@ -148,11 +144,10 @@ final class MemoryBeforeStart {
                     if (a.isDestroyed()) {
                         return;
                     }
-                    stats.setText(statsText(what, total, now, need));
+                    stats.setText(statsText(a, what, total, now, need));
                     result.setTextColor(r[1] > r[0] ? Ui.GREEN : Ui.ORANGE);
-                    result.setText(String.format(Locale.ROOT, "Kill background: %d MB -> %d MB (freed %d MB)",
-                            r[0], r[1], r[1] - r[0]));
-                    top.setText(i.top.isEmpty() ? "No process list came back." : i.top);
+                    result.setText(a.getString(R.string.memory_before_kill_result_status, r[0], r[1], r[1] - r[0]));
+                    top.setText(i.top.isEmpty() ? a.getString(R.string.memory_before_no_list_status) : i.top);
                     summary.setText(i.summary);
                     kill.setEnabled(true);
                 });
@@ -162,7 +157,7 @@ final class MemoryBeforeStart {
                         return;
                     }
                     result.setTextColor(Ui.RED);
-                    result.setText("Could not free memory: " + e.getMessage());
+                    result.setText(a.getString(R.string.memory_before_kill_failed_error, e.getMessage()));
                     kill.setEnabled(true);
                 });
             }
