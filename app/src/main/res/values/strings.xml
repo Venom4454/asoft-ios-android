@@ -275,4 +275,27 @@
     <string name="ipa27_remove_busy_toast">iOS 27 may be installing it now: remove it once iOS 27 is off</string>
     <!-- %1$s: the error message -->
     <string name="ipa27_remove_failed_toast">Not removed: %1$s</string>
+
+    <!-- Child process limit screen (HostedLimitActivity). What HostedLimitText itself gives stays in that class on
+         purpose: it is plain Java, so HostedPhantomTest pins the words. Wireless debugging pairing prompts shared with
+         Settings reuse settings_wadb_*. -->
+    <string name="hosted_limit_checking_status">Checking…</string>
+    <!-- %1$s: the system's name (such as iOS 27 or macOS) -->
+    <string name="hosted_limit_can_start_body">%1$s can start now: go back and tap Start.</string>
+    <string name="hosted_limit_undo_button">Undo</string>
+    <string name="hosted_limit_check_again_button">Check again</string>
+    <string name="hosted_limit_back_button">Back</string>
+    <string name="hosted_limit_settings_title">In Settings</string>
+    <string name="hosted_limit_app_way_title">Or let the app do it</string>
+    <string name="hosted_limit_needs_android_11_body">Needs Android 11 or later.</string>
+    <!-- %1$s: which two systems cannot run at once, as HostedRules.onlyOne() gives it -->
+    <string name="hosted_limit_only_one_toast">%1$s: turn the other off first</string>
+    <!-- %1$s: the system's name (such as iOS 27 or macOS); %2$s: the error message -->
+    <string name="hosted_limit_start_failed_toast">%1$s could not be started: %2$s</string>
+    <string name="hosted_limit_wadb_off_toast">Turn Wireless debugging on first (Developer options, on Wi-Fi).</string>
+    <string name="hosted_limit_reading_toast">Reading the settings…</string>
+    <string name="hosted_limit_lift_confirm_button">Lift it</string>
+    <string name="hosted_limit_changing_toast">Changing the settings…</string>
+    <string name="hosted_limit_undoing_toast">Putting the settings back…</string>
+    <string name="hosted_limit_pair_message">1. Tap Pair: Developer options open.\n2. Wireless debugging (needs Wi-Fi): on, then \"Pair device with pairing code\".\n3. A notification of this app asks for the six digits: type them there, without leaving that screen.\n4. Come back here and tap Check again.\n\nOnly this app, on this phone, uses the pairing.</string>
 </resources>
