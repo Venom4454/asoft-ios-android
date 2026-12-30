@@ -21,9 +21,7 @@ import java.util.function.Supplier;
  * rows and A takes one, as in any dialog.
  */
 final class HostedPadSettings {
-    static final String NOTE = "Meta Quest Touch controllers pair with a headset only; PS VR2 Sense controllers are not expected to work.";
-    static final String REMOTES = "Mouse: move, click to pinch, wheel to scroll, right click for Home\nR1 (held) on a VR remote: its own trigger and touchpad pinch";
-    static final String[] AIR = {"Off", "While its button is held", "Always"};
+    private static final int[] AIR = {R.string.settings_toggle_off, R.string.controller_air_held_label, R.string.controller_air_always_label};
 
     private HostedPadSettings() {
     }
@@ -34,20 +32,22 @@ final class HostedPadSettings {
         PadMapping m = d == null ? PadMapping.defaults(true, PadMap.Z_RZ) : HostedPad.load(a, d);
         LinearLayout col = column(a);
         if (d != null) {
-            row(a, col, () -> "Buttons\u2026", () -> buttons(a, name, HostedPad.model(d), d));
-            row(a, col, () -> "Sensitivity\u2026", () -> HostedSensitivity.show(a, d, 0));
+            row(a, col, () -> a.getString(R.string.controller_buttons_row), () -> buttons(a, name, HostedPad.model(d), d));
+            row(a, col, () -> a.getString(R.string.controller_sensitivity_row), () -> HostedSensitivity.show(a, d, 0));
         }
         if (HostedPrefs.visionHoverKernel(a)) {
-            row(a, col, () -> "visionOS's pointer follows the ring: " + (HostedPrefs.visionOwnPointer(a) ? "On" : "Off"),
+            row(a, col, () -> a.getString(R.string.controller_pointer_ring_row,
+                            a.getString(HostedPrefs.visionOwnPointer(a) ? R.string.settings_toggle_on : R.string.settings_toggle_off)),
                     () -> HostedPrefs.setVisionOwnPointer(a, !HostedPrefs.visionOwnPointer(a)));
         }
-        row(a, col, () -> "Turning: " + (HostedPrefs.padSteps(a) ? "30\u00b0 steps" : "Smooth"),
+        row(a, col, () -> a.getString(R.string.controller_turning_row,
+                        a.getString(HostedPrefs.padSteps(a) ? R.string.controller_turning_steps_label : R.string.controller_turning_smooth_label)),
                 () -> HostedPrefs.setPadSteps(a, !HostedPrefs.padSteps(a)));
-        row(a, col, () -> "Air pointer: " + AIR[HostedPrefs.padAir(a)],
+        row(a, col, () -> a.getString(R.string.controller_air_pointer_row, a.getString(AIR[HostedPrefs.padAir(a)])),
                 () -> HostedPrefs.setPadAir(a, (HostedPrefs.padAir(a) + 1) % AIR.length));
-        TextView list = Ui.text(a, col, m.list(HostedPad.has(d), walks) + "\n" + REMOTES + "\n\n" + NOTE, 14, Ui.TEXT);
+        TextView list = Ui.text(a, col, a.getString(R.string.controller_list_body, m.list(HostedPad.has(d), walks)), 14, Ui.TEXT);
         list.setPadding(0, Ui.dp(a, 8), 0, 0);
-        new Ask(a).setTitle(name).setView(scroll(a, col)).setPositiveButton("Done", null).show();
+        new Ask(a).setTitle(name).setView(scroll(a, col)).setPositiveButton(R.string.logs_done_button, null).show();
     }
 
     private interface Change {
@@ -64,27 +64,30 @@ final class HostedPadSettings {
     private static void buttons(Activity a, String name, String model, InputDevice d) {
         LinearLayout col = column(a);
         PadMapping.Has has = HostedPad.has(d);
-        row(a, col, () -> "Test a button or stick\u2026", () -> test(a));
+        row(a, col, () -> a.getString(R.string.controller_test_row), () -> test(a));
         for (PadMapping.Work w : PadMapping.Work.values()) {
-            row(a, col, () -> w.label + ": " + HostedPad.load(a, d).stick(w).label(), () -> learn(a, d, null, w, () -> redraw(col)));
+            row(a, col, () -> a.getString(R.string.controller_binding_row, w.label, HostedPad.load(a, d).stick(w).label()),
+                    () -> learn(a, d, null, w, () -> redraw(col)));
         }
         for (PadMapping.Action action : PadMapping.Action.values()) {
-            row(a, col, () -> action == PadMapping.Action.NONE ? "Take a button's work away\u2026"
-                            : action.label + ": " + HostedPad.load(a, d).buttonsOf(action, has),
+            row(a, col, () -> action == PadMapping.Action.NONE ? a.getString(R.string.controller_unassign_row)
+                            : a.getString(R.string.controller_binding_row, action.label, HostedPad.load(a, d).buttonsOf(action, has)),
                     () -> learn(a, d, action, null, () -> redraw(col)));
         }
         for (PadMapping.Work w : PadMapping.Work.values()) {
             for (boolean down : new boolean[] {false, true}) {
-                row(a, col, () -> "Invert " + w.label.toLowerCase(java.util.Locale.ROOT) + (down ? " up/down: " : " left/right: ")
-                                + (HostedPad.load(a, d).inverted(w, down) ? "On" : "Off"),
+                row(a, col, () -> a.getString(down ? R.string.controller_invert_vertical_row : R.string.controller_invert_horizontal_row,
+                                w.label.toLowerCase(java.util.Locale.ROOT),
+                                a.getString(HostedPad.load(a, d).inverted(w, down) ? R.string.settings_toggle_on : R.string.settings_toggle_off)),
                         () -> change(a, d, c -> c.invert(w, down, !c.inverted(w, down))));
             }
         }
-        row(a, col, () -> "Back to default", () -> {
+        row(a, col, () -> a.getString(R.string.controller_reset_row), () -> {
             HostedPrefs.setPadMap(a, model, null);
             redraw(col);
         });
-        new Ask(a).setTitle(name + ": buttons").setView(scroll(a, col)).setPositiveButton("Done", null).show();
+        new Ask(a).setTitle(a.getString(R.string.controller_buttons_title, name)).setView(scroll(a, col))
+                .setPositiveButton(R.string.logs_done_button, null).show();
     }
 
     /** "Press the button or push the stick you want": the controller's next key or push, for @action or for @work. */
@@ -149,10 +152,10 @@ final class HostedPadSettings {
         int pad = Ui.dp(a, 20);
         col.setPadding(pad, pad, pad, pad);
         col.setBackgroundColor(0xff1c1c1e);
-        Ui.text(a, col, (work != null ? work.label : action.label) + "\n\nPress the button or push the stick you want.", 16, Ui.TEXT);
-        row(a, col, () -> "Cancel", null).setOnClickListener(v -> dialog.dismiss());
+        Ui.text(a, col, a.getString(R.string.controller_learn_message, work != null ? work.label : action.label), 16, Ui.TEXT);
+        row(a, col, () -> a.getString(R.string.common_cancel), null).setOnClickListener(v -> dialog.dismiss());
         if (work != null) {
-            row(a, col, () -> "No stick", null).setOnClickListener(v -> {
+            row(a, col, () -> a.getString(R.string.controller_no_stick_button), null).setOnClickListener(v -> {
                 change(a, of, c -> {
                     String said = c.assign(work, PadMapping.Stick.NO_STICK);
                     if (said != null) {
@@ -224,9 +227,9 @@ final class HostedPadSettings {
         int pad = Ui.dp(a, 20);
         col.setPadding(pad, pad, pad, pad);
         col.setBackgroundColor(0xff1c1c1e);
-        Ui.text(a, col, "Press a button or move a stick. Touch Done to leave.", 16, Ui.TEXT);
+        Ui.text(a, col, a.getString(R.string.controller_test_body), 16, Ui.TEXT);
         line[0] = Ui.text(a, col, seen.text(), 16, Ui.TEXT);
-        row(a, col, () -> "Done", null).setOnClickListener(v -> dialog.dismiss());
+        row(a, col, () -> a.getString(R.string.logs_done_button), null).setOnClickListener(v -> dialog.dismiss());
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         dialog.setContentView(col);
         dialog.show();
