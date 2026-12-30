@@ -788,6 +788,7 @@ public class HostedScreenActivity extends Activity {
         showCover();
         showBoot(before);
         keepDisplay();
+        updateHead();                               // the cameras wait for the guest's picture
         Log.i(TAG, "screen: cover " + (want == COVER_NONE ? "hidden" : want == COVER_OFF ? "shown: " + HostedService.system().shortName + "'s display is off" : "shown: starting"));
     }
 
@@ -1380,7 +1381,8 @@ public class HostedScreenActivity extends Activity {
     /** The sensor runs only while this screen is resumed, not the small window, and head tracking is on. */
     private void updateHead() {
         if (head != null) {
-            head.setWalking(HostedWalkMode.on(this));       // changed in the visionOS settings only: this screen was away then
+            // changed in the visionOS settings only (this screen was away then), or the guest's picture came or went
+            head.setWalking(guestShown() && HostedWalkMode.on(this));
             head.setRunning(resumed && !small && HostedPrefs.headTracking(this));
         }
         if (pad != null) {
@@ -1397,10 +1399,19 @@ public class HostedScreenActivity extends Activity {
         }
     }
 
-    /** The camera behind visionOS: ARCore's while Walking runs, else the phone's own; closed while the screen is away. */
+    /**
+     * The guest's own picture is what is seen: it has drawn (pollCover) and its display is on. The cameras (the Room's, ARCore's) are closed
+     * until then: nobody sees them behind the boot screen, and their threads run beside the guest's start. On the S25 (2026-12-30) the two
+     * starts with the camera open stood still for minutes in the guest's device matching.
+     */
+    private boolean guestShown() {
+        return bootLooked && coverState == COVER_NONE;
+    }
+
+    /** The camera behind visionOS: ARCore's while Walking runs, else the phone's own; closed while the screen or the guest's picture is away. */
     private void updateCamera() {
         if (camera != null) {
-            camera.setSource(cameraFeed.choose(resumed && !small && VisionCameraMode.on(this), head == null ? null : head.walkCamera()));
+            camera.setSource(cameraFeed.choose(resumed && !small && guestShown() && VisionCameraMode.on(this), head == null ? null : head.walkCamera()));
         }
     }
 
