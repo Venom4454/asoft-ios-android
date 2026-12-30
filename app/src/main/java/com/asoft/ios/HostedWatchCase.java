@@ -95,7 +95,7 @@ final class HostedWatchCase extends ViewGroup {
         d = density;
         setWillNotDraw(false);
         setBackgroundColor(Color.BLACK);
-        setContentDescription("Apple Watch: the Digital Crown (Home) and the side button are on its right");
+        setContentDescription(c.getString(R.string.hosted_screen_watch_case_desc));
     }
 
     private float dp(float v) {

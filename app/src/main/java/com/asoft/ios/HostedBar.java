@@ -100,9 +100,9 @@ final class HostedBar {
     private long downAt;
     private boolean moved;
 
-    /** iOS 27's words come from the resources; another system's are said with its own name. */
-    private String word(int ios27, String other) {
-        return HostedService.system().ios27() ? activity.getString(ios27) : other;
+    /** iOS 27's words keep their existing resources; another system's are formatted with its own name. */
+    private String word(int ios27, int other) {
+        return HostedService.system().ios27() ? activity.getString(ios27) : activity.getString(other, name);
     }
 
     /** The bar's height with @buttons buttons, the handle among them: 44 dp each and 3 dp of padding at both ends. */
@@ -130,7 +130,7 @@ final class HostedBar {
         ll.setMarginEnd(left ? 0 : dp(2));
         tab.addView(line, ll);
         tab.setLayoutParams(new LinearLayout.LayoutParams(dp(STRIP_DP), dp(LINE_LONG_DP + 16)));
-        tab.setContentDescription(Brand.NAME + " bar");
+        tab.setContentDescription(a.getString(R.string.hosted_bar_tab_desc, Brand.NAME));
         tab.setOnTouchListener(this::onHandleTouch);
         // Android's back swipe starts on this edge too: the strip is the bar's (far under the 200 dp an app may keep)
         tab.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
@@ -149,9 +149,9 @@ final class HostedBar {
         bar.addView(handle);
         items = new BarButtons(a);
         items.addView(button(R.drawable.ic_bar_home, activity.getString(R.string.hosted_bar_home_desc), actions::home));
-        items.addView(button(R.drawable.ic_bar_power, word(R.string.hosted_bar_side_desc, "Side button: lock or wake " + name), actions::sideButton));
+        items.addView(button(R.drawable.ic_bar_power, word(R.string.hosted_bar_side_desc, R.string.hosted_bar_side_system_desc), actions::sideButton));
         if (withHead) {
-            headButton = button(R.drawable.ic_bar_head, "Head: tap to look straight ahead, long press to turn head tracking on or off",
+            headButton = button(R.drawable.ic_bar_head, activity.getString(R.string.hosted_bar_head_desc),
                     this::tapHead);
             headButton.setOnLongClickListener(v -> {
                 v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -162,7 +162,7 @@ final class HostedBar {
             items.addView(headButton);
         }
         if (HostedService.system().vision()) {
-            ImageButton goggles = button(R.drawable.ic_bar_goggles, "Goggles: tap to put the phone into goggles, long press to fit the lenses",
+            ImageButton goggles = button(R.drawable.ic_bar_goggles, activity.getString(R.string.hosted_bar_goggles_desc),
                     actions::goggles);
             goggles.setOnLongClickListener(v -> {
                 v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -170,20 +170,20 @@ final class HostedBar {
                 return true;
             });
             items.addView(goggles);
-            slidersButton = button(R.drawable.ic_bar_sliders, "Controller sensitivity", actions::sensitivity);
+            slidersButton = button(R.drawable.ic_bar_sliders, activity.getString(R.string.hosted_bar_sensitivity_desc), actions::sensitivity);
             slidersButton.setVisibility(View.GONE);
             items.addView(slidersButton);
         }
-        touchLockButton = button(R.drawable.ic_bar_touch, word(R.string.hosted_bar_touch_desc, "Touch lock: touches do not reach " + name),
+        touchLockButton = button(R.drawable.ic_bar_touch, word(R.string.hosted_bar_touch_desc, R.string.hosted_bar_touch_system_desc),
                 this::toggleTouchLock);
         items.addView(touchLockButton);
         if (withKeyboard) {
-            items.addView(button(R.drawable.ic_bar_keyboard, "Keyboard: Android's own, with the Mac keys", actions::keyboard));
+            items.addView(button(R.drawable.ic_bar_keyboard, activity.getString(R.string.hosted_bar_keyboard_desc), actions::keyboard));
         }
-        pinButton = button(R.drawable.ic_bar_pin, word(R.string.hosted_bar_pin_desc, "Pin the app: Android's edge swipes stay away from " + name),
+        pinButton = button(R.drawable.ic_bar_pin, word(R.string.hosted_bar_pin_desc, R.string.hosted_bar_pin_system_desc),
                 this::togglePin);
         items.addView(pinButton);
-        items.addView(button(R.drawable.ic_bar_off, word(R.string.hosted_bar_off_desc, "Turn " + name + " off"), this::askTurnOff));
+        items.addView(button(R.drawable.ic_bar_off, word(R.string.hosted_bar_off_desc, R.string.hosted_bar_off_system_desc), this::askTurnOff));
         // its own width: the default (as wide as the bar) would cut the second column
         bar.addView(items, new LinearLayout.LayoutParams(-2, -2));
         show(prefs().getBoolean("bar-open", false));
@@ -210,22 +210,24 @@ final class HostedBar {
         return "Side bar when closed: " + slimLabel(slim) + "\u2026";
     }
 
+    private static String slimLabel(Context c, boolean slim) {
+        return c.getString(slim ? R.string.hosted_bar_slim_thin_label : R.string.hosted_bar_slim_round_label);
+    }
+
     /** The settings' question; @changed runs after a choice. */
     static void askSlim(Activity a, Runnable changed) {
         boolean on = slim(a);
         new Ask(a)
-                .setTitle("Side bar when closed: " + slimLabel(on))
-                .setMessage("The bar on the edge of a running system's screen has Home, the side button, the touch lock, the pin"
-                        + " and Turn off. Closed, it is a thin line on the edge: tap it or pull it away from the edge to open it,"
-                        + " drag it along the edge to move it. The round button takes more of the screen and is easier to hit.")
-                .setPositiveButton(on ? "Use the round button" : "Use the thin line", (d, w) -> {
+                .setTitle(a.getString(R.string.hosted_bar_slim_title, slimLabel(a, on)))
+                .setMessage(R.string.hosted_bar_slim_message)
+                .setPositiveButton(on ? R.string.hosted_bar_slim_use_round_button : R.string.hosted_bar_slim_use_thin_button, (d, w) -> {
                     setSlim(a, !on);
-                    Toast.makeText(a, "Side bar when closed: " + slimLabel(!on), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, a.getString(R.string.hosted_bar_slim_title, slimLabel(a, !on)), Toast.LENGTH_SHORT).show();
                     if (changed != null) {
                         changed.run();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .show();
     }
 
@@ -525,7 +527,7 @@ final class HostedBar {
             headButton.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             actions.recentre();
         } else {
-            toast("Head tracking off: long press to turn it on");
+            toast(activity.getString(R.string.hosted_bar_head_off_hint_toast));
         }
     }
 
@@ -534,7 +536,7 @@ final class HostedBar {
         HostedPrefs.setHeadTracking(activity, on);
         showHead(on);
         actions.headTracking(on);
-        toast(on ? "Head tracking on" : "Head tracking off");
+        toast(activity.getString(on ? R.string.hosted_bar_head_on_toast : R.string.hosted_bar_head_off_toast));
     }
 
     private void showHead(boolean on) {
@@ -546,7 +548,7 @@ final class HostedBar {
         actions.touchLock(touchLocked);
         touchLockButton.setImageResource(touchLocked ? R.drawable.ic_bar_touch_off : R.drawable.ic_bar_touch);
         showToggles();
-        toast(touchLocked ? word(R.string.hosted_bar_touch_on_toast, "Touch lock on: touches do not reach " + name)
+        toast(touchLocked ? word(R.string.hosted_bar_touch_on_toast, R.string.hosted_bar_touch_on_system_toast)
                 : activity.getString(R.string.hosted_bar_touch_off_toast));
     }
 
@@ -577,9 +579,8 @@ final class HostedBar {
     private void askTurnOff() {
         closeQuestion();
         offQuestion = new Ask(activity)
-                .setTitle(word(R.string.hosted_bar_off_title, "Turn " + name + " off?"))
-                .setMessage(word(R.string.hosted_bar_off_message, name + " is ended the way a power-off ends it: its apps close and its storage"
-                        + " is synced. What is open in it is lost; the next start boots."))
+                .setTitle(word(R.string.hosted_bar_off_title, R.string.hosted_bar_off_system_title))
+                .setMessage(word(R.string.hosted_bar_off_message, R.string.hosted_bar_off_system_message))
                 .setNegativeButton(R.string.common_cancel, null)
                 .setPositiveButton(R.string.hosted_bar_off_confirm_button, (d, w) -> HostedService.stop(activity))
                 .show();

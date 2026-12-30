@@ -59,7 +59,7 @@ final class HostedVisionCrown extends View {
         super(c);
         this.actions = actions;
         density = c.getResources().getDisplayMetrics().density;
-        setContentDescription("Digital Crown: tap for Home, hold to hold it, drag up or down to turn (Adjust Immersion)");
+        setContentDescription(c.getString(R.string.hosted_screen_vision_crown_desc));
     }
 
     private float dp(float v) {

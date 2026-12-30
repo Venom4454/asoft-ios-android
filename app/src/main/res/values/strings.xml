@@ -454,4 +454,50 @@
     <string name="vision_goggles_less_desc">%1$s, less</string>
     <!-- %1$s: the setting label (such as Between the eyes or Picture size) -->
     <string name="vision_goggles_more_desc">%1$s, more</string>
+
+    <!-- Running guest screen, its hardware frame/case controls, and side bar additions (HostedScreenActivity,
+         HostedWatchCase, HostedPhoneFrame, HostedVisionCrown, DuoFoldBar, HostedBar). Existing hosted_bar_* keys stay
+         unchanged; SmallWindow, HostedPrefs.otherScreenHint and HostedBar.slimMenu stay in Java for their JVM unit
+         tests. Reuses common_cancel. -->
+    <!-- %1$s: the guest system's name (such as iOS 27 or macOS) -->
+    <string name="hosted_screen_not_running_toast">%1$s is not running</string>
+    <!-- %1$s: why the camera stopped -->
+    <string name="hosted_screen_camera_stopped_toast">The camera stopped: %1$s</string>
+    <string name="hosted_screen_vision_keyboard_toast">To type with this keyboard, turn visionOS off and start it again</string>
+    <string name="hosted_screen_watch_case_desc">Apple Watch: the Digital Crown (Home) and the side button are on its right</string>
+    <string name="hosted_screen_phone_frame_desc">iPhone 5s: its Home button is below the screen</string>
+    <string name="hosted_screen_vision_crown_desc">Digital Crown: tap for Home, hold to hold it, drag up or down to turn (Adjust Immersion)</string>
+    <!-- %1$d: the fold hinge angle in degrees (0 to 180) -->
+    <string name="hosted_screen_duo_hinge_desc">Hinge, %1$d degrees. Long press for screen options</string>
+
+    <!-- %1$s: the app name (Brand.NAME) -->
+    <string name="hosted_bar_tab_desc">%1$s bar</string>
+    <!-- %1$s: the running system's name (such as macOS, watchOS or visionOS) -->
+    <string name="hosted_bar_side_system_desc">Side button: lock or wake %1$s</string>
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_bar_touch_system_desc">Touch lock: touches do not reach %1$s</string>
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_bar_pin_system_desc">Pin the app: Android\'s edge swipes stay away from %1$s</string>
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_bar_off_system_desc">Turn %1$s off</string>
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_bar_touch_on_system_toast">Touch lock on: touches do not reach %1$s</string>
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_bar_off_system_title">Turn %1$s off?</string>
+    <!-- %1$s: the running system's name -->
+    <string name="hosted_bar_off_system_message">%1$s is ended the way a power-off ends it: its apps close and its storage is synced. What is open in it is lost; the next start boots.</string>
+    <string name="hosted_bar_head_desc">Head: tap to look straight ahead, long press to turn head tracking on or off</string>
+    <string name="hosted_bar_goggles_desc">Goggles: tap to put the phone into goggles, long press to fit the lenses</string>
+    <string name="hosted_bar_sensitivity_desc">Controller sensitivity</string>
+    <string name="hosted_bar_keyboard_desc">Keyboard: Android\'s own, with the Mac keys</string>
+    <string name="hosted_bar_head_off_hint_toast">Head tracking off: long press to turn it on</string>
+    <string name="hosted_bar_head_on_toast">Head tracking on</string>
+    <string name="hosted_bar_head_off_toast">Head tracking off</string>
+    <string name="hosted_bar_slim_thin_label">Thin line</string>
+    <string name="hosted_bar_slim_round_label">Round button</string>
+    <!-- %1$s: the closed side bar style (Thin line or Round button) -->
+    <string name="hosted_bar_slim_title">Side bar when closed: %1$s</string>
+    <string name="hosted_bar_slim_message">The bar on the edge of a running system\'s screen has Home, the side button, the touch lock, the pin and Turn off. Closed, it is a thin line on the edge: tap it or pull it away from the edge to open it, drag it along the edge to move it. The round button takes more of the screen and is easier to hit.</string>
+    <string name="hosted_bar_slim_use_round_button">Use the round button</string>
+    <string name="hosted_bar_slim_use_thin_button">Use the thin line</string>
 </resources>

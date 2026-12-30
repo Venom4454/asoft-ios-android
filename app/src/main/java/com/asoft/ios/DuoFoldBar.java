@@ -80,13 +80,13 @@ final class DuoFoldBar extends View {
     private float at;
     private int digitsOf = -1;
     private String digits = "";
-    /** Every degree's words, so that a moving frame makes none. */
-    private static final String[] DIGITS = new String[181], SAID = new String[181];
+    /** Every degree's digits, and cached accessible descriptions, so that a moving frame allocates none. */
+    private static final String[] DIGITS = new String[181];
+    private final String[] said = new String[181];
 
     static {
         for (int i = 0; i <= 180; i++) {
             DIGITS[i] = i + "°";
-            SAID[i] = "Hinge, " + i + " degrees";
         }
     }
 
@@ -174,7 +174,10 @@ final class DuoFoldBar extends View {
         if (now != digitsOf) {
             digitsOf = now;
             digits = DIGITS[now];
-            setContentDescription(SAID[now] + ". Long press for screen options");
+            if (said[now] == null) {
+                said[now] = getContext().getString(R.string.hosted_screen_duo_hinge_desc, now);
+            }
+            setContentDescription(said[now]);
         }
     }
 
