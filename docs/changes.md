@@ -3,6 +3,15 @@
 What changed in each release since 0.1.8, as the README said it before it was shortened. The newest is
 first; the 0.1.x entries below it are in the order they came.
 
+New in 0.2.3:
+
+- **iOS 27 starts on phones without pointer authentication (PAC).** 0.2.0 to 0.2.2 let these phones in, but
+  the iOS 27 kernel stopped after about ten seconds (exit 4, "logd exited"): the engine left the first 16 KiB of
+  every iOS program unchanged, and logd has code there (#1490, #1498, #1502, #1510). The PAC of a Galaxy S25
+  Ultra was switched off to try it; no phone whose CPU has none was at hand.
+- **More of the app's texts are ready for translation**: the .ipa installer and the child process limit screen
+  (#1500, #1508).
+
 New in 0.2.2:
 
 - **A works report for every system.** After ten good minutes a system's menu has **Send a works report**,
