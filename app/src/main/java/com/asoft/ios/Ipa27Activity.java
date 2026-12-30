@@ -34,7 +34,6 @@ import java.util.List;
  * again is a new try. The copying goes on when the page is left (a static job), and the page shows it again when it comes back.
  */
 public class Ipa27Activity extends Activity {
-    static final String MENU_ITEM = "Install apps from .ipa files…";
     private static final int PICK = 1;
     private static final long POLL_MS = 700;
 
@@ -87,15 +86,13 @@ public class Ipa27Activity extends Activity {
         col.setPadding(dp(22), dp(18), dp(22), dp(28));
         scroll.addView(col);
 
-        TextView back = Ui.link(this, "‹ iOS 27", Ui.LINK, v -> finish());
+        TextView back = Ui.link(this, getString(R.string.ipa27_back_link), Ui.LINK, v -> finish());
         back.setPadding(0, dp(6), dp(12), dp(6));
         col.addView(back, new LinearLayout.LayoutParams(-2, -2));
-        TextView title = Ui.text(this, col, "Apps from .ipa files", 30, Ui.TEXT);
+        TextView title = Ui.text(this, col, getString(R.string.ipa27_title), 30, Ui.TEXT);
         title.setTypeface(Ui.MEDIUM);
         title.setLayoutParams(Ui.top(dp(8)));
-        TextView sub = Ui.text(this, col, "Pick one or more .ipa files. Each one is copied and signed on this phone, and iOS 27 "
-                + "installs it the next time it starts, then puts it on its home screen. An app that cannot be installed says why "
-                + "and is not tried again.", 15, Ui.DIM);
+        TextView sub = Ui.text(this, col, getString(R.string.ipa27_intro_body), 15, Ui.DIM);
         sub.setLayoutParams(Ui.top(dp(8)));
         sub.setLineSpacing(0, 1.15f);
 
@@ -107,7 +104,7 @@ public class Ipa27Activity extends Activity {
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setGravity(Gravity.CENTER_VERTICAL);
-        actions.addView(Ui.capsule(this, "Choose .ipa files", false, v -> pick()));
+        actions.addView(Ui.capsule(this, getString(R.string.ipa27_choose_button), false, v -> pick()));
         col.addView(actions, Ui.top(dp(20)));
 
         // the file being added now
@@ -127,7 +124,7 @@ public class Ipa27Activity extends Activity {
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, dp(4));
         blp.topMargin = dp(10);
         addingBox.addView(bar, blp);
-        TextView stop = Ui.link(this, "Stop", Ui.RED, v -> {
+        TextView stop = Ui.link(this, getString(R.string.ipa27_stop_button), Ui.RED, v -> {
             synchronized (JOB_LOCK) {
                 if (job != null) {
                     job.cancel = true;
@@ -172,7 +169,7 @@ public class Ipa27Activity extends Activity {
         try {
             startActivityForResult(i, PICK);
         } catch (android.content.ActivityNotFoundException e) {
-            Toast.makeText(this, "This phone has no file picker", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.ipa27_no_file_picker_toast, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -229,12 +226,14 @@ public class Ipa27Activity extends Activity {
                     return;
                 }
             }
-            String name = "an .ipa";
+            String name = app.getString(R.string.ipa27_fallback_label);
+            String logName = "an .ipa";
             long size = -1;
             try (Cursor c = cr.query(u, new String[] {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {
                 if (c != null && c.moveToFirst()) {
                     if (!c.isNull(0)) {
                         name = c.getString(0);
+                        logName = name;
                     }
                     if (!c.isNull(1)) {
                         size = c.getLong(1);
@@ -245,30 +244,34 @@ public class Ipa27Activity extends Activity {
             }
             j.cancel = false;
             j.name = name;
-            j.text = "Starting";
+            j.text = app.getString(R.string.ipa27_starting_status);
             j.pct = 0;
             final String fileName = name;
             String result;
             try (InputStream in = cr.openInputStream(u)) {
                 if (in == null) {
-                    throw new IOException("the file could not be opened");
+                    AppLog.note(app, "ipa: " + logName + " was not added: the file could not be opened");
+                    result = app.getString(R.string.ipa27_not_added_status, fileName, app.getString(R.string.ipa27_file_open_error));
+                } else {
+                    // the installer's add-on part beside the list: the rooted mode's session script reads it from there
+                    try (InputStream a = app.getAssets().open(Ipa27.ADDON_ASSET)) {
+                        Ipa27.keepAddon(dir, Io.readAll(a));
+                    }
+                    Ipa27.Item it = Ipa27.add(dir, in, size, logName, (what, pct) -> {
+                        j.text = what;
+                        j.pct = pct;
+                    }, () -> j.cancel, () -> app.getFilesDir().getUsableSpace());
+                    String appLabel = it.version.isEmpty() ? it.name : it.name + " " + it.version;
+                    result = app.getString(R.string.ipa27_added_status, appLabel);
+                    AppLog.note(app, "ipa: added " + it.bundle + " " + it.version + " from " + logName + ": " + Ipa27.gb(it.ipaSize)
+                            + ", unpacks to " + Ipa27.gb(it.unpacked) + ", " + it.signed + " Mach-O signed, " + it.hashes.size()
+                            + " CDHash(es)" + (it.taskAllowOff > 0 ? ", get-task-allow off" : "")
+                            + (it.systemOff > 0 ? ", " + it.systemOff + " system-only entitlement(s) left out" : ""));
                 }
-                // the installer's add-on part beside the list: the rooted mode's session script reads it from there
-                try (InputStream a = app.getAssets().open(Ipa27.ADDON_ASSET)) {
-                    Ipa27.keepAddon(dir, Io.readAll(a));
-                }
-                Ipa27.Item it = Ipa27.add(dir, in, size, fileName, (what, pct) -> {
-                    j.text = what;
-                    j.pct = pct;
-                }, () -> j.cancel, () -> app.getFilesDir().getUsableSpace());
-                result = it.name + (it.version.isEmpty() ? "" : " " + it.version) + " waits for iOS 27's next start.";
-                AppLog.note(app, "ipa: added " + it.bundle + " " + it.version + " from " + fileName + ": " + Ipa27.gb(it.ipaSize)
-                        + ", unpacks to " + Ipa27.gb(it.unpacked) + ", " + it.signed + " Mach-O signed, " + it.hashes.size()
-                        + " CDHash(es)" + (it.taskAllowOff > 0 ? ", get-task-allow off" : "")
-                        + (it.systemOff > 0 ? ", " + it.systemOff + " system-only entitlement(s) left out" : ""));
             } catch (IOException | RuntimeException e) {
-                result = fileName + " was not added: " + (e.getMessage() == null ? e.toString() : e.getMessage());
-                AppLog.note(app, "ipa: " + result);
+                String why = e.getMessage() == null ? e.toString() : e.getMessage();
+                AppLog.note(app, "ipa: " + logName + " was not added: " + why);
+                result = app.getString(R.string.ipa27_not_added_status, fileName, why);
             }
             j.said = j.said.isEmpty() ? result : j.said + "\n" + result;
         }
@@ -288,7 +291,9 @@ public class Ipa27Activity extends Activity {
         if (j != null) {
             addingBox.setVisibility(View.VISIBLE);
             int waiting = j.left.size();
-            addingName.setText("Adding " + j.name + (waiting > 0 ? "  ·  " + waiting + " more after it" : ""));
+            addingName.setText(waiting > 0
+                    ? getResources().getQuantityString(R.plurals.ipa27_adding_more_status, waiting, j.name, waiting)
+                    : getString(R.string.ipa27_adding_status, j.name));
             addingText.setText(j.text);
             setFill(addingFill, addingBar, j.pct);
         } else {
@@ -311,14 +316,13 @@ public class Ipa27Activity extends Activity {
         }
         List<String> notes = new ArrayList<>();
         if (StartChoice.Mode.of(new RootedPrefs(this).startMode()) == StartChoice.Mode.ROOTED) {
-            notes.add("iOS 27 starts with root on this phone. Its apps are installed at that start as well; what happened shows "
-                    + "here once the phone is back in Android.");
+            notes.add(getString(R.string.ipa27_rooted_note));
         }
         Ipa27.Live live = Ipa27.LIVE;
         if (running && Ipa27.inboxInUse) {
-            notes.add("iOS 27 is running. Apps added now are installed at its next start.");
+            notes.add(getString(R.string.ipa27_running_installing_note));
         } else if (running) {
-            notes.add("iOS 27 is running. Turn it off and start it again to install the apps that wait.");
+            notes.add(getString(R.string.ipa27_running_restart_note));
         }
         notice.setVisibility(notes.isEmpty() ? View.GONE : View.VISIBLE);
         notice.setText(String.join("\n\n", notes));
@@ -338,7 +342,7 @@ public class Ipa27Activity extends Activity {
         shown = key.toString();
         list.removeAllViews();
         if (items.isEmpty()) {
-            TextView none = Ui.text(this, list, "No apps yet.", 15, Ui.FAINT);
+            TextView none = Ui.text(this, list, getString(R.string.ipa27_empty_body), 15, Ui.FAINT);
             none.setLayoutParams(Ui.top(dp(16)));
             return;
         }
@@ -355,7 +359,7 @@ public class Ipa27Activity extends Activity {
         list.addView(r);
         TextView name = Ui.text(this, r, it.name + (it.version.isEmpty() ? "" : "  " + it.version), 17, Ui.TEXT);
         name.setTypeface(Ui.MEDIUM);
-        TextView detail = Ui.text(this, r, it.bundle + "  ·  " + Ipa27.gb(it.unpacked) + " on iOS 27", 13, Ui.FAINT);
+        TextView detail = Ui.text(this, r, getString(R.string.ipa27_row_detail_body, it.bundle, Ipa27.gb(it.unpacked)), 13, Ui.FAINT);
         detail.setLayoutParams(Ui.top(dp(2)));
 
         LinearLayout state = new LinearLayout(this);
@@ -375,16 +379,16 @@ public class Ipa27Activity extends Activity {
         String text;
         if (now) {
             color = Ui.ORANGE;
-            text = live.text + (live.pct >= 0 ? "  ·  " + live.pct + " %" : "");
+            text = live.pct >= 0 ? getString(R.string.ipa27_installing_pct_status, live.text, live.pct) : live.text;
         } else if (Ipa27.INSTALLED.equals(it.state)) {
             color = Ui.GREEN;
-            text = "Installed: on iOS 27's home screen";
+            text = getString(R.string.ipa27_installed_status);
         } else if (Ipa27.FAILED.equals(it.state)) {
             color = Ui.RED;
-            text = "Not installed: " + it.why;
+            text = getString(R.string.ipa27_failed_status, it.why);
         } else {
             color = Ui.DIM;
-            text = running && Ipa27.inboxInUse ? "Waiting its turn in this start" : "Waits for iOS 27's next start";
+            text = getString(running && Ipa27.inboxInUse ? R.string.ipa27_waiting_turn_status : R.string.ipa27_waiting_start_status);
         }
         Ui.dot(this, dot, color);
         line.setText(text);
@@ -401,21 +405,26 @@ public class Ipa27Activity extends Activity {
             setFill(fill, bar, live.pct);
         }
         if (it.signed > 0 && !Ipa27.INSTALLED.equals(it.state)) {
-            TextView signed = Ui.text(this, r, it.signed + (it.signed == 1 ? " program" : " programs") + " signed on this phone"
-                    + (it.taskAllowOff > 0 ? " (debugging entitlement off, as iOS needs without Developer Mode)" : "")
-                    + (it.systemOff > 0 ? "; " + it.systemOff + " entitlement" + (it.systemOff == 1 ? "" : "s")
-                            + " only Apple's own programs may have left out" : ""), 12.5f, Ui.FAINT);
+            String signedText = getResources().getQuantityString(
+                    it.taskAllowOff > 0 ? R.plurals.ipa27_signed_no_debug_body : R.plurals.ipa27_signed_body,
+                    it.signed, it.signed);
+            if (it.systemOff > 0) {
+                String systemOffText = getResources().getQuantityString(
+                        R.plurals.ipa27_signed_system_off_body, it.systemOff, it.systemOff);
+                signedText = getString(R.string.ipa27_signed_with_system_off_body, signedText, systemOffText);
+            }
+            TextView signed = Ui.text(this, r, signedText, 12.5f, Ui.FAINT);
             signed.setLayoutParams(Ui.top(dp(6)));
         }
         boolean removable = Ipa27.FAILED.equals(it.state) || Ipa27.QUEUED.equals(it.state) && !Ipa27.inboxInUse;
         if (removable) {
-            TextView rm = Ui.link(this, "Remove", Ui.RED, v -> {
+            TextView rm = Ui.link(this, getString(R.string.ipa27_remove_button), Ui.RED, v -> {
                 try {
                     if (!Ipa27.remove(dir(), it.id)) {
-                        Toast.makeText(this, "iOS 27 may be installing it now: remove it once iOS 27 is off", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, R.string.ipa27_remove_busy_toast, Toast.LENGTH_LONG).show();
                     }
                 } catch (IOException e) {
-                    Toast.makeText(this, "Not removed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.ipa27_remove_failed_toast, e.getMessage()), Toast.LENGTH_LONG).show();
                 }
                 shown = "";
                 render();

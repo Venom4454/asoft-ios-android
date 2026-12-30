@@ -943,7 +943,7 @@ final class HostedPanel implements HomeSystem {
     }
 
     private Row ipaRow() {
-        return Row.of(Ipa27Activity.MENU_ITEM, "", () -> activity.startActivity(new Intent(activity, Ipa27Activity.class)));
+        return Row.of(activity.getString(R.string.ipa27_menu_label), "", () -> activity.startActivity(new Intent(activity, Ipa27Activity.class)));
     }
 
     /**
