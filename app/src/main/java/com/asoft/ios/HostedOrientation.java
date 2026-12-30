@@ -26,7 +26,7 @@ final class HostedOrientation {
     /** The orientation to request for @system, given the set's turn in quarter turns (RootedBootFrame.setTurn, 0 to 3). */
     static int forSystem(HostedSystem system, int setTurn) {
         if (system == HostedSystem.DUO) {
-            return ActivityInfo.SCREEN_ORIENTATION_SENSOR;     // the fold bar's way; a fixed screen asks for its own (DuoMode)
+            return ActivityInfo.SCREEN_ORIENTATION_USER;     // the fold bar's way; a fixed screen asks for its own (DuoMode)
         }
         if (system == HostedSystem.VISIONOS) {
             // a headset's picture is wide (1920 x 1080), upright: the sensor picks between the two landscapes, whatever the set's turn

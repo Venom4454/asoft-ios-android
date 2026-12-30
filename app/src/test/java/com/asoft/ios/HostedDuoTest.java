@@ -98,7 +98,7 @@ public class HostedDuoTest {
         assertEquals("the hinge is where it was left", 110f, bar.startAngle(110f), 0f);
         assertEquals(180f, one.startAngle(20f), 0f);
         assertEquals(0f, side.startAngle(110f), 0f);
-        assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR, bar.orientation());
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER, bar.orientation());
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, one.orientation());
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE, side.orientation());
     }

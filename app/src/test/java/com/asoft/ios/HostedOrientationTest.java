@@ -33,6 +33,14 @@ public class HostedOrientationTest {
         }
     }
 
+    /** SENSOR would turn the picture with Android's rotation lock on (issue 1513). */
+    @Test
+    public void theDuoKeepsToTheRotationLock() {
+        for (int turn = 0; turn < 4; turn++) {
+            assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER, HostedOrientation.forSystem(HostedSystem.DUO, turn));
+        }
+    }
+
     @Test
     public void visionosIsLandscapeWhateverTheTurn() throws IOException {
         for (int turn = 0; turn < 4; turn++) {

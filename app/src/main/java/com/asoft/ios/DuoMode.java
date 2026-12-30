@@ -145,7 +145,8 @@ final class DuoMode {
     }
 
     int orientation() {
-        return way != Way.ONE ? ActivityInfo.SCREEN_ORIENTATION_SENSOR
+        // (USER turns with the phone as SENSOR does, but keeps still while Android's rotation lock is on: issue 1513)
+        return way != Way.ONE ? ActivityInfo.SCREEN_ORIENTATION_USER
                 : screen.upright ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
     }
 
