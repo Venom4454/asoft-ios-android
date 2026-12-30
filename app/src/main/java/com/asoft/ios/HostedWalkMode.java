@@ -78,41 +78,36 @@ final class HostedWalkMode {
     static String value(Context c) {
         int s = state(c);
         if (!engine(c)) {
-            return "Not in this version";
+            return c.getString(R.string.vision_walk_not_in_version_status);
         }
-        return on(c) ? "On" : s == READY ? "Off" : s == OLD ? "Needs an update" : "Not on this phone";
+        return c.getString(on(c) ? R.string.settings_toggle_on : s == READY ? R.string.settings_toggle_off
+                : s == OLD ? R.string.vision_walk_needs_update_status : R.string.vision_walk_not_on_phone_status);
     }
 
     /** The settings row was tapped. */
     static void tap(Activity a) {
         int s = state(a);
         if (!engine(a)) {
-            new Ask(a).setTitle("Walking").setMessage("This version's engine cannot move the head. Head tracking works seated.")
-                    .setPositiveButton("OK", null).show();
+            new Ask(a).setTitle(R.string.vision_walk_title).setMessage(R.string.vision_walk_no_engine_message)
+                    .setPositiveButton(R.string.common_ok, null).show();
         } else if (s != READY) {
-            new Ask(a).setTitle("Walking")
-                    .setMessage((s == MISSING ? "Walking needs Google Play Services for AR, which is not on this phone (or is turned off)."
-                            : "Walking needs a newer Google Play Services for AR than this phone has: update it in the Play Store.")
-                            + " Head tracking works without it, seated.")
-                    .setPositiveButton("OK", null).show();
+            new Ask(a).setTitle(R.string.vision_walk_title)
+                    .setMessage(s == MISSING ? R.string.vision_walk_missing_ar_message : R.string.vision_walk_old_ar_message)
+                    .setPositiveButton(R.string.common_ok, null).show();
         } else if (on(a)) {
             HostedPrefs.setWalking(a, false);
-            Toast.makeText(a, "Walking off: the camera stays closed", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, R.string.vision_walk_off_toast, Toast.LENGTH_SHORT).show();
         } else {
-            new Ask(a).setTitle("Turn Walking on?")
-                    .setMessage("Lean, crouch and walk, and you move in visionOS too. The camera is on while visionOS is on the screen; this app "
-                            + "does not store or send its pictures. The phone gets warmer and the battery lasts less. Walk only where nothing "
-                            + "is in the way.\n\n"
-                            + "This application runs on Google Play Services for AR (ARCore), which is provided by Google LLC and governed by the "
-                            + "Google Privacy Policy.")
-                    .setPositiveButton("Turn on", (d, w) -> {
+            new Ask(a).setTitle(R.string.vision_walk_confirm_title)
+                    .setMessage(R.string.vision_walk_confirm_message)
+                    .setPositiveButton(R.string.common_turn_on, (d, w) -> {
                         if (camera(a)) {
                             turnOn(a);
                         } else {
                             a.requestPermissions(new String[] {Manifest.permission.CAMERA}, REQ_CAMERA);
                         }
                     })
-                    .setNegativeButton("Cancel", null).show();
+                    .setNegativeButton(R.string.common_cancel, null).show();
         }
     }
 
@@ -121,13 +116,13 @@ final class HostedWalkMode {
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
             turnOn(a);
         } else {
-            Toast.makeText(a, "Walking stays off: it needs the camera. Android's settings for this app can allow it.", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, R.string.vision_walk_camera_denied_toast, Toast.LENGTH_LONG).show();
         }
     }
 
     private static void turnOn(Activity a) {
         HostedPrefs.setWalking(a, true);
-        Toast.makeText(a, "Walking on", Toast.LENGTH_SHORT).show();
+        Toast.makeText(a, R.string.vision_walk_on_toast, Toast.LENGTH_SHORT).show();
     }
 
     /**

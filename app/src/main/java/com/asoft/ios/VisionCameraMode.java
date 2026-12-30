@@ -26,29 +26,26 @@ final class VisionCameraMode {
     }
 
     static String value(Context c) {
-        return on(c) ? "Phone's camera" : "Living room";
+        return c.getString(on(c) ? R.string.vision_room_camera_label : R.string.vision_room_living_room_label);
     }
 
     /** The settings row was tapped. */
     static void tap(Activity a) {
         if (on(a)) {
             HostedPrefs.setVisionCamera(a, false);
-            Toast.makeText(a, "Living room, from the next start of visionOS", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, R.string.vision_room_living_room_toast, Toast.LENGTH_SHORT).show();
             return;
         }
-        new Ask(a).setTitle("Use your own room?")
-                .setMessage("visionOS shows what the phone's camera sees in place of its living room. The camera is on while visionOS is on the "
-                        + "screen; this app does not store or send its pictures. The phone gets warmer and the battery lasts less. With Walking "
-                        + "on, the room's picture is narrower.\n\n"
-                        + "Experimental. It begins with the next start of visionOS.")
-                .setPositiveButton("Use the camera", (d, w) -> {
+        new Ask(a).setTitle(R.string.vision_room_confirm_title)
+                .setMessage(R.string.vision_room_confirm_message)
+                .setPositiveButton(R.string.vision_room_confirm_button, (d, w) -> {
                     if (allowed(a)) {
                         turnOn(a);
                     } else {
                         a.requestPermissions(new String[] {Manifest.permission.CAMERA}, REQ_CAMERA);
                     }
                 })
-                .setNegativeButton("Cancel", null).show();
+                .setNegativeButton(R.string.common_cancel, null).show();
     }
 
     /** The answer to the camera question. */
@@ -56,12 +53,12 @@ final class VisionCameraMode {
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
             turnOn(a);
         } else {
-            Toast.makeText(a, "The living room stays: the camera was not allowed. Android's settings for this app can allow it.", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, R.string.vision_room_camera_denied_toast, Toast.LENGTH_LONG).show();
         }
     }
 
     private static void turnOn(Activity a) {
         HostedPrefs.setVisionCamera(a, true);
-        Toast.makeText(a, "Phone's camera, from the next start of visionOS", Toast.LENGTH_SHORT).show();
+        Toast.makeText(a, R.string.vision_room_camera_toast, Toast.LENGTH_SHORT).show();
     }
 }

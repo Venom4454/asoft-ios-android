@@ -401,4 +401,57 @@
     <string name="controller_test_hits_status">Hit %1$d of %2$d</string>
     <!-- %1$d: yaw angle in degrees; %2$d: pitch angle in degrees -->
     <string name="controller_test_look_status">Look %1$d° left, %2$d° up</string>
+
+    <!-- visionOS walking, room camera, VR controller pairing and phone goggles (HostedWalkMode, VisionCameraMode,
+         HostedVrRemote, HostedGoggles). Reuses common_ok, common_cancel, common_turn_on, logs_done_button,
+         settings_toggle_on, settings_toggle_off and hosted_display_zoom_percent_label. -->
+    <string name="vision_walk_title">Walking</string>
+    <string name="vision_walk_not_in_version_status">Not in this version</string>
+    <string name="vision_walk_needs_update_status">Needs an update</string>
+    <string name="vision_walk_not_on_phone_status">Not on this phone</string>
+    <string name="vision_walk_no_engine_message">This version\'s engine cannot move the head. Head tracking works seated.</string>
+    <string name="vision_walk_missing_ar_message">Walking needs Google Play Services for AR, which is not on this phone (or is turned off). Head tracking works without it, seated.</string>
+    <string name="vision_walk_old_ar_message">Walking needs a newer Google Play Services for AR than this phone has: update it in the Play Store. Head tracking works without it, seated.</string>
+    <string name="vision_walk_off_toast">Walking off: the camera stays closed</string>
+    <string name="vision_walk_confirm_title">Turn Walking on?</string>
+    <string name="vision_walk_confirm_message">Lean, crouch and walk, and you move in visionOS too. The camera is on while visionOS is on the screen; this app does not store or send its pictures. The phone gets warmer and the battery lasts less. Walk only where nothing is in the way.\n\nThis application runs on Google Play Services for AR (ARCore), which is provided by Google LLC and governed by the Google Privacy Policy.</string>
+    <string name="vision_walk_camera_denied_toast">Walking stays off: it needs the camera. Android\'s settings for this app can allow it.</string>
+    <string name="vision_walk_on_toast">Walking on</string>
+
+    <string name="vision_room_camera_label">Phone\'s camera</string>
+    <string name="vision_room_living_room_label">Living room</string>
+    <string name="vision_room_living_room_toast">Living room, from the next start of visionOS</string>
+    <string name="vision_room_confirm_title">Use your own room?</string>
+    <string name="vision_room_confirm_message">visionOS shows what the phone\'s camera sees in place of its living room. The camera is on while visionOS is on the screen; this app does not store or send its pictures. The phone gets warmer and the battery lasts less. With Walking on, the room\'s picture is narrower.\n\nExperimental. It begins with the next start of visionOS.</string>
+    <string name="vision_room_confirm_button">Use the camera</string>
+    <string name="vision_room_camera_denied_toast">The living room stays: the camera was not allowed. Android\'s settings for this app can allow it.</string>
+    <string name="vision_room_camera_toast">Phone\'s camera, from the next start of visionOS</string>
+
+    <string name="vision_vr_paired_message">visionOS connects to this controller while it is on the screen.</string>
+    <string name="vision_vr_forget_button">Forget it</string>
+    <string name="vision_vr_keep_button">Keep</string>
+    <string name="vision_vr_pair_title">Pair a VR controller</string>
+    <string name="vision_vr_pair_message">For the Samsung Gear VR controller and the Google Daydream controller. Wake it (hold its Home button), then tap Search. Android asks for the Nearby devices permission.\n\nGamepads and Bluetooth remotes are paired in Android\'s Bluetooth settings instead.</string>
+    <string name="vision_vr_search_button">Search</string>
+    <string name="vision_vr_permission_denied_toast">Not searched: it needs the Nearby devices permission</string>
+    <string name="vision_vr_bluetooth_off_toast">Turn Bluetooth on first</string>
+    <string name="vision_vr_none_found_toast">No VR controller found: wake it and search again</string>
+    <string name="vision_vr_searching_toast">Searching for the controller…</string>
+    <!-- %1$s: the VR controller's Bluetooth device name -->
+    <string name="vision_vr_found_toast">Found %1$s: it works while visionOS is on the screen</string>
+
+    <string name="vision_goggles_glass_desc">Goggles: a tap clicks at the pointer, holding and turning the head drags, holding still for one second is Home, two seconds leave</string>
+    <string name="vision_goggles_enter_head_toast">Look ahead and press once. Then press to click, hold and turn to drag; hold still 1 s for Home, 2 s to leave.</string>
+    <string name="vision_goggles_enter_toast">Press to click, hold 1 s for Home, 2 s to leave.</string>
+    <string name="vision_goggles_unsupported_toast">The goggles\' picture cannot be drawn on this phone</string>
+    <string name="vision_goggles_title">Goggles</string>
+    <string name="vision_goggles_adjust_message">If you see double, change the distance until the two pictures become one.</string>
+    <string name="vision_goggles_eyes_label">Between the eyes</string>
+    <!-- %1$d: distance between the lenses in millimetres -->
+    <string name="vision_goggles_mm_value">%1$d mm</string>
+    <string name="vision_goggles_size_label">Picture size</string>
+    <!-- %1$s: the setting label (such as Between the eyes or Picture size) -->
+    <string name="vision_goggles_less_desc">%1$s, less</string>
+    <!-- %1$s: the setting label (such as Between the eyes or Picture size) -->
+    <string name="vision_goggles_more_desc">%1$s, more</string>
 </resources>

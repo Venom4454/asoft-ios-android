@@ -109,8 +109,7 @@ final class HostedGoggles {
         this.screen = screen;
         this.host = host;
         glass = new View(activity);
-        glass.setContentDescription("Goggles: a tap clicks at the pointer, holding and turning the head drags, holding still for one "
-                + "second is Home, two seconds leave");
+        glass.setContentDescription(activity.getString(R.string.vision_goggles_glass_desc));
         homeReady = () -> glass.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
         glass.setOnTouchListener((v, e) -> touched(e));
         glass.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> send());
@@ -175,8 +174,7 @@ final class HostedGoggles {
         frame.addView(glass, frame.indexOfChild(picture) + 1,
                 new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         host.gogglesShown(true);
-        toast(head ? "Look ahead and press once. Then press to click, hold and turn to drag; hold still 1 s for Home, 2 s to leave."
-                : "Press to click, hold 1 s for Home, 2 s to leave.");
+        toast(activity.getString(head ? R.string.vision_goggles_enter_head_toast : R.string.vision_goggles_enter_toast));
         Log.i(TAG, "goggles: on");
     }
 
@@ -214,7 +212,7 @@ final class HostedGoggles {
         if (state < 0 || state == 0 && screen.picture() && !screen.ownBuffers() && SystemClock.uptimeMillis() - since > NO_PICTURE_MS) {
             Log.i(TAG, "goggles: not possible here (state " + state + ", own buffers " + screen.ownBuffers() + ")");
             leave();
-            toast("The goggles' picture cannot be drawn on this phone");
+            toast(activity.getString(R.string.vision_goggles_unsupported_toast));
         }
     }
 
@@ -278,17 +276,19 @@ final class HostedGoggles {
     static void adjust(Activity a) {
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
-        row(a, col, "Between the eyes", v -> v + " mm", HostedPrefs.goggleEyes(a), 1, v -> {
-            HostedPrefs.setGoggleEyes(a, v);
-            return HostedPrefs.goggleEyes(a);
-        });
-        row(a, col, "Picture size", v -> v + " %", HostedPrefs.goggleSize(a), HostedLens.SIZE_STEP, v -> {
-            HostedPrefs.setGoggleSize(a, v);
-            return HostedPrefs.goggleSize(a);
-        });
-        new Ask(a).setTitle("Goggles")
-                .setMessage("If you see double, change the distance until the two pictures become one.")
-                .setView(col).setPositiveButton("Done", null).show();
+        row(a, col, a.getString(R.string.vision_goggles_eyes_label), v -> a.getString(R.string.vision_goggles_mm_value, v),
+                HostedPrefs.goggleEyes(a), 1, v -> {
+                    HostedPrefs.setGoggleEyes(a, v);
+                    return HostedPrefs.goggleEyes(a);
+                });
+        row(a, col, a.getString(R.string.vision_goggles_size_label), v -> a.getString(R.string.hosted_display_zoom_percent_label, v),
+                HostedPrefs.goggleSize(a), HostedLens.SIZE_STEP, v -> {
+                    HostedPrefs.setGoggleSize(a, v);
+                    return HostedPrefs.goggleSize(a);
+                });
+        new Ask(a).setTitle(R.string.vision_goggles_title)
+                .setMessage(R.string.vision_goggles_adjust_message)
+                .setView(col).setPositiveButton(R.string.logs_done_button, null).show();
     }
 
     private static void row(Activity a, LinearLayout to, String label, IntFunction<String> words, int now, int step, IntUnaryOperator keep) {
@@ -297,11 +297,11 @@ final class HostedGoggles {
         TextView name = Ui.text(a, row, label, 16, Ui.TEXT);
         name.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         int[] value = {now};
-        TextView less = sign(a, row, "\u2212", label + ", less");
+        TextView less = sign(a, row, "\u2212", a.getString(R.string.vision_goggles_less_desc, label));
         TextView number = Ui.text(a, row, words.apply(now), 16, Ui.TEXT);
         number.setGravity(Gravity.CENTER);
         number.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 72), ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView more = sign(a, row, "+", label + ", more");
+        TextView more = sign(a, row, "+", a.getString(R.string.vision_goggles_more_desc, label));
         less.setOnClickListener(v -> number.setText(words.apply(value[0] = keep.applyAsInt(value[0] - step))));
         more.setOnClickListener(v -> number.setText(words.apply(value[0] = keep.applyAsInt(value[0] + step))));
         to.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 52)));
