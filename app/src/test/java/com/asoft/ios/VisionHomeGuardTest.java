@@ -34,6 +34,25 @@ public class VisionHomeGuardTest {
         assertTrue(g.press(4000, 50));
     }
 
+    /** The S25 on 2026-12-30: visionOS opened Home itself at 58.6 s, the press at 59.6 closed it, and it never came. */
+    @Test
+    public void afterAStartHomeComesByItself() {
+        VisionHomeGuard g = new VisionHomeGuard();
+        g.shown(52_000);
+        assertFalse(g.press(59_607, 0));
+        assertFalse(g.press(61_652, 4));
+        assertTrue("Home is there: the press closes it", g.press(78_000, 43));
+        g.shown(100_000);
+        assertTrue("it never came", g.press(100_000 + VisionHomeGuard.OWN_MS, 0));
+    }
+
+    @Test
+    public void afterAWakeOverAWindowThePressGoes() {
+        VisionHomeGuard g = new VisionHomeGuard();
+        g.shown(1000);
+        assertTrue(g.press(2000, 192));
+    }
+
     @Test
     public void overAWindowToo() {
         VisionHomeGuard g = new VisionHomeGuard();

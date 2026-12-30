@@ -785,6 +785,9 @@ public class HostedScreenActivity extends Activity {
             duoCase.asleep(want == COVER_OFF);
         }
         coverSince = SystemClock.uptimeMillis();
+        if (want == COVER_NONE) {
+            homeGuard.shown(coverSince);
+        }
         showCover();
         showBoot(before);
         keepDisplay();
