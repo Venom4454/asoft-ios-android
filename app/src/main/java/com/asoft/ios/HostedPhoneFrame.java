@@ -59,7 +59,7 @@ final class HostedPhoneFrame extends ViewGroup {
     void setFinish(int f) {
         if (f != finish) {
             finish = f;
-            setContentDescription(f < 0 ? null : "iPhone 5s: its Home button is below the screen");
+            setContentDescription(f < 0 ? null : getContext().getString(R.string.hosted_screen_phone_frame_desc));
             requestLayout();
             invalidate();
         }

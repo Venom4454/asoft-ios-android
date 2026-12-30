@@ -172,7 +172,7 @@ public class HostedScreenActivity extends Activity {
         preview = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 && getIntent().getBooleanExtra("preview", false);
         if (!HostedService.running() && !preview) {
             // a restore from Recents after the guest ended: nothing to show, and nothing to start from here
-            Toast.makeText(this, HostedService.system().name + " is not running", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.hosted_screen_not_running_toast, HostedService.system().name), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -241,7 +241,8 @@ public class HostedScreenActivity extends Activity {
             if (overCamera) {
                 cameraFeed = new VisionCameraFeed(() -> new VisionCamera2(this, VisionCameraWarp.GUEST_TAN_X), VisionWalkCamera::new);
                 camera = new VisionCameraView(this, getWindowManager().getDefaultDisplay(),
-                        new File(session, "camera-tune"), why -> Toast.makeText(this, "The camera stopped: " + why, Toast.LENGTH_LONG).show());
+                        new File(session, "camera-tune"),
+                        why -> Toast.makeText(this, getString(R.string.hosted_screen_camera_stopped_toast, why), Toast.LENGTH_LONG).show());
                 frame.addView(camera, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             }
             frame.addView(screenView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -1286,7 +1287,7 @@ public class HostedScreenActivity extends Activity {
                 && HostedKeyboards.isKeyboard(event.getDevice())
                 && screenView.hardwareKey(event.getScanCode(), action == KeyEvent.ACTION_DOWN, event.getRepeatCount())) {
             if (pad != null && action == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0 && !HostedService.visionKeyboard()) {
-                Toast.makeText(this, "To type with this keyboard, turn visionOS off and start it again", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.hosted_screen_vision_keyboard_toast, Toast.LENGTH_SHORT).show();
             }
             return true;
         }
