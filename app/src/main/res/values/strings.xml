@@ -349,4 +349,56 @@
     <string name="hosted_display_sharper_unavailable_body" formatted="false">Only at 100 % and 125 %. Under that, iOS 27 always draws two pixels for each point.</string>
     <!-- %1$s: the sharper picture setting label; %2$s: its current state description -->
     <string name="hosted_display_sharper_desc">%1$s. %2$s</string>
+
+    <!-- Controller settings and sensitivity (HostedPadSettings, HostedSensitivity, HostedPadField). Button/stick names,
+         mapping summaries and live test readouts from PadMapping and PadSeen stay in those classes on purpose: they are
+         plain Java, so JVM tests pin the words. Reuses common_cancel, logs_done_button, settings_toggle_on and
+         settings_toggle_off. -->
+    <string name="controller_buttons_row">Buttons…</string>
+    <string name="controller_sensitivity_row">Sensitivity…</string>
+    <!-- %1$s: On or Off -->
+    <string name="controller_pointer_ring_row">visionOS\'s pointer follows the ring: %1$s</string>
+    <string name="controller_turning_steps_label">30° steps</string>
+    <string name="controller_turning_smooth_label">Smooth</string>
+    <!-- %1$s: the turning mode (30° steps or Smooth) -->
+    <string name="controller_turning_row">Turning: %1$s</string>
+    <string name="controller_air_held_label">While its button is held</string>
+    <string name="controller_air_always_label">Always</string>
+    <!-- %1$s: Off, While its button is held, or Always -->
+    <string name="controller_air_pointer_row">Air pointer: %1$s</string>
+    <!-- %1$s: the controller's current button and stick list, as PadMapping.list() gives it -->
+    <string name="controller_list_body">%1$s\nMouse: move, click to pinch, wheel to scroll, right click for Home\nR1 (held) on a VR remote: its own trigger and touchpad pinch\n\nMeta Quest Touch controllers pair with a headset only; PS VR2 Sense controllers are not expected to work.</string>
+    <!-- %1$s: the controller's name -->
+    <string name="controller_buttons_title">%1$s: buttons</string>
+    <string name="controller_test_row">Test a button or stick…</string>
+    <!-- %1$s: a role, action or slider label; %2$s: its current assignment or value -->
+    <string name="controller_binding_row">%1$s: %2$s</string>
+    <string name="controller_unassign_row">Take a button\'s work away…</string>
+    <!-- %1$s: stick role name (lowercase, as PadMapping.Work gives it); %2$s: On or Off -->
+    <string name="controller_invert_vertical_row">Invert %1$s up/down: %2$s</string>
+    <!-- %1$s: stick role name (lowercase, as PadMapping.Work gives it); %2$s: On or Off -->
+    <string name="controller_invert_horizontal_row">Invert %1$s left/right: %2$s</string>
+    <string name="controller_reset_row">Back to default</string>
+    <!-- %1$s: the stick role or action label being assigned -->
+    <string name="controller_learn_message">%1$s\n\nPress the button or push the stick you want.</string>
+    <string name="controller_no_stick_button">No stick</string>
+    <string name="controller_test_body">Press a button or move a stick. Touch Done to leave.</string>
+    <!-- %1$s: the controller's name -->
+    <string name="controller_sensitivity_title">Sensitivity: %1$s</string>
+    <string name="controller_sensitivity_intro_body">Move the sticks, pinch the dots. D-pad: choose and change, B: back.</string>
+    <string name="controller_left_stick_label">Left stick</string>
+    <string name="controller_right_stick_label">Right stick</string>
+    <string name="controller_pointer_speed_label">Pointer speed</string>
+    <string name="controller_look_speed_label">Look speed</string>
+    <string name="controller_dead_zone_left_label">Dead zone, left stick</string>
+    <string name="controller_dead_zone_right_label">Dead zone, right stick</string>
+    <string name="controller_curve_label">Curve (even ... gentle start)</string>
+    <!-- %1$d: percentage value -->
+    <string name="controller_percent_value">%1$d%%</string>
+    <!-- %1$s: On or Off -->
+    <string name="controller_sensitivity_invert_look_row">Invert look up/down: %1$s</string>
+    <!-- %1$d: targets hit so far; %2$d: total number of targets -->
+    <string name="controller_test_hits_status">Hit %1$d of %2$d</string>
+    <!-- %1$d: yaw angle in degrees; %2$d: pitch angle in degrees -->
+    <string name="controller_test_look_status">Look %1$d° left, %2$d° up</string>
 </resources>

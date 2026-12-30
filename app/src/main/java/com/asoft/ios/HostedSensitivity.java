@@ -107,8 +107,8 @@ final class HostedSensitivity implements PadCore.Out {
         });
         LinearLayout page = new LinearLayout(a);
         page.setOrientation(LinearLayout.VERTICAL);
-        Ui.text(a, page, "Sensitivity: " + device.getName(), 18, Ui.TEXT);
-        Ui.text(a, page, "Move the sticks, pinch the dots. D-pad: choose and change, B: back.", 13, Ui.DIM);
+        Ui.text(a, page, a.getString(R.string.controller_sensitivity_title, device.getName()), 18, Ui.TEXT);
+        Ui.text(a, page, a.getString(R.string.controller_sensitivity_intro_body), 13, Ui.DIM);
 
         // the field has the guest picture's shape: the ring goes over it as fast as over visionOS
         int w = wide ? (int) (screen.widthPixels * 0.42) - 2 * pad : screen.widthPixels - 2 * pad;
@@ -124,8 +124,8 @@ final class HostedSensitivity implements PadCore.Out {
         page.addView(box, lp);
 
         LinearLayout sticks = new LinearLayout(a);
-        left = new HostedStickGauge(a, "Left stick");
-        right = new HostedStickGauge(a, "Right stick");
+        left = new HostedStickGauge(a, a.getString(R.string.controller_left_stick_label));
+        right = new HostedStickGauge(a, a.getString(R.string.controller_right_stick_label));
         sticks.addView(left, new LinearLayout.LayoutParams(0, Ui.dp(a, 96), 1));
         sticks.addView(right, new LinearLayout.LayoutParams(0, Ui.dp(a, 96), 1));
         page.addView(sticks, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -135,10 +135,11 @@ final class HostedSensitivity implements PadCore.Out {
         for (Row r : rows()) {
             slider(col, r);
         }
-        tap(col, () -> "Invert look up/down: " + (mapping.inverted(PadMapping.Work.LOOK, true) ? "On" : "Off"),
+        tap(col, () -> a.getString(R.string.controller_sensitivity_invert_look_row,
+                        a.getString(mapping.inverted(PadMapping.Work.LOOK, true) ? R.string.settings_toggle_on : R.string.settings_toggle_off)),
                 () -> mapping.invert(PadMapping.Work.LOOK, true, !mapping.inverted(PadMapping.Work.LOOK, true)));
-        tap(col, () -> "Back to default", mapping::resetSensitivity);
-        tap(col, () -> "Done", null);
+        tap(col, () -> a.getString(R.string.controller_reset_row), mapping::resetSensitivity);
+        tap(col, () -> a.getString(R.string.logs_done_button), null);
         ScrollView scroll = new ScrollView(a);
         scroll.addView(col);
         int match = ViewGroup.LayoutParams.MATCH_PARENT;
@@ -161,8 +162,8 @@ final class HostedSensitivity implements PadCore.Out {
         dialog.show();
     }
 
-    private static String percent(double share) {
-        return Math.round(share * 100) + "%";
+    private String percent(double share) {
+        return a.getString(R.string.controller_percent_value, Math.round(share * 100));
     }
 
     private static Row row(String name, PadMapping.Scale scale, java.util.function.ToDoubleFunction<PadMapping> get,
@@ -176,14 +177,15 @@ final class HostedSensitivity implements PadCore.Out {
         return r;
     }
 
-    private static List<Row> rows() {
+    private List<Row> rows() {
         List<Row> l = new ArrayList<>();
-        l.add(row("Pointer speed", PadMapping.SPEED, m -> m.speed, (m, v) -> m.speed = v, v -> percent(v / PadMapping.SPEED.normal)));
-        l.add(row("Look speed", PadMapping.LOOK_SPEED, m -> m.look, (m, v) -> m.look = v, HostedSensitivity::percent));
-        l.add(row("Dead zone, left stick", PadMapping.DEAD_ZONE, m -> m.dead, (m, v) -> m.dead = v, HostedSensitivity::percent));
-        l.add(row("Dead zone, right stick", PadMapping.DEAD_ZONE, m -> m.deadRight, (m, v) -> m.deadRight = v,
-                HostedSensitivity::percent));
-        l.add(row("Curve (even ... gentle start)", PadMapping.CURVE, m -> m.curve, (m, v) -> m.curve = v, HostedSensitivity::percent));
+        l.add(row(a.getString(R.string.controller_pointer_speed_label), PadMapping.SPEED, m -> m.speed, (m, v) -> m.speed = v,
+                v -> percent(v / PadMapping.SPEED.normal)));
+        l.add(row(a.getString(R.string.controller_look_speed_label), PadMapping.LOOK_SPEED, m -> m.look, (m, v) -> m.look = v, this::percent));
+        l.add(row(a.getString(R.string.controller_dead_zone_left_label), PadMapping.DEAD_ZONE, m -> m.dead, (m, v) -> m.dead = v, this::percent));
+        l.add(row(a.getString(R.string.controller_dead_zone_right_label), PadMapping.DEAD_ZONE, m -> m.deadRight, (m, v) -> m.deadRight = v,
+                this::percent));
+        l.add(row(a.getString(R.string.controller_curve_label), PadMapping.CURVE, m -> m.curve, (m, v) -> m.curve = v, this::percent));
         return l;
     }
 
@@ -195,7 +197,7 @@ final class HostedSensitivity implements PadCore.Out {
         bar.setFocusable(false);
         col.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 36)));
         shows.add(() -> {
-            words.setText(r.name + ": " + r.say.apply(r.get.applyAsDouble(mapping)));
+            words.setText(a.getString(R.string.controller_binding_row, r.name, r.say.apply(r.get.applyAsDouble(mapping))));
             bar.setProgress(r.scale.position(r.get.applyAsDouble(mapping)));
         });
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {

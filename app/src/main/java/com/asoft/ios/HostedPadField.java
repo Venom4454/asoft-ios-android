@@ -45,9 +45,11 @@ final class HostedPadField extends View {
             c.drawCircle((float) (PadTargets.AT[i][0] * w), (float) (PadTargets.AT[i][1] * h), (float) (PadTargets.RADIUS * w), fill);
         }
         // in the middle at the top: the dots are at the corners and at the centre
-        c.drawText("Hit " + targets.count() + " of " + PadTargets.AT.length, w / 2, 16 * density, words);
+        c.drawText(getContext().getString(R.string.controller_test_hits_status, targets.count(), PadTargets.AT.length),
+                w / 2, 16 * density, words);
         if (yaw != 0 || pitch != 0) {
-            c.drawText("Look " + Math.round(Math.toDegrees(yaw)) + "\u00b0 left, " + Math.round(Math.toDegrees(pitch)) + "\u00b0 up",
+            c.drawText(getContext().getString(R.string.controller_test_look_status,
+                            Math.round(Math.toDegrees(yaw)), Math.round(Math.toDegrees(pitch))),
                     w / 2, 32 * density, words);
         }
     }
