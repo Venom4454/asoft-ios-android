@@ -8,8 +8,8 @@ package com.asoft.ios;
  */
 final class VisionHomeGuard {
     static final long HOLD_MS = 15_000;
-    /** On the S25 Home came 26 s after the first picture (2026-12-30). */
-    static final long OWN_MS = 30_000;
+    /** On the S25 Home came 26 and 36 s after the first picture (2026-12-30), short of memory. */
+    static final long OWN_MS = 60_000;
     /** Points of the picture (of 1296) that may differ in one that stands: a cursor, a clock. */
     private static final int SAME = 4;
 

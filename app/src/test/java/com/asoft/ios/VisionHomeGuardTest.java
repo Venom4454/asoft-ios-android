@@ -41,9 +41,10 @@ public class VisionHomeGuardTest {
         g.shown(52_000);
         assertFalse(g.press(59_607, 0));
         assertFalse(g.press(61_652, 4));
-        assertTrue("Home is there: the press closes it", g.press(78_000, 43));
-        g.shown(100_000);
-        assertTrue("it never came", g.press(100_000 + VisionHomeGuard.OWN_MS, 0));
+        assertFalse("only its side bar is there yet", g.press(90_026, 2));
+        assertTrue("Home is there: the press closes it", g.press(95_000, 43));
+        g.shown(200_000);
+        assertTrue("it never came", g.press(200_000 + VisionHomeGuard.OWN_MS, 0));
     }
 
     @Test
