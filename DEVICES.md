@@ -97,7 +97,7 @@ The rooted mode starts macOS while Android is stopped, and it needs root.
 </details>
 
 <details>
-<summary><b>iOS 16</b>: 3 chips, 3 phones</summary>
+<summary><b>iOS 16</b>: 4 chips, 4 phones</summary>
 
 Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU draws its screen.
 
@@ -106,6 +106,7 @@ Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU dr
 | Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; Wi-Fi and Safari work, but a heavy page can close and load again. |
 | Motorola moto g05 | MT6769V/CB |  | One report: iOS 16 ran 1 h 44 min on Android 15 with 2 GB; first picture after 2 min 8 s; free memory went down to 200 MB. |
 | Sony SOG04 | SM6350 |  | One report: iOS 16 ran 18 min on Android 13 with 2 GB; first picture after 51 s; the phone reached thermal status severe; free memory went down to 317 MB. |
+| OMIX X600 NFC | MT6769H |  | One report: iOS 16 ran 17 min on Android 12 with 2 GB; first picture after 1 min 55 s; free memory went down to 910 MB; the reporter saw 5 to 10 fps. |
 
 </details>
 
@@ -121,7 +122,7 @@ Since 0.2.0 it runs as a program of the app, like iOS 27, and the phone's GPU dr
 </details>
 
 <details>
-<summary><b>iOS 7 (experimental)</b>: 2 chips, 2 phones</summary>
+<summary><b>iOS 7 (experimental)</b>: 3 chips, 3 phones</summary>
 
 New in 0.2.0. It runs inside the app, without root.
 
@@ -129,6 +130,7 @@ New in 0.2.0. It runs inside the app, without root.
 | --- | --- | --- | --- |
 | Samsung SM-S938B | SM8750 | Adreno 830 | One report: the project's own Galaxy S25 Ultra; Safari has opened a page; there is no sound yet. |
 | Motorola moto g05 | MT6769V/CB |  | One report: iOS 7 ran 14 min on Android 15 with 2 GB; first picture after 43 s; free memory went down to 209 MB. |
+| Samsung SM-A075M | MT6789 |  | One report: iOS 7 ran 18 min on Android 17 with 2 GB; first picture after 52 s; the phone reached thermal status severe; free memory went down to 367 MB. |
 
 </details>
 
