@@ -81,16 +81,14 @@ final class HostedVrRemote {
     static void pair(Activity a) {
         if (HostedPrefs.vrRemote(a) != null) {
             new Ask(a).setTitle(HostedPrefs.vrRemoteName(a))
-                    .setMessage("visionOS connects to this controller while it is on the screen.")
-                    .setPositiveButton("Forget it", (d, w) -> HostedPrefs.setVrRemote(a, null, null))
-                    .setNegativeButton("Keep", null).show();
+                    .setMessage(R.string.vision_vr_paired_message)
+                    .setPositiveButton(R.string.vision_vr_forget_button, (d, w) -> HostedPrefs.setVrRemote(a, null, null))
+                    .setNegativeButton(R.string.vision_vr_keep_button, null).show();
             return;
         }
-        new Ask(a).setTitle("Pair a VR controller")
-                .setMessage("For the Samsung Gear VR controller and the Google Daydream controller. Wake it (hold its Home button), then "
-                        + "tap Search. Android asks for the Nearby devices permission.\n\n"
-                        + "Gamepads and Bluetooth remotes are paired in Android's Bluetooth settings instead.")
-                .setPositiveButton("Search", (d, w) -> {
+        new Ask(a).setTitle(R.string.vision_vr_pair_title)
+                .setMessage(R.string.vision_vr_pair_message)
+                .setPositiveButton(R.string.vision_vr_search_button, (d, w) -> {
                     if (permitted(a)) {
                         search(a);
                     } else {
@@ -98,7 +96,7 @@ final class HostedVrRemote {
                                 REQ_BLUETOOTH);
                     }
                 })
-                .setNegativeButton("Cancel", null).show();
+                .setNegativeButton(R.string.common_cancel, null).show();
     }
 
     /** The answer to the permission question. */
@@ -106,7 +104,7 @@ final class HostedVrRemote {
         if (permitted(a)) {
             search(a);
         } else {
-            Toast.makeText(a, "Not searched: it needs the Nearby devices permission", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, R.string.vision_vr_permission_denied_toast, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -118,7 +116,7 @@ final class HostedVrRemote {
     private static void search(Activity a) {
         BluetoothAdapter bt = adapter(a);
         if (bt == null || !bt.isEnabled()) {
-            Toast.makeText(a, "Turn Bluetooth on first", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, R.string.vision_vr_bluetooth_off_toast, Toast.LENGTH_LONG).show();
             return;
         }
         // one that Android already knows does not advertise again
@@ -135,7 +133,7 @@ final class HostedVrRemote {
         Context app = a.getApplicationContext();
         Runnable none = () -> {
             stop(scanner);
-            Toast.makeText(app, "No VR controller found: wake it and search again", Toast.LENGTH_LONG).show();
+            Toast.makeText(app, R.string.vision_vr_none_found_toast, Toast.LENGTH_LONG).show();
         };
         scanning = new ScanCallback() {
             @Override
@@ -150,7 +148,7 @@ final class HostedVrRemote {
         };
         scanner.startScan(scanning);
         UI.postDelayed(none, SCAN_MS);
-        Toast.makeText(app, "Searching for the controller\u2026", Toast.LENGTH_SHORT).show();
+        Toast.makeText(app, R.string.vision_vr_searching_toast, Toast.LENGTH_SHORT).show();
     }
 
     private static void stop(BluetoothLeScanner scanner) {
@@ -166,7 +164,7 @@ final class HostedVrRemote {
 
     private static void found(Context c, String address, String name) {
         HostedPrefs.setVrRemote(c, address, name);
-        Toast.makeText(c, "Found " + name + ": it works while visionOS is on the screen", Toast.LENGTH_LONG).show();
+        Toast.makeText(c, c.getString(R.string.vision_vr_found_toast, name), Toast.LENGTH_LONG).show();
     }
 
     // -- the connection, while visionOS is on the screen
