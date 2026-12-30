@@ -28,19 +28,21 @@ final class HostedRamChoice {
             }
         }
         new Ask(activity)
-                .setTitle(String.format(Locale.ROOT, "%s's memory (this phone: %.1f GB; less leaves Android more)", s.name,
-                        HostedDevice.ramBytes(activity) / 1e9))
+                .setTitle(activity.getString(R.string.hosted_ram_title, s.name,
+                        String.format(Locale.ROOT, "%.1f", HostedDevice.ramBytes(activity) / 1e9)))
                 .setSingleChoiceItems(labels, pick, (d, which) -> {
                     HostedPrefs.setRamMiB(activity, s, ch[which]);
                     d.dismiss();
-                    Toast.makeText(activity, s.name + " gets " + ch[which] / 1024 + " GB"
-                            + (HostedService.running() ? " from its next start." : "."), Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, activity.getString(
+                                    HostedService.running() ? R.string.hosted_ram_next_start_toast : R.string.hosted_ram_saved_toast,
+                                    s.name, ch[which] / 1024),
+                            Toast.LENGTH_LONG).show();
                     if (changed != null) {
                         changed.run();
                     }
                 })
                 .setDisabledItems(off)
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .show();
     }
 }

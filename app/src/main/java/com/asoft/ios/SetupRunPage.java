@@ -54,16 +54,16 @@ final class SetupRunPage {
         left = Ui.text(a, root, "", 13.5f, Ui.FAINT);
         left.setGravity(Gravity.CENTER);
         ((LinearLayout.LayoutParams) left.getLayoutParams()).topMargin = Ui.dp(a, 4);
-        button = Ui.primaryButton(a, "Pause", v -> hooks.primary());
+        button = Ui.primaryButton(a, a.getString(R.string.setup_run_pause_button), v -> hooks.primary());
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
         blp.topMargin = Ui.dp(a, 24);
         root.addView(button, blp);
         // only while the download waits for Wi-Fi: the way out is here, not in a switch somewhere else
-        mobile = Ui.quietLink(a, "Use mobile data instead", v -> SetupService.setWifiOnly(a, false));
+        mobile = Ui.quietLink(a, a.getString(R.string.setup_run_mobile_data_link), v -> SetupService.setWifiOnly(a, false));
         mobile.setTextColor(Ui.LINK);
         mobile.setVisibility(View.GONE);
         root.addView(mobile, new LinearLayout.LayoutParams(-2, -2));
-        showSteps = Ui.quietLink(a, "Show steps", v -> {
+        showSteps = Ui.quietLink(a, a.getString(R.string.setup_run_show_steps_link), v -> {
             stepsOpen = !stepsOpen;
             apply();
         });
@@ -74,18 +74,18 @@ final class SetupRunPage {
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
         slp.topMargin = Ui.dp(a, 8);
         root.addView(steps, slp);
-        cancel = Ui.quietLink(a, "Cancel the install", v -> hooks.cancel());
+        cancel = Ui.quietLink(a, a.getString(R.string.setup_run_cancel_link), v -> hooks.cancel());
         cancel.setTextColor(Ui.RED);
         cancel.setVisibility(View.GONE);
         root.addView(cancel, new LinearLayout.LayoutParams(-2, -2));
-        foot = Ui.text(a, root, "Keep the phone on its charger. You can use it meanwhile.", 12, Ui.FAINT);
+        foot = Ui.text(a, root, a.getString(R.string.setup_run_charger_note), 12, Ui.FAINT);
         foot.setGravity(Gravity.CENTER);
         ((LinearLayout.LayoutParams) foot.getLayoutParams()).topMargin = Ui.dp(a, 22);
     }
 
     private void apply() {
         steps.setVisibility(stepsOpen ? View.VISIBLE : View.GONE);
-        showSteps.setText(stepsOpen ? "Hide steps" : "Show steps");
+        showSteps.setText(stepsOpen ? R.string.setup_run_hide_steps_link : R.string.setup_run_show_steps_link);
         cancel.setVisibility(stepsOpen ? View.VISIBLE : View.GONE);
         // the ring is smaller beside a long list
         ring.getLayoutParams().width = ring.getLayoutParams().height = Ui.dp(a, stepsOpen ? 110 : 190);

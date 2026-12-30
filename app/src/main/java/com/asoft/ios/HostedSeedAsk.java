@@ -72,7 +72,7 @@ final class HostedSeedAsk {
             String told = null;
             if (HostedService.running() || HostedService.guestAlive(a, s)) {
                 // (the app's one hosted system may be macOS)
-                told = (HostedService.running() ? HostedService.system().name : s.name) + " is running: turn it off first";
+                told = a.getString(R.string.hosted_seed_running_toast, HostedService.running() ? HostedService.system().name : s.name);
             } else {
                 try {
                     long freed = HostedData.erase(HostedRun.data(HostedRun.root(a, s)), SIZER);
@@ -82,7 +82,7 @@ final class HostedSeedAsk {
                     }
                 } catch (IOException e) {
                     AppLog.note(a, "hosted: Data store erase failed: " + e.getMessage());
-                    told = "Could not erase: " + e.getMessage();
+                    told = a.getString(R.string.hosted_seed_erase_failed_toast, e.getMessage());
                 }
             }
             final String say = told;
@@ -108,7 +108,7 @@ final class HostedSeedAsk {
                 AppLog.note(a, "hosted: the user starts a store whose seed the app could not tell: recorded " + HostedStoreSeed.shortHash(f.setSeed));
             } catch (IOException e) {
                 AppLog.note(a, "hosted: the record of the set's seed could not be written: " + e.getMessage());
-                told = "Could not note the choice: " + e.getMessage();
+                told = a.getString(R.string.hosted_seed_record_failed_toast, e.getMessage());
             }
             final String say = told;
             a.runOnUiThread(() -> {
