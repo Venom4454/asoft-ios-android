@@ -82,7 +82,11 @@ public class HostedService extends Service {
     private static volatile HostedPhantom.State limitState = HostedPhantom.State.ASSUMED_ON;
     /** The start on its way came from the warning on the limit's screen ({@link #EXTRA_WARNED}); set with runThread, under LOCK. */
     private static volatile boolean warned;
-    /** This run of visionOS was told to leave its room out for the phone's camera (HostedRun.CAMERA_ROOM). */
+    /**
+     * This run of visionOS is told to leave its room out for the phone's camera (HostedRun.CAMERA_ROOM). Decided when the start is asked
+     * for, with the state: the guest's screen is opened right behind it and builds the camera's layer once, before the run's own thread
+     * has read any setting.
+     */
     private static volatile boolean visionCamera;
     /** The screen of {@link #EXTRA_SCREEN_W}, null when the start did not tell one; set with runThread, under LOCK. */
     private static volatile int[] askedScreen;
@@ -155,6 +159,12 @@ public class HostedService extends Service {
     /** visionOS runs with the phone's camera in place of its room: chosen when it was started. */
     static boolean visionCamera() {
         return visionCamera;
+    }
+
+    /** Whether a start of @s now would have the phone's camera in place of the room: chosen and allowed, and the GPU plug-in that does it draws. */
+    private static boolean cameraRoom(Context c, HostedSystem s) {
+        return s.vision() && VisionCameraMode.on(c) && !HostedDevice.cpuDraw(s)
+                && new File(HostedRun.image(HostedRun.root(c, s)), HostedRun.WATCH_ADDON).isFile();
     }
 
     /** What a kernel with asoft-hid-hover prints when a contact can hover. */
@@ -357,6 +367,7 @@ public class HostedService extends Service {
                 beganAt = SystemClock.elapsedRealtime();
                 prepared = false;
                 logIsThisRuns = false;
+                visionCamera = cameraRoom(c, s);
                 state = STARTING;
                 fresh = true;
             }
@@ -538,6 +549,7 @@ public class HostedService extends Service {
             if (!STARTING.equals(state)) {
                 // not asked for by start(): the run begins here
                 beganAt = SystemClock.elapsedRealtime();
+                visionCamera = cameraRoom(this, asked);
             }
             prepared = false;
             logIsThisRuns = false;
@@ -839,7 +851,8 @@ public class HostedService extends Service {
                     // the network as iOS 27 has it: the phone's nameservers for xnuhost's wifi=user (HostedRun.command)
                     sets.addAll(HostedNet.sets(this));
                     note(HostedNet.startNote(sets));
-                    visionCamera = metalRun && VisionCameraMode.on(this);
+                    // as decided with the start (cameraRoom): the screen that is open already was built for it
+                    visionCamera &= metalRun;
                     if (visionCamera) {
                         sets.add(HostedRun.CAMERA_ROOM);
                         note("visionOS: the phone's camera in place of the living room");

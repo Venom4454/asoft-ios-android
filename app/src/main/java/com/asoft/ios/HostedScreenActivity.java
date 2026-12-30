@@ -189,6 +189,9 @@ public class HostedScreenActivity extends Activity {
         // an iPhone's picture takes its edge gestures from a finger near the edge; a Mac's and a watch's do not
         HostedSystem shown = HostedService.system();
         boolean overCamera = shown.vision() && HostedService.visionCamera();
+        if (shown.vision()) {
+            Log.i("hosted", "visionOS's screen: " + (overCamera ? "over the phone's camera" : "its own room"));
+        }
         screenView = new HostedScreenView(this, session, shown == HostedSystem.MACOS, shown.edgeGestures(), overCamera);
         cover = makeCover();
         frame = new FrameLayout(this);
