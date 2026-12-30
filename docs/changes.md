@@ -9,8 +9,14 @@ New in 0.2.3:
   the iOS 27 kernel stopped after about ten seconds (exit 4, "logd exited"): the engine left the first 16 KiB of
   every iOS program unchanged, and logd has code there (#1490, #1498, #1502, #1510). The PAC of a Galaxy S25
   Ultra was switched off to try it; no phone whose CPU has none was at hand.
-- **More of the app's texts are ready for translation**: the .ipa installer and the child process limit screen
-  (#1500, #1508).
+- **The iPhone Duo keeps to Android's rotation lock** (#1513), and its picture gets the whole screen of a folding
+  phone: the side bar lies over it. Neither was tried on a folding phone.
+- **visionOS's Room: Phone's camera shows the camera**, which was black in 0.2.0 to 0.2.2, and the Home button no
+  longer closes Home while visionOS is still opening it after a start.
+- **More of the app's texts are ready for translation**: the .ipa installer (#1500), the child process limit
+  screen (#1508), iOS 27's display screen (#1514), the controller screens (#1515), visionOS's dialogs (#1519), the
+  running screen with its side bar (#1521), the Duo's Details rows (#1523) and the setup's progress view with the
+  dialogs before a start (#1524).
 
 New in 0.2.2:
 
