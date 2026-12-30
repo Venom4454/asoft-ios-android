@@ -147,4 +147,18 @@ public class VisionOwnerTest {
         assertTrue(queued.isEmpty());
         assertNull(walk.set.get(walk.set.size() - 1));
     }
+
+    /**
+     * The guest's screen opens right behind the start and asks once whether it lies over the camera, so the start says it before the state
+     * lets a screen see a guest. (Until 0.2.3 the run's own thread said it, seconds later: the room was gone and no camera was behind it.)
+     */
+    @Test
+    public void theStartSaysWhetherTheCameraIsBehindBeforeAScreenCanAsk() throws java.io.IOException {
+        String s = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/java/com/asoft/ios/HostedService.java")),
+                java.nio.charset.StandardCharsets.UTF_8);
+        int start = s.indexOf("static void start(Context c, HostedSystem s, boolean afterWarning)");
+        int said = s.indexOf("visionCamera = cameraRoom(c, s);", start), seen = s.indexOf("state = STARTING;", start);
+        assertTrue(start > 0 && said > start && seen > said);
+        assertTrue("the run only takes it back", s.contains("visionCamera &= metalRun;"));
+    }
 }

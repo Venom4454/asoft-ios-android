@@ -189,6 +189,9 @@ public class HostedScreenActivity extends Activity {
         // an iPhone's picture takes its edge gestures from a finger near the edge; a Mac's and a watch's do not
         HostedSystem shown = HostedService.system();
         boolean overCamera = shown.vision() && HostedService.visionCamera();
+        if (shown.vision()) {
+            Log.i("hosted", "visionOS's screen: " + (overCamera ? "over the phone's camera" : "its own room"));
+        }
         screenView = new HostedScreenView(this, session, shown == HostedSystem.MACOS, shown.edgeGestures(), overCamera);
         cover = makeCover();
         frame = new FrameLayout(this);
@@ -782,9 +785,13 @@ public class HostedScreenActivity extends Activity {
             duoCase.asleep(want == COVER_OFF);
         }
         coverSince = SystemClock.uptimeMillis();
+        if (want == COVER_NONE) {
+            homeGuard.shown(coverSince);
+        }
         showCover();
         showBoot(before);
         keepDisplay();
+        updateHead();                               // the cameras wait for the guest's picture
         Log.i(TAG, "screen: cover " + (want == COVER_NONE ? "hidden" : want == COVER_OFF ? "shown: " + HostedService.system().shortName + "'s display is off" : "shown: starting"));
     }
 
@@ -1114,6 +1121,11 @@ public class HostedScreenActivity extends Activity {
         if (coverState == COVER_OFF) {
             wakeGuest();
         } else if (coverState == COVER_NONE && HostedService.system().homeKey()) {
+            if (HostedService.system().vision() && !homeGuard.press(SystemClock.uptimeMillis(), screenView.covered())) {
+                Log.i(TAG, "screen: Home: not sent, visionOS has not answered the press before yet");
+                Toast.makeText(this, "Home is opening", Toast.LENGTH_SHORT).show();
+                return;
+            }
             // no swipe up: the watch's Home is the Digital Crown's press, iOS 7's the Home button; both are the home key
             pressKey(HostedInputLink.KEY_HOMEPAGE);
             Log.i(TAG, "screen: Home: home key sent (" + HostedService.system().name + ")");
@@ -1377,7 +1389,8 @@ public class HostedScreenActivity extends Activity {
     /** The sensor runs only while this screen is resumed, not the small window, and head tracking is on. */
     private void updateHead() {
         if (head != null) {
-            head.setWalking(HostedWalkMode.on(this));       // changed in the visionOS settings only: this screen was away then
+            // changed in the visionOS settings only (this screen was away then), or the guest's picture came or went
+            head.setWalking(guestShown() && HostedWalkMode.on(this));
             head.setRunning(resumed && !small && HostedPrefs.headTracking(this));
         }
         if (pad != null) {
@@ -1394,10 +1407,21 @@ public class HostedScreenActivity extends Activity {
         }
     }
 
-    /** The camera behind visionOS: ARCore's while Walking runs, else the phone's own; closed while the screen is away. */
+    private final VisionHomeGuard homeGuard = new VisionHomeGuard();
+
+    /**
+     * The guest's own picture is what is seen: it has drawn (pollCover) and its display is on. The cameras (the Room's, ARCore's) are closed
+     * until then: nobody sees them behind the boot screen, and their threads run beside the guest's start. On the S25 (2026-12-30) the two
+     * starts with the camera open stood still for minutes in the guest's device matching.
+     */
+    private boolean guestShown() {
+        return bootLooked && coverState == COVER_NONE;
+    }
+
+    /** The camera behind visionOS: ARCore's while Walking runs, else the phone's own; closed while the screen or the guest's picture is away. */
     private void updateCamera() {
         if (camera != null) {
-            camera.setSource(cameraFeed.choose(resumed && !small && VisionCameraMode.on(this), head == null ? null : head.walkCamera()));
+            camera.setSource(cameraFeed.choose(resumed && !small && guestShown() && VisionCameraMode.on(this), head == null ? null : head.walkCamera()));
         }
     }
 

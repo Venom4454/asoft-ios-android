@@ -369,6 +369,11 @@ final class HostedScreenView extends SurfaceView implements SurfaceHolder.Callba
         touch.key(code, press);
     }
 
+    /** HostedScreen.covered. */
+    int covered() {
+        return screen.covered();
+    }
+
     /** visionOS's kernel has the crown's own device: the drawn crown turns it. */
     void setCrownDevice(boolean there) {
         hardware.setCrownDevice(there);
