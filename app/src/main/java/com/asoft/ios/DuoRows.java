@@ -15,52 +15,55 @@ final class DuoRows {
 
     static void add(Activity a, List<HomeSystem.Row> rows, Runnable changed) {
         DuoMode m = DuoMode.of(a);
-        rows.add(HomeSystem.Row.of("Fold", m.label(), () -> askWay(a, changed)));
+        rows.add(HomeSystem.Row.of(a.getString(R.string.duo_fold_label), m.label(), () -> askWay(a, changed)));
         if (m.way == DuoMode.Way.ONE) {
-            rows.add(HomeSystem.Row.of("Screen", m.screen.label, () -> askScreen(a, changed)));
+            rows.add(HomeSystem.Row.of(a.getString(R.string.duo_screen_label), m.screen.label, () -> askScreen(a, changed)));
         }
         boolean crease = DuoMode.crease(a), cracks = DuoMode.cracks(a), drawn = m.drawn();
-        rows.add(HomeSystem.Row.of(DuoMenu.CREASE, crease ? "On" : "Off", () -> {
+        rows.add(HomeSystem.Row.of(DuoMenu.CREASE, a.getString(crease ? R.string.settings_toggle_on : R.string.settings_toggle_off), () -> {
             DuoMode.keepCrease(a, !DuoMode.crease(a));
             changed.run();
         }));
-        rows.add(HomeSystem.Row.of(DuoMenu.CRACK, !drawn ? "Fold bar only" : cracks ? "On" : "Off", () -> {
-            if (!drawn) {
-                Toast.makeText(a, DuoMenu.REAL, Toast.LENGTH_LONG).show();
-                return;
-            }
-            new Ask(a)
-                    .setTitle(DuoMenu.CRACK)
-                    .setMessage(DuoMenu.PRICE)
-                    .setPositiveButton(cracks ? "Turn off" : "Turn on", (d, w) -> {
-                        DuoMode.keepCracks(a, !cracks);
-                        changed.run();
-                    })
-                    .setNegativeButton("Cancel", null)
-                    .show();
-        }));
+        rows.add(HomeSystem.Row.of(DuoMenu.CRACK,
+                a.getString(!drawn ? R.string.duo_fold_bar_only_status : cracks ? R.string.settings_toggle_on : R.string.settings_toggle_off), () -> {
+                    if (!drawn) {
+                        Toast.makeText(a, DuoMenu.REAL, Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    new Ask(a)
+                            .setTitle(DuoMenu.CRACK)
+                            .setMessage(DuoMenu.PRICE)
+                            .setPositiveButton(cracks ? R.string.common_turn_off : R.string.common_turn_on, (d, w) -> {
+                                DuoMode.keepCracks(a, !cracks);
+                                changed.run();
+                            })
+                            .setNegativeButton(R.string.common_cancel, null)
+                            .show();
+                }));
         boolean sharp = !HostedPrefs.renderFast(a, HostedSystem.DUO);
-        rows.add(HomeSystem.Row.of(HostedDisplay.SHARPER, sharp ? "On" : "Off", () -> new Ask(a)
-                .setTitle(HostedDisplay.SHARPER)
-                .setMessage("Both screens at three pixels for each point instead of two. It needs more of the phone's memory and draws slower.")
-                .setPositiveButton(sharp ? "Turn off" : "Turn on", (d, w) -> {
-                    HostedPrefs.setRenderFast(a, HostedSystem.DUO, sharp);
-                    next(a);
-                    changed.run();
-                })
-                .setNegativeButton("Cancel", null)
-                .show()));
+        rows.add(HomeSystem.Row.of(a.getString(R.string.hosted_display_sharper_title),
+                a.getString(sharp ? R.string.settings_toggle_on : R.string.settings_toggle_off), () -> new Ask(a)
+                        .setTitle(R.string.hosted_display_sharper_title)
+                        .setMessage(R.string.duo_sharper_message)
+                        .setPositiveButton(sharp ? R.string.common_turn_off : R.string.common_turn_on, (d, w) -> {
+                            HostedPrefs.setRenderFast(a, HostedSystem.DUO, sharp);
+                            next(a);
+                            changed.run();
+                        })
+                        .setNegativeButton(R.string.common_cancel, null)
+                        .show()));
         boolean hz60 = HostedPrefs.hz60(a, HostedSystem.DUO);
-        rows.add(HomeSystem.Row.of(HostedPrefs.FRAME_RATE_TITLE, hz60 ? "60 Hz" : "The panel's", () -> new Ask(a)
-                .setTitle(HostedPrefs.FRAME_RATE_TITLE)
-                .setMessage(HostedPrefs.frameRateExplain(HostedSystem.DUO))
-                .setPositiveButton(hz60 ? "Use the panel's" : "Use 60 Hz", (d, w) -> {
-                    HostedPrefs.setHz60(a, HostedSystem.DUO, !hz60);
-                    next(a);
-                    changed.run();
-                })
-                .setNegativeButton("Cancel", null)
-                .show()));
+        rows.add(HomeSystem.Row.of(HostedPrefs.FRAME_RATE_TITLE,
+                a.getString(hz60 ? R.string.duo_frame_rate_60_label : R.string.duo_frame_rate_panel_label), () -> new Ask(a)
+                        .setTitle(HostedPrefs.FRAME_RATE_TITLE)
+                        .setMessage(HostedPrefs.frameRateExplain(HostedSystem.DUO))
+                        .setPositiveButton(hz60 ? R.string.duo_frame_rate_use_panel_button : R.string.duo_frame_rate_use_60_button, (d, w) -> {
+                            HostedPrefs.setHz60(a, HostedSystem.DUO, !hz60);
+                            next(a);
+                            changed.run();
+                        })
+                        .setNegativeButton(R.string.common_cancel, null)
+                        .show()));
     }
 
     /** The long press on the fold bar: the two screen settings, and the repair while the screen is broken. */
@@ -71,7 +74,7 @@ final class DuoRows {
         for (int i = 0; i < labels.length; i++) {
             labels[i] = DuoMenu.label(items.get(i), crease, cracks);
         }
-        new Ask(a).setTitle("Screen").setMessage(DuoMenu.PRICE).setItems(labels, (d, which) -> {
+        new Ask(a).setTitle(R.string.duo_screen_label).setMessage(DuoMenu.PRICE).setItems(labels, (d, which) -> {
             d.dismiss();
             switch (items.get(which)) {
                 case CREASE:
@@ -104,14 +107,14 @@ final class DuoRows {
             labels[i] = DuoMode.label(ways[i]);
             now = ways[i] == DuoMode.of(a).way ? i : now;
         }
-        new AlertDialog.Builder(a).setTitle("Fold").setSingleChoiceItems(labels, now, (d, which) -> {
+        new AlertDialog.Builder(a).setTitle(R.string.duo_fold_label).setSingleChoiceItems(labels, now, (d, which) -> {
             d.dismiss();
             DuoMode.keep(a, ways[which]);
             changed.run();
             if (ways[which] == DuoMode.Way.ONE) {
                 askScreen(a, changed);
             }
-        }).setNegativeButton("Cancel", null).show();
+        }).setNegativeButton(R.string.common_cancel, null).show();
     }
 
     private static void askScreen(Activity a, Runnable changed) {
@@ -120,16 +123,16 @@ final class DuoRows {
         for (int i = 0; i < all.length; i++) {
             labels[i] = all[i].label;
         }
-        new AlertDialog.Builder(a).setTitle("Screen").setSingleChoiceItems(labels, DuoMode.of(a).screen.ordinal(), (d, which) -> {
+        new AlertDialog.Builder(a).setTitle(R.string.duo_screen_label).setSingleChoiceItems(labels, DuoMode.of(a).screen.ordinal(), (d, which) -> {
             d.dismiss();
             DuoMode.keep(a, all[which]);
             changed.run();
-        }).setNegativeButton("Cancel", null).show();
+        }).setNegativeButton(R.string.common_cancel, null).show();
     }
 
     private static void next(Activity a) {
         if (HostedService.running(HostedSystem.DUO)) {
-            Toast.makeText(a, "For the next start", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, R.string.duo_next_start_toast, Toast.LENGTH_SHORT).show();
         }
     }
 }
