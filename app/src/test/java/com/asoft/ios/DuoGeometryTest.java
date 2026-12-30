@@ -123,15 +123,30 @@ public class DuoGeometryTest {
     @Test
     public void bodyFoldBarAndSideBarHaveRoomsOfTheirOwn() {
         DuoGeometry.Room r = new DuoGeometry.Room();
-        DuoGeometry.room(1440, 3120, new float[] {0, 110, 0, 0}, 3.5f, true, r);
+        DuoGeometry.room(1440, 3120, new float[] {0, 110, 0, 0}, 3.5f, r);
         assertTrue(r.body[1] >= 110 && r.body[3] <= r.bar && r.bar < r.fold[1] && r.fold[3] <= 3120);
         assertTrue("the bar's row", r.fold[1] - r.bar >= 50 * 3.5f);
-        DuoGeometry.room(3120, 1440, new float[] {110, 0, 0, 0}, 3.5f, true, r);
+        DuoGeometry.room(3120, 1440, new float[] {110, 0, 0, 0}, 3.5f, r);
         assertTrue(r.body[0] >= 110 && r.body[2] <= r.fold[0] && r.fold[2] <= r.bar && r.bar < 3120 - 50 * 3.5f);
-        // no fold bar: its room is the body's
-        float with = r.body[2];
-        DuoGeometry.room(3120, 1440, new float[] {110, 0, 0, 0}, 3.5f, false, r);
-        assertTrue(r.body[2] > with && r.body[2] <= r.bar);
+    }
+
+    /** On a phone that folds the picture alone is shown: it reaches the screen's edge on two sides, whatever the screen's shape (issue 1513). */
+    @Test
+    public void thePictureAloneReachesTheScreensEdges() {
+        DuoGeometry.Room r = new DuoGeometry.Room();
+        float[] to = new float[4];
+        int[][] screens = {{1080, 2520}, {1200, 1800}, {2184, 1968}, {2520, 1700}, {1968, 2184}};
+        int[][] frames = {{DuoGeometry.COVER_W, DuoGeometry.COVER_H}, {DuoGeometry.INNER_W, DuoGeometry.INNER_H}};
+        for (int[] s : screens) {
+            r.whole(s[0], s[1]);
+            for (int[] f : frames) {
+                DuoGeometry.alone(f[0], f[1], r.body[0], r.body[1], r.body[2], r.body[3], to);
+                boolean across = to[0] < 0.5f && to[2] > s[0] - 0.5f, down = to[1] < 0.5f && to[3] > s[1] - 0.5f;
+                assertTrue(s[0] + " x " + s[1], across || down);
+                assertEquals("in the middle", s[0], to[0] + to[2], 0.5f);
+                assertEquals("in the middle", s[1], to[1] + to[3], 0.5f);
+            }
+        }
     }
 
     @Test

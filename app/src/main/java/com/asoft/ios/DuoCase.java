@@ -423,12 +423,11 @@ final class DuoCase extends ViewGroup implements Choreographer.FrameCallback, Sh
         if (w <= 0 || h <= 0) {
             return;
         }
-        if (plain) {
-            room.body[0] = room.body[1] = 0;
-            room.body[2] = w;
-            room.body[3] = h;
+        if (body()) {
+            DuoGeometry.room(w, h, cut, density, room);
         } else {
-            DuoGeometry.room(w, h, cut, density, body(), room);
+            // the picture alone has the whole screen, as iOS 27's does (issue 1513: a strip was kept free for the side bar)
+            room.whole(w, h);
         }
         if (body()) {
             DuoGeometry.at(panel == DuoGeometry.COVER ? 0 : 180, room.body[0], room.body[1], room.body[2], room.body[3], rest);
@@ -457,7 +456,8 @@ final class DuoCase extends ViewGroup implements Choreographer.FrameCallback, Sh
         cover.setTranslationY(y);
         place();
         if (!plain) {
-            guest.bar(h >= w, room.bar);
+            // (beside a drawn body the bar has a strip of its own; over the picture alone it is the column at the edge)
+            guest.bar(body() && h >= w, body() ? room.bar : 0);
         }
     }
 

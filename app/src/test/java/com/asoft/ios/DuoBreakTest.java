@@ -153,7 +153,7 @@ public class DuoBreakTest {
         float[] to = new float[2];
         DuoGeometry.Room r = new DuoGeometry.Room();
         for (int[] view : new int[][] {{1440, 3120}, {3120, 1440}}) {
-            DuoGeometry.room(view[0], view[1], new float[] {0, 0, 0, 0}, dp, true, r);
+            DuoGeometry.room(view[0], view[1], new float[] {0, 0, 0, 0}, dp, r);
             boolean upright = view[1] > view[0];
             float w = 115 * dp, h = 30 * dp;
             DuoGeometry.chip(r.fold, upright, w, h, dp, to);

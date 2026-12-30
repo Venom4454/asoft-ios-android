@@ -201,7 +201,7 @@ Ran a test build on their own phone and sent the result back:
 | Touches land where the picture is on a folding phone's wide inner screen | 0.2.0 | sieergi0 (#689) |
 | "Not enough room" names the missing megabytes when free and needed round to the same GB | 0.2.0 | khankhanjan7575-beep (#1216) |
 | iOS 27 starts on phones without pointer authentication | 0.2.3 | TheKingKerellos (#1490), abhishek0prajapati088-source (#1498), carwin0425-web (#1502), BSL-85 (#1510) |
-| The iPhone Duo's screen keeps to Android's rotation lock | 0.2.3 | johnomon (#1513) |
+| The iPhone Duo's screen keeps to Android's rotation lock and fills a folding phone's screens better | 0.2.3 | johnomon (#1513) |
 | Logs reports no longer take the app's own stops (no room, a wrong file) or a routine pause of the setup as their title | 0.2.0 | fabin840281-gif (#1337), pramodkumar2131990-byte (#1334), senoloksuz486-dot (#1278, #1279), orhanafridi2020-stack (#1231), leee26118-design (#1225), jick111 (#1212) |
 | Windows: a stop when the GPU is lost | 0.3.1 | senna1992 (asoft-ios #12) |
 | Windows: WSL without a distro counts as installed | 0.3.1 | stormerxd (asoft-ios #6), cchunk357 (asoft-ios #11) |

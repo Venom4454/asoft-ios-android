@@ -132,6 +132,11 @@ final class DuoGeometry {
         final float[] body = new float[4], fold = new float[4];
         /** Upright: the side bar's row begins here (y). Sideways: its column begins here (x). */
         float bar;
+
+        /** All of a @w x @h screen for the picture: no body is drawn, so there is no fold control and the bar lies over the picture. */
+        void whole(float w, float h) {
+            set(body, 0, 0, w, h);
+        }
     }
 
     /** The side bar's strip, and the fold control's, in dp: below the body upright, right of it sideways. */
@@ -142,11 +147,11 @@ final class DuoGeometry {
      * the bar's row is right under the body and the control under it; sideways the control is right of the body and the bar at the
      * far right. The guest is under neither.
      */
-    static void room(float w, float h, float[] cut, float dp, boolean fold, Room to) {
+    static void room(float w, float h, float[] cut, float dp, Room to) {
         boolean upright = h >= w;
         float gap = GAP_DP * dp, l = cut[0] + gap, t = cut[1] + gap, r = w - cut[2] - (upright ? gap : 0), b = h - cut[3] - (upright ? 0 : gap);
         if (upright) {
-            float f = fold ? Math.min(FOLD_DP * dp, h * 0.24f) : 0;
+            float f = Math.min(FOLD_DP * dp, h * 0.24f);
             to.fold[0] = l;
             to.fold[2] = r;
             to.fold[3] = b;
@@ -154,7 +159,7 @@ final class DuoGeometry {
             to.bar = b - f - BAR_DP * dp;
             set(to.body, l, t, r, to.bar);
         } else {
-            float f = fold ? Math.min(FOLD_SIDE_DP * dp, w * 0.24f) : 0;
+            float f = Math.min(FOLD_SIDE_DP * dp, w * 0.24f);
             to.bar = r - BAR_DP * dp;
             to.fold[0] = to.bar - f;
             to.fold[1] = t;
