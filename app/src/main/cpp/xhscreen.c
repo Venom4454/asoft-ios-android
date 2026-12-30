@@ -610,17 +610,37 @@ JNIEXPORT void JNICALL Java_com_asoft_ios_HostedScreen_nSetTranslucent(JNIEnv *e
 }
 
 // With g_ring.lock held: how much of the frame shown last is opaque, clear and between, at 48 x 27 points. xnuhost may be writing into it.
-static void ring_alpha_row(void)
+static bool ring_alpha_count(unsigned *opaque, unsigned *clear, unsigned *between)
 {
   const uint8_t *pixels = g_ring.last >= 0 && g_ring.last < RING_BUFFERS ? g_ring.map[g_ring.last] : NULL;
-  if (!pixels || !g_ring.map_width || !g_ring.map_height || (size_t)g_ring.map_stride * g_ring.map_height > g_ring.map_bytes) return;
-  unsigned opaque = 0, clear = 0, between = 0;
+  if (!pixels || !g_ring.map_width || !g_ring.map_height || (size_t)g_ring.map_stride * g_ring.map_height > g_ring.map_bytes) return false;
+  *opaque = *clear = *between = 0;
   for (unsigned y = 0; y < 27; y++)
     for (unsigned x = 0; x < 48; x++) {
       uint8_t a = pixels[(size_t)((2 * y + 1) * g_ring.map_height / 54) * g_ring.map_stride + (size_t)((2 * x + 1) * g_ring.map_width / 96) * 4 + 3];
-      if (a == 255) opaque++; else if (!a) clear++; else between++;
+      if (a == 255) ++*opaque; else if (!a) ++*clear; else ++*between;
     }
+  return true;
+}
+
+static void ring_alpha_row(void)
+{
+  unsigned opaque, clear, between;
+  if (!ring_alpha_count(&opaque, &clear, &between)) return;
   LOGI("screen: alpha of the shown frame: %u opaque, %u clear, %u between of %u points", opaque, clear, between, 48u * 27u);
+}
+
+// How many of the 1296 points of the frame shown last something is drawn on; -1 with no own-buffers frame, or one that carries no alpha.
+JNIEXPORT jint JNICALL Java_com_asoft_ios_HostedScreen_nCovered(JNIEnv *env, jclass type, jlong handle)
+{
+  (void)env; (void)type;
+  struct context *c = (struct context *)(intptr_t)handle;
+  if (!c || !c->translucent) return -1;
+  unsigned opaque, clear, between;
+  pthread_mutex_lock(&g_ring.lock);
+  bool told = ring_alpha_count(&opaque, &clear, &between);
+  pthread_mutex_unlock(&g_ring.lock);
+  return told ? (jint)(opaque + between) : -1;
 }
 
 // The view's size changed (UI thread): the frame is fitted again; with no layer yet the size is kept for when it exists.

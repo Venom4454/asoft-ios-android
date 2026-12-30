@@ -35,6 +35,8 @@ final class HostedScreen {
     static native void nSetTurn(long handle, int turn);
     /** The frames' fourth byte is their opacity (own-buffers path only); before nRunRing. */
     static native void nSetTranslucent(long handle);
+    /** The points (of 1296) of the frame shown last that something is drawn on; -1: it cannot be told. */
+    static native int nCovered(long handle);
     private static final int RING_UNSUPPORTED = -100;
 
     private final String sockPath;
@@ -56,6 +58,14 @@ final class HostedScreen {
     }
 
     private Turner turner;
+
+    /** nCovered of the open connection, -1 without one. */
+    int covered() {
+        synchronized (lock) {
+            return handle == 0 ? -1 : nCovered(handle);
+        }
+    }
+
     private volatile int turn;
 
     HostedScreen(String sockPath) {

@@ -1118,6 +1118,11 @@ public class HostedScreenActivity extends Activity {
         if (coverState == COVER_OFF) {
             wakeGuest();
         } else if (coverState == COVER_NONE && HostedService.system().homeKey()) {
+            if (HostedService.system().vision() && !homeGuard.press(SystemClock.uptimeMillis(), screenView.covered())) {
+                Log.i(TAG, "screen: Home: not sent, visionOS has not answered the press before yet");
+                Toast.makeText(this, "Home is opening", Toast.LENGTH_SHORT).show();
+                return;
+            }
             // no swipe up: the watch's Home is the Digital Crown's press, iOS 7's the Home button; both are the home key
             pressKey(HostedInputLink.KEY_HOMEPAGE);
             Log.i(TAG, "screen: Home: home key sent (" + HostedService.system().name + ")");
@@ -1398,6 +1403,8 @@ public class HostedScreenActivity extends Activity {
             pad.walking(HostedWalkMode.moves(HostedWalkMode.on(this), sensorMovesHead(), head != null && head.walkFailed()));
         }
     }
+
+    private final VisionHomeGuard homeGuard = new VisionHomeGuard();
 
     /**
      * The guest's own picture is what is seen: it has drawn (pollCover) and its display is on. The cameras (the Room's, ARCore's) are closed
