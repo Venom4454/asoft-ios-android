@@ -298,4 +298,55 @@
     <string name="hosted_limit_changing_toast">Changing the settings…</string>
     <string name="hosted_limit_undoing_toast">Putting the settings back…</string>
     <string name="hosted_limit_pair_message">1. Tap Pair: Developer options open.\n2. Wireless debugging (needs Wi-Fi): on, then \"Pair device with pairing code\".\n3. A notification of this app asks for the six digits: type them there, without leaving that screen.\n4. Come back here and tap Check again.\n\nOnly this app, on this phone, uses the pairing.</string>
+
+    <!-- iOS 27 display screen (HostedDisplayActivity). Validation, UI size names, summary detail lines, menu text and
+         the run record line from HostedDisplay itself stay in that class on purpose: it is plain Java, so
+         HostedDisplayTest pins the words. Reuses common_home_back and setup_home_desc. -->
+    <string name="hosted_display_title">iOS 27 display</string>
+    <string name="hosted_display_intro_body">The screen iOS 27 is drawn for and how large things are on it. What you choose is kept at once and used the next time iOS 27 starts.</string>
+    <string name="hosted_display_running_note">iOS 27 is running and keeps the screen it started with. Turn it off and start it again to use what is set here.</string>
+    <string name="hosted_display_size_title">Screen size</string>
+    <string name="hosted_display_size_note">Automatic fits the screen in use when iOS 27 starts, so on a folding phone it fills the open or the folded screen. A custom size keeps its shape and is shown as large as it fits.</string>
+    <string name="hosted_display_zoom_title">UI size</string>
+    <string name="hosted_display_zoom_note">iOS measures its screen in points. A smaller UI size gives it more points on the same screen: everything is drawn smaller and more fits.</string>
+    <string name="hosted_display_defaults_link">Back to the defaults</string>
+    <string name="hosted_display_summary_title">At the next start</string>
+    <!-- %1$s: the screen size in iOS points; %2$s: the short detail line, as HostedDisplay.shortDetail() gives it -->
+    <string name="hosted_display_summary_desc">At the next start: %1$s, %2$s</string>
+    <string name="hosted_display_size_auto_label">Automatic</string>
+    <string name="hosted_display_size_custom_label">Custom</string>
+    <!-- %1$s: the custom size in pixels, as HostedDisplay.sizeName() gives it -->
+    <string name="hosted_display_size_custom_desc">Custom, %1$s</string>
+    <string name="hosted_display_this_screen_label">This screen</string>
+    <string name="hosted_display_screen_unread_status">Read when iOS 27 starts</string>
+    <string name="hosted_display_width_hint">Width</string>
+    <string name="hosted_display_width_desc">Width in pixels</string>
+    <string name="hosted_display_height_hint">Height</string>
+    <string name="hosted_display_height_desc">Height in pixels</string>
+    <string name="hosted_display_use_button">Use it</string>
+    <!-- %1$s: the valid pixel range hint, as HostedDisplay.TYPED_HINT gives it -->
+    <string name="hosted_display_typed_hint_auto_note">%1$s Automatic stays until you use one.</string>
+    <!-- %1$d: width in pixels; %2$d: height in pixels -->
+    <string name="hosted_display_turned_upright_toast">Turned upright: %1$d × %2$d</string>
+    <!-- %1$d: UI size percentage (such as 100 or 85) -->
+    <string name="hosted_display_zoom_percent_label">%1$d %%</string>
+    <!-- %1$d: UI size percentage; %2$s: its name, as HostedDisplay.zoomName() gives it; %3$d and %4$d: width and height in iOS points -->
+    <string name="hosted_display_zoom_stop_desc">%1$d %%, %2$s, %3$d × %4$d points</string>
+    <!-- %1$d: UI size percentage; %2$s: its name, as HostedDisplay.zoomName() gives it; %3$d and %4$d: width and height in iOS points -->
+    <string name="hosted_display_zoom_stop_replaced_desc">%1$d %%, %2$s, %3$d × %4$d points, chosen, not used on this screen</string>
+    <string name="hosted_display_zoom_larger_label">Larger</string>
+    <string name="hosted_display_zoom_more_fits_label">More fits</string>
+    <!-- %1$d: the chosen UI size percentage; %2$d: the UI size percentage used on this screen instead -->
+    <string name="hosted_display_zoom_replaced_note">%1$d %% would leave iOS too few points on this screen, so %2$d %% is used here.</string>
+    <!-- %1$d: the minimum default width in points (HostedDisplay.DEFAULT_MIN_POINTS_W); %2$d: the UI size percentage used by default -->
+    <string name="hosted_display_zoom_auto_narrow_note">100 %% would give iOS under %1$d points of width on this screen, narrower than any iPhone, so %2$d %% is used until you choose one.</string>
+    <string name="hosted_display_two_columns_note">Wide enough for iOS apps such as Settings to show two columns.</string>
+    <!-- %1$d: width in iOS points; %2$d: height in iOS points -->
+    <string name="hosted_display_points_label">%1$d × %2$d points</string>
+    <string name="hosted_display_sharper_title">Sharper picture</string>
+    <string name="hosted_display_sharper_on_body">Three pixels for each point, as an iPhone has. The phone runs warmer.</string>
+    <string name="hosted_display_sharper_off_body">Off: two pixels for each point, scaled up. The phone stays cooler.</string>
+    <string name="hosted_display_sharper_unavailable_body" formatted="false">Only at 100 % and 125 %. Under that, iOS 27 always draws two pixels for each point.</string>
+    <!-- %1$s: the sharper picture setting label; %2$s: its current state description -->
+    <string name="hosted_display_sharper_desc">%1$s. %2$s</string>
 </resources>
