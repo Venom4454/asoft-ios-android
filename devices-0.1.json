@@ -15,7 +15,7 @@
       "os": ["ios26"],
       "state": "works",
       "phone": "Xiaomi 25102PCBEG",
-      "note": "two reports: iOS 26 ran 10 min at the 2x screen, up to 46 fps. A Samsung SM-S948B at 3 GB: up to 60 fps in its busiest second, 10 to 15 fps in use; the phone reached thermal status critical"
+      "note": "four reports: iOS 26 ran 10 min at the 2x screen, up to 46 fps. A Samsung SM-S948B at 3 GB: up to 60 fps in its busiest second, 10 to 15 fps in use; the phone reached thermal status critical. A HONOR AAP-AN00: ran 10 min on Android 17 with 4 GB, up to 46 fps in its busiest second; the setup took 1 h 47 min; the phone reached thermal status severe; free memory went down to 583 MB. An OnePlus PLK110: ran 15 min on Android 17 with 6 GB, up to 39 fps in its busiest second; the setup took 59 min 55 s; free memory went down to 2123 MB"
     },
     {
       "soc": "SM8850",
@@ -103,7 +103,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Samsung SM-G990B2",
-      "note": "one report: iOS 16 ran 15 min, up to 37 fps"
+      "note": "two reports: iOS 16 ran 15 min, up to 37 fps. An OnePlus PJE110: ran 10 min on Android 16 at 4 GB, up to 23 fps; the setup took 1 h 55 min; free memory went down to 572 MB"
     },
     {
       "soc": "MT6899",
@@ -111,7 +111,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Xiaomi 2511FPC34G",
-      "note": "one report: iOS 16 ran 15 min, up to 46 fps"
+      "note": "two reports: iOS 16 ran 15 min, up to 46 fps. A Xiaomi 2412DPC0AG: ran 40 min on Android 16 at 7 GB, up to 36 fps; the setup took 4 h 6 min; free memory went down to 2423 MB"
     },
     {
       "soc": "SM7635",
@@ -143,7 +143,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Infinix X6885",
-      "note": "one report: iOS 16 ran 35 min, up to 6 fps; the setup took 4 h 50 min (disk build 2 h 14 min, first start 1 h 54 min)"
+      "note": "two reports: iOS 16 ran 35 min, up to 6 fps; the setup took 4 h 50 min (disk build 2 h 14 min, first start 1 h 54 min). A Samsung SM-A165N: ran 15 min on Android 16 at 2 GB, up to 57 fps; free memory went down to 662 MB"
     },
     {
       "soc": "SM8450",
@@ -159,7 +159,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Samsung SM-S918B",
-      "note": "one report: iOS 16 ran 45 min, up to 21 fps; the first start took 29 min; free memory went down to 709 MB"
+      "note": "two reports: iOS 16 ran 45 min, up to 21 fps; the first start took 29 min; free memory went down to 709 MB. A Nubia NX729J: ran 35 min on Android 15 at 4 GB, up to 40 fps; free memory went down to 2720 MB"
     },
     {
       "soc": "SM7125",
@@ -175,7 +175,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Xiaomi 24040RN64Y",
-      "note": "one report: iOS 16 ran 2 h 25 min, up to 39 fps"
+      "note": "four reports: iOS 16 ran 2 h 25 min, up to 39 fps. An Infinix X6531B: ran 25 min on Android 14 at 2 GB, up to 1 fps; free memory went down to 859 MB. A Motorola moto g24 power: ran 15 min on Android 14 at 2 GB, up to 8 fps; the setup took 10 h 2 min; free memory went down to 3468 MB. An Infinix X6840: ran 15 min on Android 16 at 2 GB, up to 33 fps; free memory went down to 237 MB"
     },
     {
       "soc": "SM7325",
@@ -183,7 +183,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Vivo V2250",
-      "note": "one report: iOS 16 ran 1 h 55 min, up to 11 fps; free memory went down to 661 MB"
+      "note": "two reports: iOS 16 ran 1 h 55 min, up to 11 fps; free memory went down to 661 MB. A HONOR FNE-NX9: ran 25 min on Android 14 at 4 GB, up to 39 fps; the phone reached thermal status severe; free memory went down to 586 MB"
     },
     {
       "soc": "MT6835",
@@ -207,7 +207,7 @@
       "os": ["ios26"],
       "state": "works",
       "phone": "OnePlus CPH2645",
-      "note": "one report: iOS 26 ran 10 min on Android 17 at the 3x screen with 6 GB, up to 53 fps in its busiest second; the phone reached thermal status critical; free memory went down to 358 MB, so 4 GB is safer. Some SM8650 phones restart during the iOS 26 setup (issue 92)"
+      "note": "three reports: iOS 26 ran 10 min on Android 17 at the 3x screen with 6 GB, up to 53 fps in its busiest second; the phone reached thermal status critical; free memory went down to 358 MB, so 4 GB is safer. Some SM8650 phones restart during the iOS 26 setup (issue 92). A Samsung SM-F741B: ran 15 min on Android 15 with 4 GB, up to 33 fps in its busiest second; the phone reached thermal status severe; free memory went down to 1300 MB. A Nubia NP03J: ran 25 min on Android 16 with 6 GB, up to 7 fps in its busiest second; the setup took 45 min 26 s; free memory went down to 2643 MB"
     },
     {
       "soc": "SM8650",
@@ -423,7 +423,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Motorola moto g84 5G",
-      "note": "one report: iOS 16 ran 10 min on Android 15 at 3 GB, up to 27 fps; the setup took 5 h 59 min (disk build 2 h 36 min, first start 3 h 2 min); free memory went down to 1109 MB"
+      "note": "two reports: iOS 16 ran 10 min on Android 15 at 3 GB, up to 27 fps; the setup took 5 h 59 min (disk build 2 h 36 min, first start 3 h 2 min); free memory went down to 1109 MB. An OnePlus CPH2467: ran 45 min on Android 15 at 2 GB, up to 40 fps; the phone reached thermal status severe; free memory went down to 1227 MB"
     },
     {
       "soc": "SM8750",
@@ -439,7 +439,7 @@
       "os": ["ios26"],
       "state": "works",
       "phone": "Motorola razr ultra 2025",
-      "note": "one report: iOS 26 ran 10 min at the 2x screen with 4 GB, up to 55 fps; the setup took 1 h 51 min; free memory went down to 132 MB"
+      "note": "two reports: iOS 26 ran 10 min at the 2x screen with 4 GB, up to 55 fps; the setup took 1 h 51 min; free memory went down to 132 MB. A Samsung SM-S938U: ran 10 min on Android 17 with 4 GB, up to 55 fps in its busiest second; the setup took 1 h 26 min; free memory went down to 1171 MB"
     },
     {
       "soc": "SM6650",
@@ -471,7 +471,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Xiaomi 2407FPN8EG",
-      "note": "one report: iOS 16 ran 10 min after a save was loaded, up to 15 fps; the setup took 4 h 49 min (disk build 2 h 24 min, first start 2 h 1 min)"
+      "note": "two reports: iOS 16 ran 10 min after a save was loaded, up to 15 fps; the setup took 4 h 49 min (disk build 2 h 24 min, first start 2 h 1 min). A Vivo V2309: ran 10 min on Android 16 at 4 GB, up to 23 fps; the setup took 2 h 34 min; the phone reached thermal status severe; free memory went down to 2011 MB"
     },
     {
       "soc": "s5e8835",
@@ -495,7 +495,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Xiaomi 25028RN03A",
-      "note": "one report: iOS 16 ran 10 min with 2 GB on a 4 GB phone, but only up to 1 fps, barely usable; the phone's own cleaner closed the app twice before"
+      "note": "two reports: iOS 16 ran 10 min with 2 GB on a 4 GB phone, but only up to 1 fps, barely usable; the phone's own cleaner closed the app twice before. A Xiaomi 25028PC03G: ran 10 min on Android 15 at 3 GB, up to 31 fps; the setup took 1 h 39 min; free memory went down to 717 MB"
     },
     {
       "soc": "Exynos 9810",
@@ -527,7 +527,7 @@
       "os": ["ios26"],
       "state": "works",
       "phone": "Google Pixel Fold",
-      "note": "one report, on the phone's own driver (r54p3, Android 17): iOS 26 ran 15 min at the 2x screen with 4 GB, up to 20 fps, slow; the setup took 6 h 59 min; free memory went down to 130 MB"
+      "note": "two reports: iOS 26 ran 15 min at the 2x screen with 4 GB, up to 20 fps, slow; the setup took 6 h 59 min; free memory went down to 130 MB. A Google Pixel 7a: ran 45 min on Android 17 with 3 GB, up to 26 fps in its busiest second; free memory went down to 29 MB"
     },
     {
       "soc": "Tensor G3",
@@ -594,12 +594,28 @@
       "note": "one report: iOS 26 ran 22 min on Android 16 with 3 GB, up to 44 fps in its busiest second; the setup took 3 h 32 min; free memory went down to 653 MB"
     },
     {
+      "soc": "MT6789",
+      "gpu": "Mali-G57 MC2",
+      "os": ["ios26"],
+      "state": "works",
+      "phone": "Samsung SM-A175F",
+      "note": "two reports: iOS 26 ran 1 h 55 min on Android 17 with 6 GB, up to 17 fps in its busiest second; the setup took 15 h 55 min; free memory went down to 286 MB. An Infinix X6885: ran 20 min on Android 16 with 3 GB, up to 16 fps in its busiest second; the setup took 38 min 9 s; free memory went down to 916 MB"
+    },
+    {
+      "soc": "SM8150",
+      "gpu": "Turnip Adreno (TM) 640",
+      "os": ["ios26"],
+      "state": "works",
+      "phone": "OnePlus GM1910",
+      "note": "one report: iOS 26 ran 10 min on Android 16 with 3 GB, up to 1 fps in its busiest second; the setup took 6 h 15 min; free memory went down to 99 MB"
+    },
+    {
       "soc": "MT6893",
       "gpu": "",
       "os": ["ios16"],
       "state": "works",
       "phone": "OPPO CPH2249",
-      "note": "one report: iOS 16 ran 55 min on Android 13 at 4 GB, up to 22 fps; the setup took 9 h 41 min (Download from Apple 21 min 12 s, Kernel with the iPhone's device tree 1 min 30 s, Build the iOS disk 7 h 4 min, Pack the disk 21 min 23 s, Set it up in the app 0 s, First start of iOS (once, about 40 min) 1 h 52 min); free memory went down to 3184 MB"
+      "note": "two reports: iOS 16 ran 55 min on Android 13 at 4 GB, up to 22 fps; the setup took 9 h 41 min (Download from Apple 21 min 12 s, Kernel with the iPhone's device tree 1 min 30 s, Build the iOS disk 7 h 4 min, Pack the disk 21 min 23 s, Set it up in the app 0 s, First start of iOS (once, about 40 min) 1 h 52 min); free memory went down to 3184 MB. An OPPO CPH2359: ran 45 min on Android 14 at 7 GB, up to 1 fps; free memory went down to 1341 MB"
     },
     {
       "soc": "SM6350",
@@ -615,7 +631,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Xiaomi 24095PCADG",
-      "note": "one report: iOS 16 ran 25 min on Android 16 at 2 GB, up to 17 fps; free memory went down to 2086 MB"
+      "note": "three reports: iOS 16 ran 25 min on Android 16 at 2 GB, up to 17 fps; free memory went down to 2086 MB. A Xiaomi 25080RABDG: ran 25 min on Android 17 at 4 GB, up to 16 fps; the setup took 5 h 13 min; free memory went down to 2254 MB. A Motorola edge 60 fusion: ran 30 min on Android 17 at 4 GB, up to 21 fps; the setup took 4 h 49 min; the phone reached thermal status severe; free memory went down to 1368 MB"
     },
     {
       "soc": "MT8781V/CA",
@@ -704,6 +720,94 @@
       "state": "works",
       "phone": "Motorola moto g56 5G",
       "note": "one report: iOS 16 ran 4 h 25 min on Android 16 at 2 GB, up to 1 fps; free memory went down to 442 MB"
+    },
+    {
+      "soc": "MT6893Z/CZA",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Vivo V2158",
+      "note": "one report: iOS 16 ran 10 min on Android 14 at 7 GB, up to 23 fps; free memory went down to 4905 MB"
+    },
+    {
+      "soc": "MT6855V/AZA",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Motorola moto g54 5G",
+      "note": "one report: iOS 16 ran 30 min on Android 15 at 2 GB, up to 45 fps; free memory went down to 1752 MB"
+    },
+    {
+      "soc": "qcom",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Samsung SM-G965U",
+      "note": "one report: iOS 16 ran 55 min on Android 10 at 2 GB, up to 33 fps; free memory went down to 882 MB"
+    },
+    {
+      "soc": "kirin710",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "HUAWEI SNE-LX2",
+      "note": "one report: iOS 16 ran 42 min on Android 10 at 2 GB, up to 35 fps; free memory went down to 352 MB"
+    },
+    {
+      "soc": "mt6768",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Infinix X690B",
+      "note": "one report: iOS 16 ran 3 h 55 min on Android 10 at 2 GB, up to 31 fps; free memory went down to 872 MB"
+    },
+    {
+      "soc": "MT6858",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "HONOR LNA-NX1",
+      "note": "one report: iOS 16 ran 15 min on Android 16 at 2 GB, up to 17 fps; the setup took 1 h 49 min; free memory went down to 542 MB"
+    },
+    {
+      "soc": "SM7150",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Xiaomi M2101K6G",
+      "note": "one report: iOS 16 ran 15 min on Android 13 at 2 GB, up to 30 fps; free memory went down to 1245 MB"
+    },
+    {
+      "soc": "Tensor G3",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Google Pixel 8a",
+      "note": "one report: iOS 16 ran 8 h 55 min on Android 17 at 2 GB, up to 1 fps; free memory went down to 25 MB"
+    },
+    {
+      "soc": "qcom",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "OPPO CPH2061",
+      "note": "one report: iOS 16 ran 1 h 25 min on Android 11 at 2 GB, up to 3 fps; the phone reached thermal status severe; free memory went down to 609 MB"
+    },
+    {
+      "soc": "SM8845",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "Motorola razr fold 2026",
+      "note": "one report: iOS 16 ran 11 h 55 min on Android 17 at 4 GB, up to 9 fps; the setup took 1 h 3 min; the phone reached thermal status severe; free memory went down to 944 MB"
+    },
+    {
+      "soc": "SM4350",
+      "gpu": "",
+      "os": ["ios16"],
+      "state": "works",
+      "phone": "OPPO CPH2195",
+      "note": "one report: iOS 16 ran 11 h 25 min on Android 13 at 2 GB, up to 6 fps; free memory went down to 140 MB"
     }
   ]
 }
