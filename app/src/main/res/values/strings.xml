@@ -500,4 +500,17 @@
     <string name="hosted_bar_slim_message">The bar on the edge of a running system\'s screen has Home, the side button, the touch lock, the pin and Turn off. Closed, it is a thin line on the edge: tap it or pull it away from the edge to open it, drag it along the edge to move it. The round button takes more of the screen and is easier to hit.</string>
     <string name="hosted_bar_slim_use_round_button">Use the round button</string>
     <string name="hosted_bar_slim_use_thin_button">Use the thin line</string>
+
+    <!-- iPhone Duo Details rows and dialogs (DuoRows). DuoMenu (pinned by DuoBreakTest), DuoMode and
+         HostedPrefs.FRAME_RATE_TITLE / frameRateExplain stay in those classes on purpose. Reuses common_cancel,
+         common_turn_on, common_turn_off, settings_toggle_on, settings_toggle_off and hosted_display_sharper_title. -->
+    <string name="duo_fold_label">Fold</string>
+    <string name="duo_screen_label">Screen</string>
+    <string name="duo_fold_bar_only_status">Fold bar only</string>
+    <string name="duo_sharper_message">Both screens at three pixels for each point instead of two. It needs more of the phone\'s memory and draws slower.</string>
+    <string name="duo_frame_rate_60_label">60 Hz</string>
+    <string name="duo_frame_rate_panel_label">The panel\'s</string>
+    <string name="duo_frame_rate_use_panel_button">Use the panel\'s</string>
+    <string name="duo_frame_rate_use_60_button">Use 60 Hz</string>
+    <string name="duo_next_start_toast">For the next start</string>
 </resources>
