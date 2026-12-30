@@ -56,18 +56,6 @@ public class HostedDisplayActivity extends Activity {
     /** A stop of a row of stops: the one a start uses, the chosen one where this screen cannot use it, one it cannot use, any other. */
     private static final int IN_USE = 0, REPLACED = 1, UNUSABLE = 2, NORMAL = 3;
 
-    private static final String SUB = "The screen iOS 27 is drawn for and how large things are on it. What you choose is kept at once "
-            + "and used the next time iOS 27 starts.",
-            RUNNING = "iOS 27 is running and keeps the screen it started with. Turn it off and start it again to use what is set here.",
-            SIZE_FOOT = "Automatic fits the screen in use when iOS 27 starts, so on a folding phone it fills the open or the folded "
-                    + "screen. A custom size keeps its shape and is shown as large as it fits.",
-            ZOOM_FOOT = "iOS measures its screen in points. A smaller UI size gives it more points on the same screen: everything is "
-                    + "drawn smaller and more fits.",
-            SHARP_ON = "Three pixels for each point, as an iPhone has. The phone runs warmer.",
-            SHARP_OFF = "Off: two pixels for each point, scaled up. The phone stays cooler.",
-            SHARP_NONE = "Only at 100 % and 125 %. Under that, iOS 27 always draws two pixels for each point.",
-            TWO_COLUMNS = "Wide enough for iOS apps such as Settings to show two columns.";
-
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final Runnable poll = new Runnable() {
         @Override
@@ -213,20 +201,20 @@ public class HostedDisplayActivity extends Activity {
         back.setPadding(dp(4), 0, dp(12), 0);
         back.setMinHeight(dp(48));
         back.setGravity(Gravity.CENTER_VERTICAL);
-        back.setContentDescription("Back to the home screen");
+        back.setContentDescription(getString(R.string.setup_home_desc));
         to.addView(back, new LinearLayout.LayoutParams(-2, -2));
 
-        TextView title = Ui.text(this, to, "iOS 27 display", 25, Ui.TEXT);
+        TextView title = Ui.text(this, to, getString(R.string.hosted_display_title), 25, Ui.TEXT);
         title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         title.setLetterSpacing(-0.01f);
         title.setPadding(dp(4), dp(6), dp(4), 0);
         title.setAccessibilityHeading(true);
 
-        TextView sub = Ui.text(this, to, SUB, 14, Ui.DIM);
+        TextView sub = Ui.text(this, to, getString(R.string.hosted_display_intro_body), 14, Ui.DIM);
         sub.setLineSpacing(dp(1.5f), 1f);
         sub.setPadding(dp(4), dp(8), dp(4), 0);
 
-        notice = Ui.text(this, to, RUNNING, 14, Ui.ORANGE);
+        notice = Ui.text(this, to, getString(R.string.hosted_display_running_note), 14, Ui.ORANGE);
         notice.setLineSpacing(dp(1.5f), 1f);
         notice.setPadding(dp(16), dp(12), dp(16), dp(12));
         notice.setBackground(Ui.round(this, 0xff241b0b, 18));
@@ -236,14 +224,14 @@ public class HostedDisplayActivity extends Activity {
 
     /** The settings, each a heading and a group. A later setting that changes what these mean goes above them. */
     private void choices(LinearLayout to) {
-        heading(to, "Screen size");
+        heading(to, getString(R.string.hosted_display_size_title));
         sizeGroup = group(to);
-        foot(to, SIZE_FOOT);
-        heading(to, "UI size");
+        foot(to, getString(R.string.hosted_display_size_note));
+        heading(to, getString(R.string.hosted_display_zoom_title));
         zoomGroup = group(to);
-        foot(to, ZOOM_FOOT);
+        foot(to, getString(R.string.hosted_display_zoom_note));
 
-        defaults = Ui.link(this, "Back to the defaults", Ui.LINK, v -> toDefaults());
+        defaults = Ui.link(this, getString(R.string.hosted_display_defaults_link), Ui.LINK, v -> toDefaults());
         defaults.setPadding(dp(18), 0, dp(12), 0);
         defaults.setMinHeight(dp(48));
         defaults.setGravity(Gravity.CENTER_VERTICAL);
@@ -271,7 +259,7 @@ public class HostedDisplayActivity extends Activity {
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, -2, 1f);
         cp.leftMargin = dp(14);
         row.addView(col, cp);
-        Ui.text(this, col, "At the next start", 12, Ui.DIM).setTypeface(Ui.MEDIUM);
+        Ui.text(this, col, getString(R.string.hosted_display_summary_title), 12, Ui.DIM).setTypeface(Ui.MEDIUM);
         sumMain = Ui.text(this, col, "", 17, Ui.TEXT);
         sumMain.setTypeface(Ui.MEDIUM);
         sumMain.setPadding(0, dp(1), 0, 0);
@@ -288,7 +276,7 @@ public class HostedDisplayActivity extends Activity {
         LinearLayout card = column();
         card.setBackground(surface());
         card.setPadding(dp(18), dp(16), dp(18), dp(18));
-        Ui.text(this, card, "At the next start", 13, Ui.DIM).setTypeface(Ui.MEDIUM);
+        Ui.text(this, card, getString(R.string.hosted_display_summary_title), 13, Ui.DIM).setTypeface(Ui.MEDIUM);
         shape = new Shape(this, true);
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, dp(220));
         sp.topMargin = dp(16);
@@ -426,8 +414,11 @@ public class HostedDisplayActivity extends Activity {
         // custom is shown as soon as it is asked for; it is kept only once a size was used
         boolean custom = own || editorOpen;
         LinearLayout track = track(sizeGroup);
-        stop(track, "Automatic", custom ? NORMAL : IN_USE, true, false, "Automatic", !own, v -> choose(HostedDisplay.AUTO));
-        stop(track, "Custom", custom ? IN_USE : NORMAL, false, true, own ? "Custom, " + HostedDisplay.sizeName(kept) : "Custom", own,
+        String autoLabel = getString(R.string.hosted_display_size_auto_label);
+        String customLabel = getString(R.string.hosted_display_size_custom_label);
+        stop(track, autoLabel, custom ? NORMAL : IN_USE, true, false, autoLabel, !own, v -> choose(HostedDisplay.AUTO));
+        stop(track, customLabel, custom ? IN_USE : NORMAL, false, true,
+                own ? getString(R.string.hosted_display_size_custom_desc, HostedDisplay.sizeName(kept)) : customLabel, own,
                 v -> openCustom());
         if (custom) {
             if (!editorOpen) {
@@ -445,9 +436,10 @@ public class HostedDisplayActivity extends Activity {
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(dp(18), dp(12), dp(16), dp(12));
         r.setMinimumHeight(dp(54));
-        Ui.text(this, r, "This screen", 16, Ui.TEXT).setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        Ui.text(this, r, screen == null ? "Read when iOS 27 starts" : screen[0] + " × " + screen[1], 15, Ui.DIM)
-                .setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+        Ui.text(this, r, getString(R.string.hosted_display_this_screen_label), 16, Ui.TEXT)
+                .setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
+        Ui.text(this, r, screen == null ? getString(R.string.hosted_display_screen_unread_status) : screen[0] + " × " + screen[1],
+                15, Ui.DIM).setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
         sizeGroup.addView(r, new LinearLayout.LayoutParams(-1, -2));
     }
 
@@ -471,8 +463,10 @@ public class HostedDisplayActivity extends Activity {
         fields.setGravity(Gravity.CENTER_VERTICAL);
         ed.addView(fields, new LinearLayout.LayoutParams(-1, -2));
 
-        widthField = field("Width", "Width in pixels", typedW, EditorInfo.IME_ACTION_NEXT);
-        heightField = field("Height", "Height in pixels", typedH, EditorInfo.IME_ACTION_DONE);
+        widthField = field(getString(R.string.hosted_display_width_hint), getString(R.string.hosted_display_width_desc),
+                typedW, EditorInfo.IME_ACTION_NEXT);
+        heightField = field(getString(R.string.hosted_display_height_hint), getString(R.string.hosted_display_height_desc),
+                typedH, EditorInfo.IME_ACTION_DONE);
         heightField.setOnEditorActionListener((v, id, e) -> {
             if (id != EditorInfo.IME_ACTION_DONE) {
                 return false;
@@ -493,7 +487,7 @@ public class HostedDisplayActivity extends Activity {
         fields.addView(heightField, new LinearLayout.LayoutParams(dp(96), dp(48)));
         fields.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
 
-        useIt = Ui.capsule(this, "Use it", false, v -> useTyped());
+        useIt = Ui.capsule(this, getString(R.string.hosted_display_use_button), false, v -> useTyped());
         useIt.setMinHeight(dp(48));
         useIt.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30000000), Ui.round(this, Ui.TEXT, 24), Ui.round(this, Color.WHITE, 24)));
         fields.addView(useIt, new LinearLayout.LayoutParams(-2, -2));
@@ -563,7 +557,8 @@ public class HostedDisplayActivity extends Activity {
         useIt.setEnabled(news);
         useIt.setAlpha(news ? 1f : 0.35f);
         String wrong = tried && filled ? HostedDisplay.typedError(typedW, typedH) : null;
-        editorHelp.setText(wrong != null ? wrong : own ? HostedDisplay.TYPED_HINT : HostedDisplay.TYPED_HINT + " Automatic stays until you use one.");
+        editorHelp.setText(wrong != null ? wrong : own ? HostedDisplay.TYPED_HINT
+                : getString(R.string.hosted_display_typed_hint_auto_note, HostedDisplay.TYPED_HINT));
         editorHelp.setTextColor(wrong == null ? Ui.DIM : Ui.RED);
         widthField.setBackground(fieldEdge(widthField.hasFocus(), wrong != null));
         heightField.setBackground(fieldEdge(heightField.hasFocus(), wrong != null));
@@ -611,7 +606,7 @@ public class HostedDisplayActivity extends Activity {
         closeEditor();
         renderAll();
         if (sideways) {
-            Toast.makeText(this, "Turned upright: " + s[0] + " × " + s[1], Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.hosted_display_turned_upright_toast, s[0], s[1]), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -668,9 +663,9 @@ public class HostedDisplayActivity extends Activity {
             final int z = zooms[i];
             int state = z == p.zoom ? IN_USE : z == chosen ? REPLACED : !HostedDisplay.usable(panel, z) ? UNUSABLE : NORMAL;
             int[] points = HostedDisplay.pointsAt(panel, z);
-            stop(track, z + " %", state, i == 0, i == zooms.length - 1,
-                    z + " %, " + HostedDisplay.zoomName(z) + ", " + points[0] + " × " + points[1] + " points"
-                            + (state == REPLACED ? ", chosen, not used on this screen" : ""),
+            stop(track, getString(R.string.hosted_display_zoom_percent_label, z), state, i == 0, i == zooms.length - 1,
+                    getString(state == REPLACED ? R.string.hosted_display_zoom_stop_replaced_desc : R.string.hosted_display_zoom_stop_desc,
+                            z, HostedDisplay.zoomName(z), points[0], points[1]),
                     z == chosen, v -> {
                         HostedPrefs.setDisplayZoom(this, z);
                         renderRest();
@@ -681,22 +676,25 @@ public class HostedDisplayActivity extends Activity {
         ends.setOrientation(LinearLayout.HORIZONTAL);
         ends.setPadding(dp(24), dp(6), dp(24), 0);
         ends.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        Ui.text(this, ends, "Larger", 12.5f, Ui.DIM).setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        Ui.text(this, ends, "More fits", 12.5f, Ui.DIM).setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+        Ui.text(this, ends, getString(R.string.hosted_display_zoom_larger_label), 12.5f, Ui.DIM)
+                .setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
+        Ui.text(this, ends, getString(R.string.hosted_display_zoom_more_fits_label), 12.5f, Ui.DIM)
+                .setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
         zoomGroup.addView(ends, new LinearLayout.LayoutParams(-1, -2));
         hairline(zoomGroup, 12);
 
-        String note = chosen != p.zoom ? chosen + " % would leave iOS too few points on this screen, so " + p.zoom + " % is used here."
-                : !byHand && p.zoom < HostedDisplay.DEFAULT_ZOOM ? "100 % would give iOS under " + HostedDisplay.DEFAULT_MIN_POINTS_W
-                        + " points of width on this screen, narrower than any iPhone, so " + p.zoom + " % is used until you choose one."
-                : p.pointsW >= HostedDisplay.TWO_COLUMN_POINTS_W ? TWO_COLUMNS : null;
+        String note = chosen != p.zoom ? getString(R.string.hosted_display_zoom_replaced_note, chosen, p.zoom)
+                : !byHand && p.zoom < HostedDisplay.DEFAULT_ZOOM
+                        ? getString(R.string.hosted_display_zoom_auto_narrow_note, HostedDisplay.DEFAULT_MIN_POINTS_W, p.zoom)
+                : p.pointsW >= HostedDisplay.TWO_COLUMN_POINTS_W ? getString(R.string.hosted_display_two_columns_note) : null;
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(dp(18), dp(12), dp(16), dp(note == null ? 12 : 8));
         r.setMinimumHeight(dp(54));
         Ui.text(this, r, HostedDisplay.zoomName(p.zoom), 16, Ui.TEXT).setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        Ui.text(this, r, p.pointsW + " × " + p.pointsH + " points", 15, Ui.DIM).setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+        Ui.text(this, r, getString(R.string.hosted_display_points_label, p.pointsW, p.pointsH), 15, Ui.DIM)
+                .setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
         zoomGroup.addView(r, new LinearLayout.LayoutParams(-1, -2));
         if (note != null) {
             Ui.text(this, zoomGroup, note, 13, chosen != p.zoom ? Ui.ORANGE : Ui.DIM).setPadding(dp(18), 0, dp(16), dp(14));
@@ -711,14 +709,16 @@ public class HostedDisplayActivity extends Activity {
     private void sharper(HostedDisplay.Plan p) {
         hairline(zoomGroup, 0);
         final boolean can = p.zoom >= HostedDisplay.DEFAULT_ZOOM, sharp = !HostedPrefs.renderFast(this);
-        String says = !can ? SHARP_NONE : sharp ? SHARP_ON : SHARP_OFF;
+        String sharperTitle = getString(R.string.hosted_display_sharper_title);
+        String says = getString(!can ? R.string.hosted_display_sharper_unavailable_body
+                : sharp ? R.string.hosted_display_sharper_on_body : R.string.hosted_display_sharper_off_body);
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(dp(18), dp(12), dp(16), dp(13));
         r.setMinimumHeight(dp(54));
         LinearLayout col = column();
-        Ui.text(this, col, HostedDisplay.SHARPER, 16, can ? Ui.TEXT : Ui.DIM);
+        Ui.text(this, col, sharperTitle, 16, can ? Ui.TEXT : Ui.DIM);
         TextView under = Ui.text(this, col, says, 13, Ui.DIM);
         under.setLineSpacing(dp(1.5f), 1f);
         under.setPadding(0, dp(2), 0, 0);
@@ -735,7 +735,7 @@ public class HostedDisplayActivity extends Activity {
                 renderRest();
             });
         }
-        r.setContentDescription(HostedDisplay.SHARPER + ". " + says);
+        r.setContentDescription(getString(R.string.hosted_display_sharper_desc, sharperTitle, says));
         r.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
@@ -755,7 +755,7 @@ public class HostedDisplayActivity extends Activity {
         HostedDisplay.Plan p = plan();
         String size = size();
         int[] screen = HostedDisplay.panel(this);
-        String main = p.pointsW + " × " + p.pointsH + " points";
+        String main = getString(R.string.hosted_display_points_label, p.pointsW, p.pointsH);
         sumMain.setText(main);
         if (!shownMain.isEmpty() && !main.equals(shownMain)) {
             // the one sign that a tap changed something: the new points come up from dim
@@ -772,7 +772,8 @@ public class HostedDisplayActivity extends Activity {
             sumDetail.setTextColor(p.fallback() ? Ui.ORANGE : Ui.DIM);
         }
         shape.show(screen != null ? screen : new int[] {p.panelW, p.panelH}, p);
-        sumText.setContentDescription("At the next start: " + main + ", " + lowerFirst(HostedDisplay.shortDetail(p, size)));
+        sumText.setContentDescription(getString(R.string.hosted_display_summary_desc, main,
+                lowerFirst(HostedDisplay.shortDetail(p, size))));
     }
 
     /** A switch as the page draws it: light with a dark knob when on, an outline with a dim knob when off, faint when it cannot be used. */
