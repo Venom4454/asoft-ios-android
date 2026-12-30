@@ -35,7 +35,7 @@ final class HostedScreen {
     static native void nSetTurn(long handle, int turn);
     /** The frames' fourth byte is their opacity (own-buffers path only); before nRunRing. */
     static native void nSetTranslucent(long handle);
-    /** The points (of 1296) of the frame shown last that something is drawn on; -1: it cannot be told. */
+    /** The points (of 1296) of the frame shown last that are opaque; -1: it cannot be told. */
     static native int nCovered(long handle);
     private static final int RING_UNSUPPORTED = -100;
 

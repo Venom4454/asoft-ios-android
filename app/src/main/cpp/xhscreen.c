@@ -630,7 +630,7 @@ static void ring_alpha_row(void)
   LOGI("screen: alpha of the shown frame: %u opaque, %u clear, %u between of %u points", opaque, clear, between, 48u * 27u);
 }
 
-// How many of the 1296 points of the frame shown last something is drawn on; -1 with no own-buffers frame, or one that carries no alpha.
+// How many of the 1296 points of the frame shown last are opaque (what only dims the room is not counted); -1 with no own-buffers frame, or one that carries no alpha.
 JNIEXPORT jint JNICALL Java_com_asoft_ios_HostedScreen_nCovered(JNIEnv *env, jclass type, jlong handle)
 {
   (void)env; (void)type;
@@ -640,7 +640,7 @@ JNIEXPORT jint JNICALL Java_com_asoft_ios_HostedScreen_nCovered(JNIEnv *env, jcl
   pthread_mutex_lock(&g_ring.lock);
   bool told = ring_alpha_count(&opaque, &clear, &between);
   pthread_mutex_unlock(&g_ring.lock);
-  return told ? (jint)(opaque + between) : -1;
+  return told ? (jint)opaque : -1;
 }
 
 // The view's size changed (UI thread): the frame is fitted again; with no layer yet the size is kept for when it exists.

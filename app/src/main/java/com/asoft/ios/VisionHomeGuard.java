@@ -13,7 +13,7 @@ final class VisionHomeGuard {
     private long at;
     private int seen = -1;
 
-    /** Whether the press goes to visionOS. @covered: the points of the picture something is drawn on, or -1 when it cannot be told. */
+    /** Whether the press goes to visionOS. @covered: the opaque points of the picture (visionOS dims all of it at a press, which is no answer), or -1 when it cannot be told. */
     boolean press(long nowMs, int covered) {
         if (covered >= 0 && seen >= 0 && nowMs - at < HOLD_MS && Math.abs(covered - seen) <= SAME) {
             return false;

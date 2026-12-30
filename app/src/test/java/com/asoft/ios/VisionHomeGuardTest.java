@@ -16,6 +16,15 @@ public class VisionHomeGuardTest {
         assertTrue(g.press(28_147 + VisionHomeGuard.HOLD_MS, 0));
     }
 
+    /** The S25 at the first press after a start: 4 opaque points, all others dimmed, and Home seconds away. */
+    @Test
+    public void dimmingIsNoAnswer() {
+        VisionHomeGuard g = new VisionHomeGuard();
+        assertTrue(g.press(55_646, 0));
+        assertFalse(g.press(57_701, 4));
+        assertTrue(g.press(70_000, 43));
+    }
+
     @Test
     public void homeOpensClosesAndOpensQuickly() {
         VisionHomeGuard g = new VisionHomeGuard();
