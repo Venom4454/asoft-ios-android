@@ -63,7 +63,7 @@ public class HostedLimitActivity extends Activity {
         box.setPadding(dp(18), dp(22), dp(18), dp(30));
         scroll.addView(box);
         setContentView(scroll);
-        Ui.text(this, box, "Checking…", 15, Ui.DIM);
+        Ui.text(this, box, getString(R.string.hosted_limit_checking_status), 15, Ui.DIM);
     }
 
     @Override
@@ -116,7 +116,7 @@ public class HostedLimitActivity extends Activity {
         if (said != null) {
             // the last lift's, undo's or read's own words, until the user has read them
             text(said, 14.5f, Ui.ORANGE, 0);
-            add(Ui.link(this, "OK", Ui.LINK, v -> {
+            add(Ui.link(this, getString(R.string.common_ok), Ui.LINK, v -> {
                 message = null;
                 draw();
             }), 2);
@@ -137,23 +137,23 @@ public class HostedLimitActivity extends Activity {
             drawSettingsWay();
             drawAppWay(paired);
         } else {
-            text(sys.name + " can start now: go back and tap Start.", 14.5f, Ui.TEXT, 16);
+            text(getString(R.string.hosted_limit_can_start_body, sys.name), 14.5f, Ui.TEXT, 16);
         }
         String undo = HostedLimitText.undoOffer(HostedPhantomAccess.appliedByApp(this));
         if (undo != null) {
             Ui.line(this, box, 22, 0);
             text(undo, 13.5f, Ui.DIM, 14);
-            add(Ui.link(this, "Undo", Ui.RED, v -> undo()), 4);
+            add(Ui.link(this, getString(R.string.hosted_limit_undo_button), Ui.RED, v -> undo()), 4);
         }
         Ui.line(this, box, 22, 0);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.addView(Ui.capsule(this, "Check again", !blocks, v -> {
-            Toast.makeText(this, "Checking…", Toast.LENGTH_SHORT).show();
+        row.addView(Ui.capsule(this, getString(R.string.hosted_limit_check_again_button), !blocks, v -> {
+            Toast.makeText(this, R.string.hosted_limit_checking_status, Toast.LENGTH_SHORT).show();
             refresh(true, true);
         }), new LinearLayout.LayoutParams(-2, -2));
-        row.addView(Ui.link(this, "Back", Ui.LINK, v -> finish()), new LinearLayout.LayoutParams(-2, -2));
+        row.addView(Ui.link(this, getString(R.string.hosted_limit_back_button), Ui.LINK, v -> finish()), new LinearLayout.LayoutParams(-2, -2));
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-2, -2);
         rlp.topMargin = dp(18);
         box.addView(row, rlp);
@@ -162,7 +162,7 @@ public class HostedLimitActivity extends Activity {
     /** The Settings way: numbered steps and the button (Android 14 and later), or what an Android without the switch has. */
     private void drawSettingsWay() {
         int sdk = reading.sdk;
-        text("In Settings", 17, Ui.TEXT, 22).setTypeface(Ui.MEDIUM);
+        text(getString(R.string.hosted_limit_settings_title), 17, Ui.TEXT, 22).setTypeface(Ui.MEDIUM);
         List<String> steps = HostedLimitText.settingsSteps(sdk);
         if (steps.isEmpty()) {
             text(HostedLimitText.noSwitchNote(sdk), 14, Ui.DIM, 6);
@@ -173,7 +173,7 @@ public class HostedLimitActivity extends Activity {
             b.append(i > 0 ? "\n" : "").append(i + 1).append(". ").append(steps.get(i));
         }
         text(b.toString(), 14, Ui.DIM, 6);
-        add(Ui.capsule(this, "Open Developer options", false, v -> openDeveloperOptions()), 12);
+        add(Ui.capsule(this, getString(R.string.settings_wadb_open_developer_options_button), false, v -> openDeveloperOptions()), 12);
         text(HostedLimitText.SWITCH_RESET_NOTE, 12.5f, Ui.FAINT, 8);
         if (state == HostedPhantom.State.ASSUMED_ON) {
             text(HostedLimitText.switchUnseenNote(), 12.5f, Ui.FAINT, 8);
@@ -182,9 +182,9 @@ public class HostedLimitActivity extends Activity {
 
     /** The app's own way: through the Wireless debugging pairing. */
     private void drawAppWay(boolean paired) {
-        text("Or let the app do it", 17, Ui.TEXT, 26).setTypeface(Ui.MEDIUM);
+        text(getString(R.string.hosted_limit_app_way_title), 17, Ui.TEXT, 26).setTypeface(Ui.MEDIUM);
         if (!WirelessAdb.supported()) {
-            text("Needs Android 11 or later.", 14, Ui.DIM, 6);
+            text(getString(R.string.hosted_limit_needs_android_11_body), 14, Ui.DIM, 6);
             return;
         }
         text(HostedLimitText.liftOffer(paired, reading.adbFailure), 14, Ui.DIM, 6);
@@ -205,7 +205,7 @@ public class HostedLimitActivity extends Activity {
             return;
         }
         if (SetupService.busy()) {
-            Toast.makeText(this, HostedRules.onlyOne(sys, null) + ": turn the other off first", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.hosted_limit_only_one_toast, HostedRules.onlyOne(sys, null)), Toast.LENGTH_LONG).show();
             return;
         }
         HostedCpuDraw.askThen(this, sys, () -> LowMemory.askBeforeStart(this, sys.name, HostedPrefs.needBytes(HostedPrefs.ramMiB(this, sys)), () -> {
@@ -214,7 +214,7 @@ public class HostedLimitActivity extends Activity {
                 startActivity(new Intent(this, HostedScreenActivity.class));
                 finish();
             } catch (RuntimeException e) {
-                Toast.makeText(this, sys.name + " could not be started: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.hosted_limit_start_failed_toast, sys.name, e.getMessage()), Toast.LENGTH_LONG).show();
             }
         }));
     }
@@ -250,12 +250,12 @@ public class HostedLimitActivity extends Activity {
             return;
         }
         if (WirelessAdb.switchedOn(this) == 0) {
-            Toast.makeText(this, "Turn Wireless debugging on first (Developer options, on Wi-Fi).", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.hosted_limit_wadb_off_toast, Toast.LENGTH_LONG).show();
             openDeveloperOptions();
             return;
         }
         busy = true;
-        Toast.makeText(this, "Reading the settings…", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.hosted_limit_reading_toast, Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             HostedPhantom.AdbRead before = null;
             String error = null;
@@ -284,8 +284,8 @@ public class HostedLimitActivity extends Activity {
         dialog = new Ask(this)
                 .setTitle(HostedLimitText.CONFIRM_TITLE)
                 .setMessage(HostedLimitText.confirmBody(before, HostedPhantomAccess.appliedByApp(this)))
-                .setPositiveButton("Lift it", (d, w) -> doLift(before))
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.hosted_limit_lift_confirm_button, (d, w) -> doLift(before))
+                .setNegativeButton(R.string.common_cancel, null)
                 .show();
     }
 
@@ -294,7 +294,7 @@ public class HostedLimitActivity extends Activity {
             return;
         }
         busy = true;
-        Toast.makeText(this, "Changing the settings…", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.hosted_limit_changing_toast, Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             String result;
             try {
@@ -311,7 +311,7 @@ public class HostedLimitActivity extends Activity {
             return;
         }
         busy = true;
-        Toast.makeText(this, "Putting the settings back…", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.hosted_limit_undoing_toast, Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             String error = null;
             try {
@@ -341,17 +341,13 @@ public class HostedLimitActivity extends Activity {
         }
         dismissDialog();
         dialog = new Ask(this)
-                .setTitle("Pair with Wireless debugging")
-                .setMessage("1. Tap Pair: Developer options open.\n"
-                        + "2. Wireless debugging (needs Wi-Fi): on, then \"Pair device with pairing code\".\n"
-                        + "3. A notification of this app asks for the six digits: type them there, without leaving that screen.\n"
-                        + "4. Come back here and tap Check again.\n\n"
-                        + "Only this app, on this phone, uses the pairing.")
-                .setPositiveButton("Pair", (d, w) -> {
+                .setTitle(R.string.settings_wadb_pair_title)
+                .setMessage(R.string.hosted_limit_pair_message)
+                .setPositiveButton(R.string.settings_wadb_pair_button, (d, w) -> {
                     WadbPairService.start(this);
                     openDeveloperOptions();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .show();
     }
 
@@ -364,8 +360,7 @@ public class HostedLimitActivity extends Activity {
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
             startPairing();
         } else {
-            Toast.makeText(this, "The pairing code is typed into a notification of this app: allow its notifications first.",
-                    Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.settings_wadb_notifications_toast, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -373,8 +368,7 @@ public class HostedLimitActivity extends Activity {
         try {
             startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
         } catch (RuntimeException e) {
-            Toast.makeText(this, "Developer options are off: Settings > About phone > Software information, tap Build number "
-                    + "seven times, then open Developer options.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.settings_wadb_developer_options_toast, Toast.LENGTH_LONG).show();
         }
     }
 
