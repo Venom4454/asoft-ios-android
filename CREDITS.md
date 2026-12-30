@@ -97,8 +97,8 @@ fix's commit names. Names are GitHub logins. Everyone who sent a "works" report 
 - [poohpiggy](https://github.com/poohpiggy): the credits screen, the hosted bar and the logs screen take
   their text from strings.xml, the first steps towards translations (#715, #741), and the settings
   rows the same way (#843, in 0.1.9.2), then the port request page (#984) and the setup screen (#1124,
-  in 0.2.0), the .ipa installer screen (#1500)
-  and the child process limit screen (#1508, both in 0.2.3).
+  in 0.2.0), the .ipa installer screen (#1500), the child process limit screen (#1508)
+  and iOS 27's display screen (#1514, all three in 0.2.3).
 - [babyharpsea](https://github.com/babyharpsea): iOS 27's memory choice in the card's menu (#907) and the
   rooted port for the Nothing Phone (3a) Pro (#906), in 0.1.9.2; the memory sheet's swap line (#967) and the app
   log's GPU line (#966), in 0.1.9.3.
@@ -201,6 +201,7 @@ Ran a test build on their own phone and sent the result back:
 | Touches land where the picture is on a folding phone's wide inner screen | 0.2.0 | sieergi0 (#689) |
 | "Not enough room" names the missing megabytes when free and needed round to the same GB | 0.2.0 | khankhanjan7575-beep (#1216) |
 | iOS 27 starts on phones without pointer authentication | 0.2.3 | TheKingKerellos (#1490), abhishek0prajapati088-source (#1498), carwin0425-web (#1502), BSL-85 (#1510) |
+| The iPhone Duo's screen keeps to Android's rotation lock | 0.2.3 | johnomon (#1513) |
 | Logs reports no longer take the app's own stops (no room, a wrong file) or a routine pause of the setup as their title | 0.2.0 | fabin840281-gif (#1337), pramodkumar2131990-byte (#1334), senoloksuz486-dot (#1278, #1279), orhanafridi2020-stack (#1231), leee26118-design (#1225), jick111 (#1212) |
 | Windows: a stop when the GPU is lost | 0.3.1 | senna1992 (asoft-ios #12) |
 | Windows: WSL without a distro counts as installed | 0.3.1 | stormerxd (asoft-ios #6), cchunk357 (asoft-ios #11) |
